@@ -5,6 +5,7 @@ A party game: see an event, guess the year, and race back in time to the oldest 
 **Play:** https://bx1969.github.io/Theyeargame/
 
 1. Open the link on the big screen and press **Turn on sound**. Keep that tab open and in front, because it runs the game.
+   On a phone, tap **Host a new game**.
 2. Players scan the QR code, or open `play.html` and type the room code.
 3. Everyone enters a name, birth year and piece. Then press **Start the game**.
 

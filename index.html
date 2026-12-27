@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear</title><script>if (screen.width < 600) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css"></head>
+<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=4"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js"></script><script src="questions.js"></script><script src="net.js"></script><script src="host.js"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js"></script><script src="questions.js"></script><script src="net.js"></script><script src="host.js?v=4"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 const TINTS = ['#fff', '#f5b700', '#9ff0e0', '#ffb3cc', '#dfe3e6', '#c9bcff'];

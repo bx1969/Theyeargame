@@ -81,3 +81,28 @@ button{cursor:pointer;border:0}
 .join{display:flex;gap:1.6vw;align-items:center}
 .join .qr{flex:none}
 .code{font:900 4.6vw "Arial Black",Arial,sans-serif;line-height:1.15}
+
+/* Hosting on a phone or small tablet */
+@media (max-width:800px){
+.board{height:auto;min-height:100vh;overflow:visible;display:flex;flex-direction:column;font-size:17px;padding:14px;gap:16px}
+.left{display:contents}
+.top{order:0}
+.side{order:1;padding:24px 20px;gap:14px;overflow:visible}
+#track{order:2;flex:none;height:105vw}
+.board .logo{font-size:30px}
+.board .title,.board .q{font-size:25px}
+.board .q.long{font-size:21px}
+.board .year{font-size:54px}
+.board .timer{font-size:44px}
+.board .code{font-size:42px}
+.board .qr{width:130px}
+.board .join{gap:16px}
+.board .who .piece{width:40px}
+.board .who .mv{font-size:20px}
+.board .list,.board .list.many{gap:8px;font-size:16px}
+.board .big .piece{width:110px}
+.board .space>div{font-size:12px;padding:3px 4px}
+.board .space b{font-size:9px}
+.board .btn{min-height:46px}
+.board .catart{height:90px}
+}

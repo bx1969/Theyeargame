@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css"></head>
+<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css?v=4"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
 <script src="peerjs.min.js"></script><script src="shared.js"></script><script src="net.js"></script>
 <script>
@@ -76,5 +76,5 @@ if (room) {
   net.textContent = `Connecting to game ${room}…`;
   send = joinRoom(room, { onState: (x) => { s = x; render(); }, onStatus: (m) => { net.textContent = m; } });
   findArt().then(() => { if (s && ART.length) pieces(); });
-} else { card.append(clip('Join a game', 'letter', 'title')); codeForm(); }
+} else { card.append(clip('Join a game', 'letter', 'title')); codeForm(); card.append(el('strong', '', 'Or run the game on this screen')); card.append(btn('Host a new game', () => { location.href = 'index.html?host=1'; }, 'alt')); }
 </script></body></html>
