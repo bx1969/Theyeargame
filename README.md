@@ -1,1 +1,29 @@
-# Theyeargame
+# Yesteryear
+
+A party game: see an event, guess the year, and race back in time to the oldest player's birth year.
+
+**Play:** https://bx1969.github.io/Theyeargame/
+
+1. Open the link on the big screen and press **Turn on sound**. Keep that tab open and in front, because it runs the game.
+2. Players scan the QR code, or open `play.html` and type the room code.
+3. Everyone enters a name, birth year and piece. Then press **Start the game**.
+
+## Rules
+
+| Guess | Move |
+|---|---|
+| Spot on | Forward 5 |
+| 1-2 years off | Forward 2 |
+| 3-5 years off | Forward 1 |
+| 6-10 years off, or no guess | Stay put |
+| More than 10 years off | Back 2 |
+
+## Change it
+
+- Questions: `questions.js`
+- Scoring, timers and board length: top of `host.js`
+- Art: add pictures to `art/` using the names in `ART-PROMPTS.md`
+
+Phones connect directly to the board's browser. PeerJS's free public service introduces them, and some networks block that kind of connection. "Happened Today" uses Wikipedia's On This Day feed, with a small built-in backup list.
+
+Includes PeerJS and qrcode-generator (both MIT license).

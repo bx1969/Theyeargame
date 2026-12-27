@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yesteryear</title><script>if (screen.width < 600) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css"></head>
+<body><main class="board">
+<section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
+<section class="side sheet" id="side" aria-live="polite"></section>
+</main>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js"></script><script src="questions.js"></script><script src="net.js"></script><script src="host.js"></script>
+<script>
+const $ = (i) => document.getElementById(i);
+const TINTS = ['#fff', '#f5b700', '#9ff0e0', '#ffb3cc', '#dfe3e6', '#c9bcff'];
+let netMsg = '';
+let s, lastKey = '', trackKey = '', toks = {}, lastPlayers = 0, lastGuessed = 0;
+$('snd').onclick = () => { Sound.on(); setTimeout(() => Sound.rewind(), 80); $('snd').remove(); };
+
+function cell(i, n) {
+  const cols = n < 27 ? 6 : n < 45 ? 8 : 11, rows = Math.ceil((n + 1) / cols), r = Math.floor(i / cols);
+  const c = r % 2 ? cols - 1 - (i % cols) : i % cols;
+  return { x: c * 100 / cols, y: r * 100 / rows, w: 100 / cols, h: 100 / rows };
+}
+function drawTrack() {
+  const n = s.years.length - 1, key = s.years.join();
+  if (key !== trackKey) {
+    trackKey = key; $('track').textContent = ''; toks = {};
+    s.years.forEach((y, i) => {
+      const p = cell(i, n), d = el('div', 'space' + (i === n ? ' end' : '')), b = el('div');
+      d.style.cssText = `left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%`;
+      b.style.cssText = `background:${TINTS[(i * 5 + (i >> 2)) % TINTS.length]};transform:rotate(${((i * 37) % 7 - 3) * 0.6}deg)`;
+      if (i === 0) b.append(el('b', '', 'NOW')); if (i === n) b.append(el('b', '', 'FINISH'));
+      b.append(String(y)); d.append(b); $('track').append(d);
+    });
+  }
+  const at = {};
+  s.players.forEach((p) => {
+    const t = toks[p.id] || (toks[p.id] = $('track').appendChild(Object.assign(pieceEl(p.piece), { title: p.name })));
+    t.classList.add('tok');
+    const k = at[p.pos] = (at[p.pos] || 0) + 1, c = cell(p.pos, n);
+    const W = $('track').clientWidth, H = $('track').clientHeight, size = Math.min(c.w * W, c.h * H) / 100 * 0.62;
+    t.style.width = size + 'px';
+    t.style.left = (c.x + c.w * 0.32) * W / 100 + ((k - 1) % 3) * size * 0.34 - size * 0.1 + 'px';
+    t.style.top = (c.y + c.h * 0.34) * H / 100 + Math.floor((k - 1) / 3) * size * 0.3 + 'px';
+  });
+}
+function who(p, right) { const d = el('div', 'who'); d.append(pieceEl(p.piece), el('span', '', p.name)); if (right != null) d.append(el('span', 'mv', right)); return d; }
+function btn(text, fn, cls = '') { const b = el('button', 'btn ' + cls, text); b.onclick = () => { Sound.on(); fn(); }; return b; }
+
+function side() {
+  const box = $('side'); box.textContent = '';
+  if (netMsg) box.append(el('div', 'net', netMsg));
+  const turn = s.players.find((p) => p.id === s.turn);
+  if (s.phase === 'lobby') {
+    box.append(clip('Scan to play', 'letter', 'title'));
+    const q = qrcode(0, 'M'); q.addData(s.joinUrl); q.make();
+    const d = el('div', 'qr'); d.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+    const code = el('div', 'join'), txt = el('div');
+    txt.append(el('div', '', 'Room code'), el('div', 'code', s.room || ''), el('div', '', 'No camera? Open play.html on this site and type the code.'));
+    code.append(d, txt); box.append(code);
+    const l = el('div', s.players.length > 5 ? 'list many' : 'list'); s.players.forEach((p) => l.append(who(p))); box.append(l);
+    const r = el('div', 'row');
+    [['quick', 'Quick'], ['classic', 'Classic'], ['full', 'Every year']].forEach(([k, t]) => { const b = btn(t, () => act('length', { length: k })); b.setAttribute('aria-pressed', s.length === k); r.append(b); });
+    box.append(r);
+    if (s.players.length) box.append(btn('Start the game', () => act('start'), 'alt'));
+  }
+  if (s.phase === 'category') {
+    const b = el('div', 'big'); b.append(pieceEl(turn.piece));
+    box.append(b, clip(`${turn.name} picks a category`, 'word', 'title'), el('div', 'timer'));
+  }
+  if (s.phase === 'guess' || s.phase === 'reveal') {
+    const c = CATS[s.category], t = el('div', 'tag', s.question.label || c.name); t.style.background = c.color; t.style.color = '#111'; box.append(t);
+  }
+  if (s.phase === 'guess') {
+    box.append(clip(s.question.text, 'word', s.question.text.length > 75 ? 'q long' : 'q'));
+    const src = artFor('cat', s.category); if (src) { const i = new Image(); i.src = src; i.alt = ''; i.className = 'catart'; box.append(i); }
+    box.append(el('div', 'timer'), el('div', '', `${s.players.filter((p) => p.guessed).length} of ${s.players.length} guesses in`));
+  }
+  if (s.phase === 'reveal') {
+    box.append(el('div', '', s.question.text), clip(String(s.answer), 'letter', 'year'));
+    const l = el('div', s.players.length > 5 ? 'list many' : 'list');
+    [...s.results].sort((a, b) => (a.diff ?? 999) - (b.diff ?? 999)).forEach((r) => {
+      const p = s.players.find((x) => x.id === r.id), d = who(p, r.move > 0 ? `+${r.move}` : String(r.move).replace('-', '\u2212'));
+      d.children[1].textContent = `${p.name}: ${r.guess ?? 'no guess'}`; l.append(d);
+    });
+    box.append(l, btn('Next', () => act('next'), 'alt'));
+  }
+  if (s.phase === 'over') {
+    const w = s.players.filter((p) => s.winners.includes(p.id)), b = el('div', 'big row'); w.forEach((p) => b.append(pieceEl(p.piece)));
+    box.append(b, clip(`${w.map((p) => p.name).join(' & ')} made it back to ${s.finish}!`, 'word', 'q'), btn('Play again', () => act('start'), 'alt'), btn('New players', () => act('reset')));
+  }
+}
+function sounds(newPhase) {
+  const g = s.players.filter((p) => p.guessed).length;
+  if (s.players.length > lastPlayers) Sound.stamp();
+  if (newPhase) {
+    if (s.phase === 'category') Sound.rip();
+    if (s.phase === 'guess') Sound.rewind();
+    if (s.phase === 'over') Sound.win();
+    if (s.phase === 'reveal') { Sound.stamp(); const m = s.results.map((r) => r.move), best = Math.max(...m); if (best === 5) Sound.bullseye(0.3); if (best > 0) Sound.hop(best, 0.7); if (Math.min(...m) < 0) Sound.boing(1.5); }
+  } else if (s.phase === 'guess' && g > lastGuessed) Sound.snip();
+  lastPlayers = s.players.length; lastGuessed = g;
+}
+function show(x) {
+  s = x; const key = s.phase + s.round, fresh = key !== lastKey; lastKey = key;
+  const l = artFor('board', 'logo'); $('logo').textContent = '';
+  if (l) { const i = new Image(); i.src = l; i.alt = 'Yesteryear'; $('logo').append(i); } else $('logo').append(clip('Yesteryear', 'letter'));
+  const bg = artFor('board', 'background'); if (bg) document.body.style.background = `url("${bg}") center/cover`;
+  drawTrack(); side(); sounds(fresh);
+  if (fresh) { const b = $('side'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  clock();
+}
+let shown;
+function clock() {
+  const t = document.querySelector('.timer'); if (!t) return;
+  const n = Math.max(0, Math.ceil((s.endsAt - Date.now()) / 1000)); t.textContent = n; t.classList.toggle('low', n <= 10);
+  if (n !== shown && n <= 10 && n > 0 && s.phase === 'guess') Sound.tick(); shown = n;
+}
+setInterval(clock, 200); addEventListener('resize', () => s && drawTrack());
+// TV remotes: arrow keys move between buttons, Enter presses them.
+addEventListener('keydown', (e) => {
+  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
+  const b = [...document.querySelectorAll('button')]; if (!b.length) return; e.preventDefault();
+  b[(b.indexOf(document.activeElement) + d + b.length) % b.length].focus();
+});
+startHost(show, (m) => { netMsg = m; if (s) side(); });
+findArt().then(() => { trackKey = ''; show(s); });
+</script></body></html>

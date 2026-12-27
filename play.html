@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css"></head>
+<body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
+<script src="peerjs.min.js"></script><script src="shared.js"></script><script src="net.js"></script>
+<script>
+const card = document.getElementById('card');
+document.getElementById('logo').append(clip('Yesteryear', 'letter'));
+let s, lastKey = '', piece = null, order = null;
+// ?solo=1 keeps players separate per tab, so one computer can test several players.
+const store = new URLSearchParams(location.search).has('solo') ? sessionStorage : localStorage;
+const room = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+let send = null, me = {}; try { me = JSON.parse(store.getItem('yy-' + room)) || {}; } catch {}
+function save(m) { me = m; try { store.setItem('yy-' + room, JSON.stringify(m)); } catch {} }
+const err = el('div', 'err'); err.setAttribute('role', 'alert');
+async function go(name, body) { err.textContent = ''; Sound.on(); Sound.snip(); try { return await send(name, { ...body, token: me.token }); } catch (e) { err.textContent = e.message; } }
+function btn(t, fn, cls = '') { const b = el('button', 'btn ' + cls, t); b.type = 'button'; b.onclick = fn; return b; }
+
+function joinForm() {
+  const f = el('form'); f.style.cssText = 'display:flex;flex-direction:column;gap:16px';
+  const n = el('input'); n.maxLength = 14; n.autocomplete = 'off'; n.name = 'name';
+  const y = el('input'); y.inputMode = 'numeric'; y.maxLength = 4; y.autocomplete = 'off'; y.placeholder = '1985'; y.name = 'born';
+  const l1 = el('label', '', 'Your name'); l1.append(n); const l2 = el('label', '', 'Year you were born'); l2.append(y);
+  const grid = el('div', 'pieces'); grid.id = 'grid';
+  const go1 = el('button', 'btn', 'Join the game'); go1.type = 'submit';
+  f.append(clip("Who's playing?", 'letter', 'title'), l1, l2, el('strong', '', 'Pick your piece'), grid, err, go1);
+  f.onsubmit = async (e) => { e.preventDefault(); const r = await go('join', { name: n.value, born: y.value, piece }); if (r) { save(r); render(true); } };
+  card.append(f); pieces();
+}
+function pieces() {
+  const grid = document.getElementById('grid'); if (!grid) return; grid.textContent = '';
+  order = order || [...s.pieces].sort(() => Math.random() - 0.5);
+  const taken = s.players.map((p) => p.piece); if (taken.includes(piece)) piece = null;
+  order.forEach((id) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', PIECE_NAMES[id]); b.setAttribute('aria-pressed', piece === id); b.disabled = taken.includes(id); b.append(pieceEl(id)); b.onclick = () => { piece = id; Sound.on(); Sound.snip(); pieces(); }; grid.append(b); });
+}
+function guessForm() {
+  const f = el('form'); f.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+  const y = el('input', 'guess'); y.inputMode = 'numeric'; y.maxLength = 4; y.autocomplete = 'off'; y.setAttribute('aria-label', 'Your year');
+  const st = el('div', 'step');
+  [-10, -1, 1, 10].forEach((d) => { const b = el('button', '', d > 0 ? `+${d}` : `\u2212${-d}`); b.type = 'button'; b.onclick = () => { y.value = Math.min(s.now, (Number(y.value) || Math.round((s.now + s.finish) / 2)) + d); }; st.append(b); });
+  const b = el('button', 'btn', 'Lock it in'); b.type = 'submit';
+  f.append(y, st, err, b); f.onsubmit = (e) => { e.preventDefault(); go('guess', { year: y.value }); }; return f;
+}
+function render(force) {
+  const p = s.players.find((x) => x.id === me.id), key = [s.phase, s.round, !!p, p && p.guessed].join();
+  if (!force && key === lastKey) { if (s.phase === 'lobby') { pieces(); count(); } return; }
+  lastKey = key; card.textContent = ''; err.textContent = '';
+  if (!p) { if (s.phase === 'lobby') joinForm(); else card.append(clip('Game in progress', 'word', 'title'), el('p', '', 'Keep this page open. You can join when the next group starts.')); return; }
+  const turn = s.players.find((x) => x.id === s.turn);
+  if (s.phase === 'lobby') { const w = el('div', 'who'); w.append(pieceEl(p.piece), el('span', '', `${p.name}, you're in!`)); const c = el('p'); c.id = 'count'; card.append(w, c, err, btn('Everyone is here, start', () => go('start'), 'alt')); count(); }
+  if (s.phase === 'category') {
+    if (turn.id === p.id) { card.append(clip('Your turn. Pick one!', 'word', 'title')); Object.entries(CATS).forEach(([k, c]) => { const b = btn(c.name, () => go('category', { category: k }), 'cat'); b.style.background = c.color; card.append(b); }); card.append(err); }
+    else card.append(clip(`${turn.name} is picking a category`, 'word', 'title'));
+  }
+  if (s.phase === 'guess') {
+    card.append(clip(s.question.text, 'word', 'q'));
+    if (p.guessed) card.append(el('strong', '', 'Locked in. Waiting for everyone else.')); else card.append(guessForm());
+  }
+  if (s.phase === 'reveal') {
+    const r = s.results.find((x) => x.id === p.id);
+    const msg = r.diff == null ? 'No guess this time, so you stay put.' : r.diff === 0 ? 'Spot on! Forward 5 spaces.' : r.move > 0 ? `Off by ${r.diff}. Forward ${r.move}.` : r.move === 0 ? `Off by ${r.diff}. You stay put.` : `Off by ${r.diff}. Back 2 spaces.`;
+    card.append(clip(String(s.answer), 'letter', 'year'), el('strong', '', msg));
+    if (navigator.vibrate) navigator.vibrate(r.diff === 0 ? [80, 50, 80, 50, 200] : r.move < 0 ? 400 : 60);
+  }
+  if (s.phase === 'over') card.append(clip(s.winners.includes(p.id) ? 'You win!' : 'Good game!', 'letter', 'title'), btn('Play again', () => go('start'), 'alt'));
+}
+function count() { const c = document.getElementById('count'); if (c) c.textContent = `${s.players.length} ${s.players.length === 1 ? 'player' : 'players'} so far: ${s.players.map((x) => x.name).join(', ')}`; }
+const net = document.getElementById('net');
+function codeForm() {
+  const f = el('form'); f.style.cssText = 'display:flex;flex-direction:column;gap:16px';
+  const c = el('input', 'guess'); c.name = 'room'; c.maxLength = 4; c.autocomplete = 'off'; c.autocapitalize = 'characters';
+  const l = el('label', '', 'Room code from the big screen'); l.append(c);
+  const b = el('button', 'btn', 'Find my game'); b.type = 'submit'; f.append(l, b); f.method = 'get'; card.append(f);
+}
+if (room) {
+  net.textContent = `Connecting to game ${room}…`;
+  send = joinRoom(room, { onState: (x) => { s = x; render(); }, onStatus: (m) => { net.textContent = m; } });
+  findArt().then(() => { if (s && ART.length) pieces(); });
+} else { card.append(clip('Join a game', 'letter', 'title')); codeForm(); }
+</script></body></html>

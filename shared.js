@@ -1,0 +1,90 @@
+// Placeholder clip art, magazine lettering and sound effects.
+const CATS = {
+  history: { name: 'History', color: '#f5b700' },
+  sports: { name: 'Sports', color: '#19a974' },
+  entertainment: { name: 'Entertainment', color: '#ff5d8f' },
+  musicart: { name: 'Music & Art', color: '#a98bff' },
+  today: { name: 'Happened Today', color: '#00a6d6' },
+};
+const PIECE_NAMES = { phone: 'Rotary Phone', flamingo: 'Lawn Flamingo', cassette: 'Mixtape', toaster: 'Toaster', lavalamp: 'Lava Lamp', skate: 'Roller Skate', tv: 'Old TV', cactus: 'Cactus', fish: 'Suspicious Fish', teapot: 'Teapot', discoball: 'Disco Ball', robot: 'Tin Robot' };
+const S = (b) => `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
+const DRAW = {
+  phone: S('<path fill="#e4312b" d="M22 48h56l12 38H10z"/><path fill="#e4312b" d="M8 38c0-24 84-24 84 0v10H70V38H30v10H8z"/><circle fill="#fff" cx="50" cy="66" r="15"/><circle fill="#111" cx="50" cy="66" r="4"/>'),
+  flamingo: S('<path d="M48 64v30M58 64v30" stroke="#111"/><ellipse fill="#ff6fa5" cx="54" cy="54" rx="28" ry="16"/><path d="M34 48C12 38 46 26 32 12" stroke="#111" stroke-width="13"/><path d="M34 48C12 38 46 26 32 12" stroke="#ff6fa5" stroke-width="7"/><circle fill="#ff6fa5" cx="28" cy="13" r="8"/><path fill="#111" d="M20 13l-10 10 13-3z"/>'),
+  cassette: S('<rect fill="#f5b700" x="6" y="22" width="88" height="58" rx="6"/><rect fill="#fff" x="16" y="30" width="68" height="28"/><circle fill="#111" cx="34" cy="46" r="7"/><circle fill="#111" cx="66" cy="46" r="7"/><path fill="#7b4bff" d="M26 80l6-14h36l6 14z"/>'),
+  toaster: S('<path fill="#c98a45" d="M26 40V20c0-8 20-8 20 0v20M54 40V20c0-8 20-8 20 0v20"/><path fill="#a9d6e5" d="M10 84V48c0-10 8-12 14-12h52c6 0 14 2 14 12v36z"/><path d="M80 52v16M28 60h36"/>'),
+  lavalamp: S('<path fill="#111" d="M36 14h28l-4-10H40z"/><path fill="#7b4bff" d="M36 14h28l10 52H26z"/><circle fill="#ff8c1a" cx="46" cy="50" r="9"/><circle fill="#ff8c1a" cx="55" cy="30" r="6"/><path fill="#f5b700" d="M26 66h48l-12 14 12 14H26l12-14z"/>'),
+  skate: S('<path fill="#fff" d="M28 8h30v30c4 10 30 6 32 26H28z"/><path d="M58 20H46M58 30H46"/><path fill="#19a974" d="M22 64h72v8H22z"/><circle fill="#ff5d8f" cx="36" cy="82" r="10"/><circle fill="#ff5d8f" cx="80" cy="82" r="10"/>'),
+  tv: S('<path d="M50 26L32 6M50 26L70 6"/><rect fill="#b5652b" x="8" y="26" width="84" height="58" rx="6"/><rect fill="#9ff0e0" x="16" y="34" width="52" height="42" rx="10"/><circle fill="#fff" cx="80" cy="44" r="5"/><circle fill="#fff" cx="80" cy="60" r="5"/><path d="M22 84v10M78 84v10"/>'),
+  cactus: S('<path fill="#19a974" d="M40 72V18c0-14 20-14 20 0v22h8V30c0-9 14-9 14 0v24H60v18z"/><path fill="#19a974" d="M40 58H18V38c0-9 13-9 13 0v8h9z"/><path fill="#e4312b" d="M28 72h44l-6 24H34z"/><path d="M50 22v8M50 40v8"/>'),
+  fish: S('<path fill="#00a6d6" d="M66 50l28-22v44z"/><ellipse fill="#00a6d6" cx="42" cy="50" rx="36" ry="24"/><circle fill="#fff" cx="26" cy="44" r="9"/><circle fill="#111" cx="28" cy="46" r="3"/><path d="M14 33l18 3M10 60l14-2M48 40c8 6 8 14 0 20"/>'),
+  teapot: S('<path d="M76 46c24-6 20 32-4 26"/><path fill="#ff5d8f" d="M24 60L4 40l8-4 18 12z"/><path fill="#ff5d8f" d="M22 58c0-34 56-34 56 0 0 20-10 28-28 28S22 78 22 58z"/><path d="M36 34h28"/><circle fill="#f5b700" cx="50" cy="24" r="7"/><circle fill="#fff" cx="50" cy="60" r="8"/>'),
+  discoball: S('<path d="M50 4v12"/><circle fill="#cfd4ff" cx="50" cy="54" r="38"/><path d="M14 42h72M12 56h76M18 72h64M50 16v76M50 16C22 30 22 78 50 92M50 16c28 14 28 62 0 76"/><path fill="#ff5d8f" d="M36 42h14v14H34z"/><path fill="#f5b700" d="M50 56h16l-3 16H50z"/>'),
+  robot: S('<path d="M50 16V6"/><rect fill="#c9ced6" x="28" y="16" width="44" height="30" rx="3"/><circle fill="#f5b700" cx="40" cy="28" r="5"/><circle fill="#f5b700" cx="60" cy="28" r="5"/><path d="M40 39h20M20 56L8 74M80 56l12 18"/><rect fill="#e4312b" x="20" y="48" width="60" height="32"/><circle fill="#fff" cx="38" cy="64" r="6"/><path d="M54 60h16M54 68h16M36 80v14M64 80v14"/>'),
+};
+let ART = [];
+// Uses public/art/<name>.png when it exists, otherwise the built-in drawing.
+function artFor(prefix, id) {
+  const f = ART.find((a) => a.replace(/\.\w+$/, '') === `${prefix}-${id}`);
+  return f ? `art/${encodeURIComponent(f)}` : null;
+}
+function pieceEl(id) {
+  const d = document.createElement('span'); d.className = 'piece';
+  const src = artFor('piece', id);
+  if (src) { const i = new Image(); i.src = src; i.alt = ''; d.append(i); } else d.innerHTML = DRAW[id] || '';
+  return d;
+}
+
+// Magazine cut-out lettering. Seeded so it doesn't jump around on every update.
+function rng(str) { let h = 7; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0; return () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }; }
+const FONTS = ['Impact,"Arial Narrow",sans-serif', '"Arial Black",Arial,sans-serif', 'Georgia,serif', '"Courier New",monospace', '"Times New Roman",serif', '"Trebuchet MS",sans-serif', 'Rockwell,"Roboto Slab",Georgia,serif'];
+const PAPERS = [['#fff', '#111'], ['#111', '#fff'], ['#f5b700', '#111'], ['#e4312b', '#fff'], ['#dfe3e6', '#111'], ['#fff', '#d3125a'], ['#123c9c', '#fff'], ['#9ff0e0', '#111']];
+function clip(text, unit = 'word', cls = '') {
+  const box = document.createElement('div'); box.className = `clip ${unit} ${cls}`;
+  box.setAttribute('role', 'text'); box.setAttribute('aria-label', text);
+  const r = rng(text + unit); let last = -1;
+  text.split(/\s+/).forEach((w) => {
+    const word = document.createElement('span'); word.className = 'cw'; word.setAttribute('aria-hidden', 'true');
+    (unit === 'letter' ? [...w] : [w]).forEach((t) => {
+      const s = document.createElement('span'); s.className = 'cut'; s.textContent = unit === 'letter' ? (r() > 0.35 ? t.toUpperCase() : t.toLowerCase()) : (r() > 0.8 ? t.toUpperCase() : t);
+      let p; do { p = Math.floor(r() * PAPERS.length); } while (p === last); last = p;
+      const j = () => (r() * 0.13).toFixed(2) + 'em', k = () => `calc(100% - ${j()})`;
+      s.style.cssText = `background:${PAPERS[p][0]};color:${PAPERS[p][1]};font-family:${FONTS[Math.floor(r() * FONTS.length)]};transform:rotate(${(r() * 8 - 4).toFixed(1)}deg);font-size:${(0.88 + r() * 0.28).toFixed(2)}em;clip-path:polygon(${j()} ${j()},${k()} ${j()},${k()} ${k()},${j()} ${k()})`;
+      word.append(s);
+    });
+    box.append(word);
+  });
+  return box;
+}
+
+const Sound = (() => {
+  let c;
+  const on = () => { c = c || new (window.AudioContext || window.webkitAudioContext)(); c.resume(); };
+  const ready = () => c && c.state === 'running';
+  function tone(f1, f2, dur, type = 'square', vol = 0.12, at = 0) {
+    if (!ready()) return; const t = c.currentTime + at, o = c.createOscillator(), v = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+    v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.0008, t + dur); o.connect(v).connect(c.destination); o.start(t); o.stop(t + dur);
+  }
+  function noise(dur, freq, vol = 0.25, at = 0, q = 1, end = freq) {
+    if (!ready()) return; const t = c.currentTime + at, b = c.createBuffer(1, c.sampleRate * dur, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = q;
+    f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(end, t + dur);
+    v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.0008, t + dur); s.connect(f).connect(v).connect(c.destination); s.start(t);
+  }
+  return {
+    on, ready,
+    snip() { noise(0.05, 5200, 0.5); noise(0.07, 3400, 0.5, 0.09); },
+    stamp() { tone(150, 40, 0.18, 'sine', 0.6); noise(0.06, 900, 0.5); },
+    tick() { noise(0.02, 2600, 0.35, 0, 6); },
+    rip() { for (let i = 0; i < 9; i++) noise(0.05, 1500 + i * 350, 0.3, i * 0.028); },
+    rewind() { for (let i = 0; i < 16; i++) tone(300 + i * 95 + (i % 2) * 220, 700 + i * 110, 0.07, 'sawtooth', 0.05, i * 0.06); noise(1, 900, 0.15, 0, 2, 5000); tone(90, 40, 0.12, 'square', 0.25, 1.02); },
+    hop(n, at = 0) { for (let i = 0; i < n; i++) tone(320 + i * 90, 640 + i * 120, 0.13, 'triangle', 0.25, at + i * 0.15); },
+    boing(at = 0) { for (let i = 0; i < 6; i++) tone(260 - i * 28, 120, 0.14, 'sawtooth', 0.1, at + i * 0.09); },
+    bullseye(at = 0) { [660, 880, 1320, 1760].forEach((f, i) => tone(f, f, 0.5, 'sine', 0.2, at + i * 0.08)); },
+    win() { [392, 523, 659, 784, 659, 784, 1046].forEach((f, i) => { tone(f, f, 0.28, 'square', 0.1, i * 0.15); tone(f / 2, f / 2, 0.28, 'triangle', 0.2, i * 0.15); }); noise(1.2, 6000, 0.12, 0.9); },
+  };
+})();
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
