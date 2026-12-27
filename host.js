@@ -29,7 +29,8 @@ let g = fresh();
 function fresh() {
   return { phase: 'lobby', length: 'quick', players: [], round: 0, turn: 0, category: null, q: null, results: null, winners: null, deadline: 0 };
 }
-const oldest = () => Math.min(NOW, ...g.players.map((p) => p.born));
+// Until someone joins, the board is drawn 60 years long with ? on each space.
+const oldest = () => (g.players.length ? Math.min(...g.players.map((p) => p.born)) : NOW - 60);
 function spaces() {
   const span = Math.max(10, NOW - oldest());
   return g.length === 'full' ? span : Math.min(span, SPACES[g.length]);

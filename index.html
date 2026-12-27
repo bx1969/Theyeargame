@@ -19,7 +19,7 @@ function cell(i, n) {
   return { x: c * 100 / cols, y: r * 100 / rows, w: 100 / cols, h: 100 / rows };
 }
 function drawTrack() {
-  const n = s.years.length - 1, key = s.years.join();
+  const n = s.years.length - 1, open = s.finish != null, key = s.years.join() + open;
   if (key !== trackKey) {
     trackKey = key; $('track').textContent = ''; toks = {};
     s.years.forEach((y, i) => {
@@ -27,7 +27,7 @@ function drawTrack() {
       d.style.cssText = `left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%`;
       b.style.cssText = `background:${TINTS[(i * 5 + (i >> 2)) % TINTS.length]};transform:rotate(${((i * 37) % 7 - 3) * 0.6}deg)`;
       if (i === 0) b.append(el('b', '', 'NOW')); if (i === n) b.append(el('b', '', 'FINISH'));
-      b.append(String(y)); d.append(b); $('track').append(d);
+      b.append(open || i === 0 ? String(y) : '?'); d.append(b); $('track').append(d);
     });
   }
   const at = {};
