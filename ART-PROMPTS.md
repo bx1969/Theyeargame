@@ -31,7 +31,10 @@ Add to each one: "Single object, centered, full object visible, isolated on a tr
 |---|---|
 | cat-history.png | A marble statue bust wearing astronaut goggles, a sailing ship riding in its hair, a cracked pocket watch behind it |
 | cat-sports.png | A giant hand made of stitched baseball leather holding a trophy that overflows with mismatched balls |
-| cat-entertainment.png | A movie projector with chicken legs projecting a beam of popcorn and stars |
+| cat-popculture.png | A gumball machine full of tiny gadgets and toys, wearing roller skates and oversized star sunglasses |
+| cat-movies.png | A movie projector with chicken legs projecting a beam of popcorn and stars |
+| cat-television.png | A stack of old televisions balanced like a totem pole, each screen showing a different cartoonish eye or mouth |
+| cat-fashion.png | A dressmaker's mannequin with a flower bouquet for a head, one platform boot and a giant zipper for a tail |
 | cat-musicart.png | An electric guitar melting into a paint palette, with a gramophone horn blooming like a flower |
 | cat-today.png | A tear-off calendar page folded into a paper airplane, towing an alarm clock through a hole in the sky |
 

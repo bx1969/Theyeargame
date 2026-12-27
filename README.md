@@ -22,9 +22,12 @@ A party game: see an event, guess the year, and race back in time to the oldest 
 ## Change it
 
 - Questions: `questions.js`
+- Check every question and picture: open `check.html` (spoilers)
 - Scoring, timers and board length: top of `host.js`
 - Art: add pictures to `art/` using the names in `ART-PROMPTS.md`
 
 Phones connect directly to the board's browser. PeerJS's free public service introduces them, and some networks block that kind of connection. "Happened Today" uses Wikipedia's On This Day feed, with a small built-in backup list.
+
+Pictures load from Wikimedia Commons, and only freely licensed ones are used. Credits appear with each answer.
 
 Includes PeerJS and qrcode-generator (both MIT license).

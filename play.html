@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css?v=4"></head>
+<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css?v=5"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
-<script src="peerjs.min.js"></script><script src="shared.js"></script><script src="net.js"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=5"></script><script src="net.js?v=5"></script>
 <script>
 const card = document.getElementById('card');
 document.getElementById('logo').append(clip('Yesteryear', 'letter'));
@@ -42,7 +42,7 @@ function guessForm() {
   f.append(y, st, err, b); f.onsubmit = (e) => { e.preventDefault(); go('guess', { year: y.value }); }; return f;
 }
 function render(force) {
-  const p = s.players.find((x) => x.id === me.id), key = [s.phase, s.round, !!p, p && p.guessed].join();
+  const p = s.players.find((x) => x.id === me.id), key = [s.phase, s.round, !!p, p && p.guessed, s.phase === 'guess' && !p?.guessed && s.question.text].join();
   if (!force && key === lastKey) { if (s.phase === 'lobby') { pieces(); count(); } return; }
   lastKey = key; card.textContent = ''; err.textContent = '';
   if (!p) { if (s.phase === 'lobby') joinForm(); else card.append(clip('Game in progress', 'word', 'title'), el('p', '', 'Keep this page open. You can join when the next group starts.')); return; }
@@ -53,6 +53,7 @@ function render(force) {
     else card.append(clip(`${turn.name} is picking a category`, 'word', 'title'));
   }
   if (s.phase === 'guess') {
+    if (s.question.img) card.append(photo(s.question.img));
     card.append(clip(s.question.text, 'word', 'q'));
     if (p.guessed) card.append(el('strong', '', 'Locked in. Waiting for everyone else.')); else card.append(guessForm());
   }

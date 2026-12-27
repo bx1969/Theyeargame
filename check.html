@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Yesteryear: question check</title><style>
+body{font:15px Arial,sans-serif;margin:16px;background:#fff;color:#111}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+figure{margin:0;border:2px solid #111;padding:6px}img{width:100%;height:110px;object-fit:contain;background:#dfe3e6}figcaption{font-size:12px}b{font-size:15px}.clue{background:#f5b700}
+</style></head><body><h1>Question check (spoilers!)</h1><p>Yellow cards use the picture as the clue. Add ?cat=movies to the address to see one category.</p><p id="sum">Loading…</p><div id="grid"></div>
+<script src="questions.js?v=5"></script><script src="pictures.js?v=5"></script><script>
+loadPictures().then(() => {
+  const cat = new URLSearchParams(location.search).get('cat'), clue = new URLSearchParams(location.search).has('clue'), miss = [], grid = document.getElementById('grid'); let n = 0;
+  Object.entries(Q).forEach(([k, list]) => { if (k === 'dated' || (cat && k !== cat)) return; list.forEach((q) => {
+    if (clue && !q.clue) return; n++; const p = PIC[q.page]; if (!p) miss.push((q.clue ? '[clue] ' : '') + q.page);
+    const f = document.createElement('figure'); if (q.clue) f.className = 'clue';
+    if (p) { const i = new Image(); i.src = p.url.replace(/\/960px-/, '/250px-'); i.alt = ''; i.loading = 'lazy'; f.append(i); }
+    const c = document.createElement('figcaption'), b = document.createElement('b'); b.textContent = q.year + ' '; c.append(b, q.full); f.append(c); grid.append(f); }); });
+  document.getElementById('sum').textContent = `${n} questions, ${n - miss.length} with pictures. No picture: ${miss.join('; ') || 'none'}`;
+});
+</script></body></html>

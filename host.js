@@ -8,6 +8,7 @@ function secret(n) { return Array.from({ length: n }, () => LETTERS[randomInt(LE
 // ---- Rules you can change -------------------------------------------------
 const TIMES = { category: 30, guess: 45, reveal: 14 }; // seconds
 const SPACES = { quick: 20, classic: 35 };             // "full" = one space per year
+const PICTURE_CLUES = 0.5; // how often to pick a "what year is this from?" picture, when one is left
 const OLDER_BY = 10; // questions reach this many years before the oldest player's birth
 function score(diff) {
   if (diff === 0) return 5;
@@ -19,7 +20,7 @@ function score(diff) {
 // ---------------------------------------------------------------------------
 
 const PIECES = ['phone', 'flamingo', 'cassette', 'toaster', 'lavalamp', 'skate', 'tv', 'cactus', 'fish', 'teapot', 'discoball', 'robot'];
-const CAT_IDS = ['history', 'sports', 'entertainment', 'musicart', 'today'];
+const CAT_IDS = ['history', 'popculture', 'movies', 'television', 'fashion', 'sports', 'musicart', 'today'];
 
 let timer = null;
 let used = new Set();
@@ -47,7 +48,10 @@ function view() {
     players: g.players.map((p) => ({ id: p.id, name: p.name, piece: p.piece, pos: p.pos, guessed: p.guess != null })),
     turn: g.players[g.turn] ? g.players[g.turn].id : null,
     category: g.category,
-    question: g.q && { text: g.q.text, label: g.q.label || null },
+    question: g.q && {
+      text: g.phase === 'guess' ? g.q.text : g.q.full, label: g.q.label || null, img: g.q.img || null,
+      credit: g.phase === 'reveal' ? g.q.credit || null : null,
+    },
     answer: g.phase === 'reveal' || g.phase === 'over' ? g.q && g.q.year : null,
     results: g.results, winners: g.winners,
     remaining: g.deadline ? Math.max(0, g.deadline - Date.now()) : 0,
@@ -90,7 +94,7 @@ function cleanWiki(j) {
   return [...(j.selected || []), ...(j.events || [])]
     .filter((e) => e.text && e.text.length < 170 && !/\b(1\d|20)\d\d\b/.test(e.text) && !grim.test(e.text))
     .filter((e) => !seen.has(e.text) && seen.add(e.text))
-    .map((e) => ({ text: e.text, year: e.year, label: 'On this day' }));
+    .map((e) => ({ full: e.text, year: e.year, label: 'On this day', img: (e.pages || []).map((p) => freePic(p.thumbnail)).find(Boolean) || null }));
 }
 function todayPool() {
   const [m, d] = monthDay();
@@ -102,15 +106,17 @@ function todayPool() {
 function pickQuestion(cat) {
   const min = oldest() - OLDER_BY;
   const ok = (q) => q.year >= min && q.year <= NOW;
-  const isNew = (q) => !used.has(q.text);
+  const isNew = (q) => !used.has(q.full);
   const pools = cat === 'today' ? Object.values(todayPool()) : [Q[cat]];
   let list = [];
   for (const p of pools) { list = p.filter((q) => ok(q) && isNew(q)); if (list.length) break; }
   if (!list.length) list = pools.flat().filter(ok);
   if (!list.length) list = pools.flat().sort((a, b) => b.year - a.year).slice(0, 8);
-  const q = list[randomInt(list.length)];
-  used.add(q.text);
-  return q;
+  const clues = list.filter((q) => q.clue && PIC[q.page]);
+  if (clues.length && randomInt(100) < PICTURE_CLUES * 100) list = clues;
+  const q = list[randomInt(list.length)], pic = PIC[q.page];
+  used.add(q.full);
+  return { full: q.full, year: q.year, label: q.label, text: pic && q.clue ? q.clue : q.full, img: pic ? pic.url : q.img, file: pic ? pic.file : null };
 }
 
 function startGame() {
@@ -127,9 +133,15 @@ function toCategory() {
   push();
 }
 function choose(cat) {
-  g.category = cat; g.q = pickQuestion(cat); g.phase = 'guess';
+  g.category = cat; const q = g.q = pickQuestion(cat); g.phase = 'guess';
+  if (q.img) pictureCredit(q.file).then((c) => { q.credit = c; if (g.q === q && g.phase === 'reveal') push(); });
   wait(TIMES.guess, reveal);
   push();
+}
+// The picture didn't load: ask the question in words instead.
+function pictureFailed(url) {
+  if (!g.q || g.q.img !== url) return;
+  g.q.img = null; g.q.text = g.q.full; push();
 }
 function reveal() {
   const n = spaces();
@@ -237,7 +249,7 @@ function openRoom(tries = 0) {
 }
 let roomStatus = () => {};
 function startHost(cb, statusCb) {
-  onState = cb; roomStatus = statusCb; restore(); openRoom(); loadToday(); push();
+  onState = cb; roomStatus = statusCb; restore(); openRoom(); loadToday(); loadPictures(); push();
   setInterval(() => links.forEach((c) => { if (c.open) c.send({ hi: 1 }); }), 4000);
 }
 async function act(name, body = {}) { return actions[name](body); }

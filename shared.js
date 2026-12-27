@@ -1,8 +1,11 @@
 // Placeholder clip art, magazine lettering and sound effects.
 const CATS = {
   history: { name: 'History', color: '#f5b700' },
-  sports: { name: 'Sports', color: '#19a974' },
-  entertainment: { name: 'Entertainment', color: '#ff5d8f' },
+  popculture: { name: 'Pop Culture', color: '#ff8c1a' },
+  movies: { name: 'Movies', color: '#ff7a70' },
+  television: { name: 'Television', color: '#5fd0c0' },
+  fashion: { name: 'Fashion', color: '#ff7fb0' },
+  sports: { name: 'Sports & Leisure', color: '#4cc98a' },
   musicart: { name: 'Music & Art', color: '#a98bff' },
   today: { name: 'Happened Today', color: '#00a6d6' },
 };
@@ -87,4 +90,8 @@ const Sound = (() => {
   };
 })();
 
+function photo(url, onFail) {
+  const f = document.createElement('div'), i = new Image(); f.className = 'photo'; i.alt = 'Picture clue'; i.referrerPolicy = 'no-referrer-when-downgrade';
+  i.onerror = () => { f.remove(); if (onFail) onFail(url); }; i.src = url; f.append(i); return f;
+}
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }

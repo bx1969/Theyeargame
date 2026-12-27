@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=4"></head>
+<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=5"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js"></script><script src="questions.js"></script><script src="net.js"></script><script src="host.js?v=4"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=5"></script><script src="questions.js?v=5"></script><script src="net.js?v=5"></script><script src="pictures.js?v=5"></script><script src="host.js?v=5"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 const TINTS = ['#fff', '#f5b700', '#9ff0e0', '#ffb3cc', '#dfe3e6', '#c9bcff'];
@@ -69,17 +69,20 @@ function side() {
     const c = CATS[s.category], t = el('div', 'tag', s.question.label || c.name); t.style.background = c.color; t.style.color = '#111'; box.append(t);
   }
   if (s.phase === 'guess') {
-    box.append(clip(s.question.text, 'word', s.question.text.length > 75 ? 'q long' : 'q'));
-    const src = artFor('cat', s.category); if (src) { const i = new Image(); i.src = src; i.alt = ''; i.className = 'catart'; box.append(i); }
+    if (s.question.img) box.append(photo(s.question.img, pictureFailed));
+    box.append(clip(s.question.text, 'word', s.question.text.length > 75 || s.question.img ? 'q long' : 'q'));
+    const src = !s.question.img && artFor('cat', s.category); if (src) { const i = new Image(); i.src = src; i.alt = ''; i.className = 'catart'; box.append(i); }
     box.append(el('div', 'timer'), el('div', '', `${s.players.filter((p) => p.guessed).length} of ${s.players.length} guesses in`));
   }
   if (s.phase === 'reveal') {
-    box.append(el('div', '', s.question.text), clip(String(s.answer), 'letter', 'year'));
+    const top = el('div', 'answer'), words = el('div'); words.append(el('div', '', s.question.text), clip(String(s.answer), 'letter', 'year'));
+    top.append(words); if (s.question.img) top.append(photo(s.question.img, pictureFailed)); box.append(top);
     const l = el('div', s.players.length > 5 ? 'list many' : 'list');
     [...s.results].sort((a, b) => (a.diff ?? 999) - (b.diff ?? 999)).forEach((r) => {
       const p = s.players.find((x) => x.id === r.id), d = who(p, r.move > 0 ? `+${r.move}` : String(r.move).replace('-', '\u2212'));
       d.children[1].textContent = `${p.name}: ${r.guess ?? 'no guess'}`; l.append(d);
     });
+    if (s.question.credit) box.append(el('div', 'credit', s.question.credit));
     box.append(l, btn('Next', () => act('next'), 'alt'));
   }
   if (s.phase === 'over') {
