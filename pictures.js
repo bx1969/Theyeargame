@@ -2,7 +2,18 @@
 const PIC = {};
 const freePic = (t) => (t && t.source && t.source.includes('/wikipedia/commons/') ? t.source : null);
 async function loadPictures() {
-  const pages = [...new Set(Object.values(Q).flat().map((q) => q.page).filter(Boolean))];
+  const all = [...new Set(Object.values(Q).flat().map((q) => q.page).filter(Boolean))];
+  await Promise.all([loadPages(all.filter((p) => !p.startsWith('File:'))), loadFiles(all.filter((p) => p.startsWith('File:')))]);
+}
+async function loadFiles(files) {
+  if (!files.length) return;
+  try {
+    const u = new URLSearchParams({ action: 'query', prop: 'imageinfo', iiprop: 'url', iiurlwidth: 960, format: 'json', formatversion: 2, origin: '*', titles: files.slice(0, 50).join('|') });
+    const { query } = await (await fetch(`https://commons.wikimedia.org/w/api.php?${u}`)).json();
+    query.pages.forEach((p) => { if (p.imageinfo) PIC[p.title] = { url: p.imageinfo[0].thumburl || p.imageinfo[0].url, file: p.title.slice(5) }; });
+  } catch (e) { console.log('Pictures: some could not be loaded.', e.message); }
+}
+async function loadPages(pages) {
   const groups = []; while (pages.length) groups.push(pages.splice(0, 50));
   await Promise.all(groups.map(async (titles) => {
     try {

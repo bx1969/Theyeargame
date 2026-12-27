@@ -2,6 +2,7 @@
 //   Question|year
 //   Question|year|Wikipedia page whose main picture goes with it
 //   Question|year|Wikipedia page|Short question to ask when the picture IS the clue
+// To use one exact picture, put its Wikimedia Commons name instead: File:Example.jpg
 // If a picture can't load, the first version of the question is asked instead.
 const Q = {};
 const parse = (s) => s.trim().split('\n').map((l) => {
@@ -53,7 +54,7 @@ What year was Nelson Mandela released from prison?|1990|Nelson Mandela
 What year did the Soviet Union dissolve?|1991|Mikhail Gorbachev
 What year did the Channel Tunnel open?|1994|Channel Tunnel
 What year did Hubble take the first Pillars of Creation photo?|1995|Pillars of Creation
-What year was Dolly the sheep born, the first mammal cloned from an adult cell?|1996|Dolly (sheep)|What year was this famous clone born?
+What year was Dolly the sheep born, the first mammal cloned from an adult cell?|1996|File:Dolly the sheep, National Museums of Scotland, Edinburgh - geograph.org.uk - 1301843.jpg|What year was this famous clone born?
 What year did Princess Diana die?|1997|Diana, Princess of Wales
 What year did Google become a company?|1998|Googleplex
 What year did Wikipedia launch?|2001|Jimmy Wales
@@ -81,22 +82,22 @@ What year did the Slinky first go on sale?|1945|Slinky|What year did this toy fi
 What year did Mr. Potato Head go on sale?|1952|Mr. Potato Head|What year did this toy go on sale?
 What year did the first McDonald's under Ray Kroc open in Illinois?|1955|Ray Kroc
 What year did the Hula Hoop craze sweep America?|1958|Hula hoop|What year did this toy become a giant craze?
-What year was the modern LEGO brick patented?|1958|Lego|What year was this toy's modern brick patented?
+What year was the modern LEGO brick patented?|1958|File:Lego Color Bricks.jpg|What year was this toy's modern brick patented?
 What year did the Barbie doll debut?|1959|Barbie|What year did this doll debut?
 What year did the Etch A Sketch go on sale?|1960|Etch A Sketch|What year did this toy go on sale?
-What year did the Easy-Bake Oven go on sale?|1963|Easy-Bake Oven|What year did this toy go on sale?
+What year did the Easy-Bake Oven go on sale?|1963|File:Premier model Easy Bake oven cropped.jpg|What year did this toy go on sale?
 What year was the lava lamp launched?|1963|Lava lamp|What year did this item launch?
 What year did G.I. Joe go on sale?|1964|G.I. Joe|What year did this toy go on sale?
 What year did the Ford Mustang debut?|1964|Ford Mustang (first generation)|What year did this car debut?
 What year did Twister go on sale?|1966|Twister (game)|What year did this game go on sale?
-What year did the first Hot Wheels cars go on sale?|1968|Hot Wheels|What year did these toys go on sale?
+What year did the first Hot Wheels cars go on sale?|1968|File:Hot Wheels Modellauto.jpg|What year did these toys go on sale?
 What year did Pong arrive in arcades?|1972|Pong|What year did this arrive in arcades?
 What year did Polaroid introduce the folding SX-70 camera?|1972|Polaroid SX-70|What year was this camera introduced?
 What year was the Pet Rock craze?|1975|Pet Rock|What year was this item a holiday craze?
 What year did the Atari 2600 go on sale?|1977|Atari 2600|What year did this go on sale?
 What year did Simon, the electronic memory game, debut?|1978|Simon (game)|What year did this game debut?
 What year did Speak & Spell debut?|1978|Speak & Spell (toy)|What year did this toy debut?
-What year did Sony release the first Walkman?|1979|Walkman|What year did the first one of these go on sale?
+What year did Sony release the first Walkman?|1979|File:Original Sony Walkman TPS-L2.JPG|What year did the first one of these go on sale?
 What year was Pac-Man released?|1980|Pac-Man
 What year did the Rubik's Cube go on sale worldwide?|1980|Rubik's Cube|What year did this puzzle go on sale worldwide?
 What year did the DeLorean car go into production?|1981|DMC DeLorean|What year did this car go into production?
@@ -108,7 +109,7 @@ What year did Coca-Cola launch New Coke?|1985|New Coke|What year did this drink 
 What year did the Nintendo Entertainment System reach US stores?|1985|Nintendo Entertainment System|What year did this first reach US stores?
 What year did Nintendo release the original Game Boy?|1989|Game Boy|What year was this released?
 What year did the Super Nintendo reach US stores?|1991|Super Nintendo Entertainment System|What year did this reach US stores?
-What year did the first PlayStation go on sale in Japan?|1994|PlayStation (console)|What year did this first go on sale in Japan?
+What year did the first PlayStation go on sale in Japan?|1994|File:PSX-Console-wController.jpg|What year did this first go on sale in Japan?
 What year was the Macarena a number one hit in the US?|1996|Los del Río
 What year did Tamagotchi debut in Japan?|1996|Tamagotchi|What year did this toy debut in Japan?
 What year did the Nintendo 64 come out?|1996|Nintendo 64|What year did this come out?
@@ -127,7 +128,7 @@ What year did Instagram launch?|2010|Kevin Systrom
 What year did the Ice Bucket Challenge take over social media?|2014|Ice Bucket Challenge|What year did this challenge take over social media?
 What year did Hamilton open on Broadway?|2015|Lin-Manuel Miranda
 What year was the fidget spinner craze?|2017|Fidget spinner|What year was this toy a craze?
-What year did the Nintendo Switch come out?|2017|Nintendo Switch|What year did this come out?
+What year did the Nintendo Switch come out?|2017|File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg|What year did this come out?
 What year did the Area 51 raid become a joke that drew thousands?|2019|Storm Area 51
 What year did ChatGPT launch?|2022|Sam Altman
 What year did the first Tesla Cybertrucks reach customers?|2023|Tesla Cybertruck|What year did the first of these reach customers?
@@ -196,7 +197,7 @@ What year did Christian Dior launch the New Look?|1947|Christian Dior
 What year did Chanel introduce the 2.55 quilted handbag?|1955|Chanel 2.55|What year was this handbag introduced?
 What year did Marilyn Monroe's white dress blow up in The Seven Year Itch, on screen?|1955|Marilyn Monroe
 What year did Grace Kelly marry in her famous lace wedding gown?|1956|Grace Kelly
-What year did Dr. Martens release its first boot?|1960|Dr. Martens|What year did this brand release its first boot?
+What year did Dr. Martens release its first boot?|1960|File:Pair of brown Dr Martens 1460 boots.jpg|What year did this brand release its first boot?
 What year did Audrey Hepburn wear the little black dress in Breakfast at Tiffany's?|1961|Audrey Hepburn
 What year did Jackie Kennedy wear her famous pink suit in Dallas?|1963|Jacqueline Kennedy Onassis
 What year did Yves Saint Laurent show his Mondrian dresses?|1965|Yves Saint Laurent (designer)
@@ -209,9 +210,9 @@ What year did Diane von Furstenberg introduce the wrap dress?|1974|Diane von Fü
 What year did Farrah Fawcett's red swimsuit poster come out?|1976|Farrah Fawcett
 What year did Brooke Shields star in the Calvin Klein jeans ads?|1980|Brooke Shields
 What year did Lady Diana marry in her famous puff-sleeved gown?|1981|Wedding dress of Lady Diana Spencer
-What year did the first Swatch watches go on sale?|1983|Swatch|What year did this brand of watch first go on sale?
-What year did Casio release the first G-Shock watch?|1983|G-Shock|What year did the first one of these come out?
-What year did the first Air Jordan sneakers go on sale to the public?|1985|Air Jordan|What year did the first pair of these go on sale to the public?
+What year did the first Swatch watches go on sale?|1983
+What year did Casio release the first G-Shock watch?|1983|File:CASIO G-Shock.jpg|What year did the first one of these come out?
+What year did the first Air Jordan sneakers go on sale to the public?|1985|File:Game Worn Air Jordan 1s.jpg|What year did the first pair of these go on sale to the public?
 What year did Nike release the first Air Max shoe?|1987|Nike Air Max|What year did the first pair in this line come out?
 What year did Anna Wintour become editor of American Vogue?|1988|Anna Wintour
 What year did Madonna wear the cone bra on her Blond Ambition tour?|1990|Madonna
@@ -221,9 +222,9 @@ What year was designer Gianni Versace murdered?|1997|Gianni Versace
 What year did Sex and the City start showing off Manolo Blahniks?|1998|Sarah Jessica Parker
 What year did Jennifer Lopez wear the plunging green Versace dress to the Grammys?|2000|Jennifer Lopez
 What year did Björk wear a swan dress to the Oscars?|2001|Björk
-What year were the first Crocs sold?|2002|Crocs|What year were the first of these sold?
+What year were the first Crocs sold?|2002|File:Crocs-synthetic-clogs.jpg|What year were the first of these sold?
 What year did Project Runway debut?|2004|Heidi Klum
-What year did the yellow Livestrong wristband come out?|2004|Livestrong wristband|What year did this wristband come out?
+What year did the yellow Livestrong wristband come out?|2004|File:Livestrong wristband.jpg|What year did this wristband come out?
 What year did The Devil Wears Prada come out in theaters?|2006|Meryl Streep
 What year did Lady Gaga wear a dress made of raw meat?|2010|Lady Gaga
 What year did Alexander McQueen die?|2010|Alexander McQueen
@@ -247,7 +248,7 @@ What year did Doctor Who first air?|1963|TARDIS|What year did the show famous fo
 What year did Bewitched debut?|1964|Elizabeth Montgomery
 What year did Gilligan's Island debut?|1964|Bob Denver
 What year did the original Star Trek series debut?|1966|Leonard Nimoy
-What year did the live-action Batman series with Adam West debut?|1966|Batmobile|What year did the TV show starring the classic version of this car debut?
+What year did the live-action Batman series with Adam West debut?|1966|File:Batmobile 2 (5928377977).jpg|What year did the TV show starring the classic version of this car debut?
 What year did Mister Rogers' Neighborhood debut nationally?|1968|Fred Rogers
 What year did Sesame Street debut?|1969|Jim Henson
 What year did The Brady Bunch debut?|1969|Florence Henderson
@@ -310,7 +311,7 @@ What year was pickleball invented?|1965|Pickleball|What year was this game inven
 What year did England win the men's World Cup?|1966|Bobby Moore
 What year was the first Super Bowl played?|1967|Vince Lombardi Trophy|What year was the first game played for this trophy?
 What year did Joe Namath guarantee a Super Bowl win and deliver?|1969|Joe Namath
-What year was the first New York City Marathon?|1970|New York City Marathon|What year was this race first run?
+What year was the first New York City Marathon?|1970|File:New York marathon Verrazano bridge.jpg|What year was this race first run?
 What year did Walt Disney World open in Florida?|1971|Cinderella Castle|What year did the Florida park with this castle open?
 What year did Secretariat win the Triple Crown?|1973|Secretariat (horse)|What year did this horse win the Triple Crown?
 What year did Billie Jean King beat Bobby Riggs in the Battle of the Sexes?|1973|Billie Jean King
@@ -340,7 +341,7 @@ What year did Zinedine Zidane headbutt his way out of the World Cup final?|2006|
 What year did Michael Phelps win eight golds at one Olympics?|2008|Michael Phelps
 What year did the Bird's Nest stadium host the Summer Olympics?|2008|Beijing National Stadium|What year did this stadium host the Summer Olympics?
 What year did Usain Bolt run 100 meters in 9.58 seconds?|2009|Usain Bolt
-What year did South Africa host the men's World Cup?|2010|Vuvuzela|What year was this the sound of the World Cup?
+What year did South Africa host the men's World Cup?|2010|File:Vuvuzela-DD.jpg|What year was this the sound of the World Cup?
 What year did London host its most recent Summer Olympics?|2012|London Stadium
 What year did Germany beat Brazil 7-1 at the World Cup?|2014|Mineirão
 What year did American Pharoah win the Triple Crown?|2015|American Pharoah|What year did this horse win the Triple Crown?
@@ -382,7 +383,7 @@ What year did Elvis Presley die?|1977|Graceland
 What year did Fleetwood Mac release Rumours?|1977|Fleetwood Mac
 What year was John Lennon killed?|1980|Strawberry Fields (memorial)
 What year did Michael Jackson release the album Thriller?|1982|Michael Jackson
-What year did the first CDs and CD players go on sale in Japan?|1982|Compact disc|What year did these first go on sale, in Japan?
+What year did the first CDs and CD players go on sale in Japan?|1982|File:CD autolev crop.jpg|What year did these first go on sale, in Japan?
 What year did Prince release Purple Rain?|1984|Prince (musician)
 What year was the Live Aid concert?|1985|Bob Geldof
 What year did Andy Warhol die?|1987|Andy Warhol
