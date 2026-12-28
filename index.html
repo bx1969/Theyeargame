@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=18"></head>
+<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=19"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
+<section class="side sheet mine" id="mine" hidden><button class="btn" id="back" type="button" hidden>Back to the room code</button></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=18"></script><script src="questions.js?v=18"></script><script src="net.js?v=18"></script><script src="pictures.js?v=18"></script><script src="track.js?v=18"></script><script src="host.js?v=18"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=19"></script><script src="questions.js?v=19"></script><script src="net.js?v=19"></script><script src="pictures.js?v=19"></script><script src="track.js?v=19"></script><script src="host.js?v=19"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -37,6 +38,7 @@ function side() {
     ['Guess the year, then say how sure you are. More risk, bigger moves.', 'Closest guess gets +1.', 'Time Warp: forward 3. Rewind: back 3.', 'Land on someone and they slide back 1.'].forEach((t) => how.append(el('li', '', t)));
     box.append(how);
     const cr = el('a', 'credit', 'Picture credits'); cr.href = 'credits.html'; cr.target = '_blank';
+    if (!hostPlays()) box.append(btn("I'm playing too", () => { joining = true; show(s); }));
     if (s.players.length) box.append(btn('Start the game', () => act('start'), 'alt'));
     box.append(cr);
   }
@@ -68,6 +70,26 @@ function side() {
     box.append(b, clip(`${w.map((p) => p.name).join(' & ')} made it back to ${s.finish}!`, 'word', 'q'), btn('Play again', () => act('start'), 'alt'), btn('New players', () => act('reset')));
   }
 }
+// ---- Host plays too -----------------------------------------------------------
+// The host's own controls are the phone page in a frame, wired straight to this game.
+let hostId = null, joining = false, frame = null; try { hostId = sessionStorage.getItem('retro-host-id'); } catch {}
+const hostPlays = () => s.players.some((p) => p.id === hostId);
+function hostState() { return s; }
+async function hostAct(name, body) {
+  const r = await act(name, body);
+  if (name === 'join') { hostId = r.id; joining = false; try { sessionStorage.setItem('retro-host-id', r.id); } catch {} show(s); }
+  return r;
+}
+function hostSize(h) { if (frame) frame.style.setProperty('--h', h + 'px'); }
+function hostPanel() {
+  if (s.phase !== 'lobby' || hostPlays()) joining = false;
+  const need = joining || hostPlays(), open = joining || (hostPlays() && ['category', 'guess'].includes(s.phase));
+  if (need && !frame) { frame = el('iframe'); frame.title = 'Your controls'; frame.src = `play.html?local=1&room=${s.room}`; $('mine').append(frame); }
+  $('mine').hidden = !open; $('side').hidden = open; $('back').hidden = !joining;
+  if (frame && frame.contentWindow && frame.contentWindow.hostPush) frame.contentWindow.hostPush(s);
+}
+$('back').onclick = () => { joining = false; show(s); };
+
 function sounds(newPhase) {
   const g = s.players.filter((p) => p.guessed).length;
   if (s.players.length > lastPlayers) fx('join');
@@ -85,7 +107,7 @@ function show(x) {
   const l = artFor('board', 'logo'), lk = String(l) + artReady;
   if ($('logo').dataset.k !== lk) { $('logo').dataset.k = lk; $('logo').textContent = ''; if (l) { const i = new Image(); i.src = l; i.alt = 'Retrospect'; $('logo').append(i); } else if (artReady) $('logo').append(clip('Retrospect', 'letter')); }
   const bg = artFor('board', 'background'); if (bg) document.body.style.background = `url("${bg}") center/cover`;
-  drawTrack(); side(); sounds(fresh);
+  drawTrack(); side(); hostPanel(); sounds(fresh);
   if (fresh) { const b = $('side'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   clock();
 }

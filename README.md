@@ -9,6 +9,8 @@ A party game: see an event, guess the year, and race back in time to the oldest 
 2. Players scan the QR code, or open `play.html` and type the room code.
 3. Everyone enters a name, birth year and piece. Then press **Start the game**.
 
+The host can join in: press **I'm playing too**. Guesses are typed on the host's screen, so use this when nobody else can see it, such as a remote game where everyone uses **Show the board**.
+
 Players can tap **Show the board** to see the board on their own phone. It moves along with the big screen, without sound.
 
 ## Rules

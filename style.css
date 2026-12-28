@@ -176,3 +176,23 @@ button{cursor:pointer;border:0}
 /* Category icons */
 .play .cat{display:flex;align-items:center;gap:14px}.play .cat img{width:52px;height:52px;object-fit:contain;margin:-6px 0}
 .tag{display:flex;align-items:center;gap:.5em}.tag img{width:2.6em;height:2.6em;object-fit:contain;margin:-.35em 0}
+
+/* Countdown on phones */
+.play .timer{font-size:22px;margin:0}
+/* The host's own controls */
+.board [hidden]{display:none}
+.mine{padding:2vw 1vw}
+.mine iframe{flex:1;width:100%;min-height:0;border:0}
+.mine .btn{flex:none;margin:0 1vw}
+.play.local{background:none;padding:4px 14px;min-height:0}
+.play.local .logo,.play.local #net,.play.local #boardbtn,.play.local #track{display:none}
+.play.local .sheet{background:none;clip-path:none;padding:6px 0}
+@media (max-width:800px){.mine{padding:22px 6px}.mine iframe{flex:none;height:var(--h,560px)}.mine .btn{margin:0 14px}}
+
+/* Host controls on a computer: compact, so everything fits without scrolling */
+.wide #app,.wide .sheet,.wide .sheet form{gap:9px!important}
+.wide .photo img{max-height:21vh}.wide.play .q,.wide.play .q.long,.wide.play .title{font-size:21px}
+.wide.play .guess{font-size:30px;padding:4px}.wide .step button{min-height:36px}.wide.play .btn{min-height:44px;font-size:17px;padding:.45em .8em}
+.wide .sure button{padding:6px 9px;font-size:13px;gap:0}.wide .sure b{font-size:16px}
+.wide .pieces{grid-template-columns:repeat(6,1fr);gap:7px}.wide .pieces button{padding:5px}.wide.play input:not(.guess){font-size:18px;padding:8px}
+.wide .err{min-height:0}.wide .cat img{width:36px;height:36px}

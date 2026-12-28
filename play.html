@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=18"></head>
+<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=19"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section><button class="btn alt" id="boardbtn" type="button" aria-controls="track" hidden></button><div id="track" hidden></div></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=18"></script><script src="net.js?v=18"></script><script>const PIC = {}, QUIET_BOARD = true;</script><script src="track.js?v=18"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=19"></script><script src="net.js?v=19"></script><script>const PIC = {}, QUIET_BOARD = true;</script><script src="track.js?v=19"></script>
 <script>
 const card = document.getElementById('card');
 findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); if (s) board(); });
@@ -10,6 +10,9 @@ let s, lastKey = '', piece = null, order = null;
 // ?solo=1 keeps players separate per tab, so one computer can test several players.
 const store = new URLSearchParams(location.search).has('solo') ? sessionStorage : localStorage;
 const room = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+// ?local=1 means this page is the host's own controls, inside the board page.
+const LOCAL = new URLSearchParams(location.search).has('local') && parent !== window && !!parent.hostAct;
+if (LOCAL) document.body.classList.add('local', ...(parent.innerWidth > 800 ? ['wide'] : []));
 let send = null, me = {}; try { me = JSON.parse(store.getItem('yy-' + room)) || {}; } catch {}
 function save(m) { me = m; try { store.setItem('yy-' + room, JSON.stringify(m)); } catch {} }
 const err = el('div', 'err'); err.setAttribute('role', 'alert');
@@ -63,21 +66,22 @@ function render(force) {
   const turn = s.players.find((x) => x.id === s.turn);
   if (s.phase === 'lobby') { const w = el('div', 'who'); w.append(pieceEl(p.piece), el('span', '', `${p.name}, you're in!`)); const c = el('p'); c.id = 'count'; card.append(w, c, err, btn('Everyone is here, start', () => go('start'), 'alt')); count(); }
   if (s.phase === 'category') {
-    if (turn.id === p.id) { card.append(clip('Your turn. Pick one!', 'word', 'title')); Object.entries(CATS).forEach(([k, c]) => { const b = btn(c.name, () => go('category', { category: k }), 'cat'); b.style.background = c.color; const ic = artFor('cat', k); if (ic) { const i = new Image(); i.src = ic; i.alt = ''; b.prepend(i); } card.append(b); }); card.append(err); }
+    if (turn.id === p.id) { card.append(clip('Your turn. Pick one!', 'word', 'title'), el('div', 'timer')); Object.entries(CATS).forEach(([k, c]) => { const b = btn(c.name, () => go('category', { category: k }), 'cat'); b.dataset.cat = k; b.style.background = c.color; const ic = artFor('cat', k); if (ic) { const i = new Image(); i.src = ic; i.alt = ''; b.prepend(i); } card.append(b); }); card.append(err); }
     else card.append(clip(`${turn.name} is picking a category`, 'word', 'title'));
   }
   if (s.phase === 'guess') {
     if (s.question.img) card.append(photo(s.question.img));
     card.append(clip(s.question.text, 'word', 'q'));
     if (p.guessed) card.append(el('strong', '', 'Locked in. Waiting for everyone else.')); else card.append(guessForm());
+    card.append(el('div', 'timer'));
   }
   if (s.phase === 'reveal') {
     const r = s.results.find((x) => x.id === p.id);
     const off = r.diff == null ? 'No guess this time.' : r.diff === 0 ? 'Spot on!' : `You were off by ${r.diff}.`;
     const moved = r.move > 0 ? `Forward ${r.move} in all.` : r.move < 0 ? `Back ${-r.move} in all.` : 'You end up where you started.';
     card.append(clip(String(s.answer), 'letter', 'year'), el('strong', '', off)); r.notes.forEach((t) => card.append(el('div', '', t))); card.append(el('strong', '', moved));
-    if (r.diff === 0) { fx('correct'); confetti(110); }
-    if (navigator.vibrate) navigator.vibrate(r.diff === 0 ? [80, 50, 80, 50, 200] : r.move < 0 ? 400 : 60);
+    if (r.diff === 0 && !LOCAL) { fx('correct'); confetti(110); }
+    if (navigator.vibrate && !LOCAL) navigator.vibrate(r.diff === 0 ? [80, 50, 80, 50, 200] : r.move < 0 ? 400 : 60);
   }
   if (s.phase === 'over') card.append(clip(s.winners.includes(p.id) ? 'You win!' : 'Good game!', 'letter', 'title'), btn('Play again', () => go('start'), 'alt'));
 }
@@ -89,9 +93,16 @@ function codeForm() {
   const l = el('label', '', 'Room code from the big screen'); l.append(c);
   const b = el('button', 'btn', 'Find my game'); b.type = 'submit'; f.append(l, b); f.method = 'get'; card.append(f);
 }
-if (room) {
+// Countdown, so players away from the big screen can see it too
+setInterval(() => { const t = card.querySelector('.timer'); if (!t || !s) return; const n = Math.max(0, Math.ceil((s.endsAt - Date.now()) / 1000)); t.textContent = `${n} seconds`; t.classList.toggle('low', n <= 10); }, 200);
+if (LOCAL) {
+  send = async (name, body) => { try { return await parent.hostAct(name, body); } catch (e) { throw new Error(typeof e === 'string' ? e : 'Something went wrong. Try again.'); } };
+  window.hostPush = (x) => { if (!x) return; s = x; render(); };
+  new ResizeObserver(() => parent.hostSize(document.getElementById('app').scrollHeight + 12)).observe(document.getElementById('app'));
+  window.hostPush(parent.hostState()); findArt().then(() => { if (s && s.phase === 'category') render(true); });
+} else if (room) {
   net.textContent = `Connecting to game ${room}…`;
   send = joinRoom(room, { onState: (x) => { s = x; render(); board(); }, onStatus: (m) => { net.textContent = m; } });
   
-} else { card.append(clip('Join a game', 'letter', 'title')); codeForm(); card.append(el('strong', '', 'Or run the game on this screen')); card.append(btn('Host a new game', () => { location.href = 'index.html?host=1'; }, 'alt')); }
+} else { card.append(clip('Join a game', 'letter', 'title')); codeForm(); card.append(el('strong', '', 'Or run the game on this device. You can play too.')); card.append(btn('Host a new game', () => { location.href = 'index.html?host=1'; }, 'alt')); }
 </script></body></html>
