@@ -7,6 +7,7 @@ const CATS = {
   fashion: { name: 'Fashion', color: '#ff7fb0' },
   sports: { name: 'Sports & Leisure', color: '#4cc98a' },
   musicart: { name: 'Music & Art', color: '#a98bff' },
+  obituaries: { name: 'Obituaries', color: '#c3c7cf' },
   today: { name: 'Happened Today', color: '#00a6d6' },
 };
 // How sure are you? within = years off allowed, win / lose = spaces moved.

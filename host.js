@@ -19,7 +19,7 @@ const OLDER_BY = 10; // questions reach this many years before the oldest player
 // ---------------------------------------------------------------------------
 
 const PIECES = Object.keys(PIECE_NAMES);
-const CAT_IDS = ['history', 'popculture', 'movies', 'television', 'fashion', 'sports', 'musicart', 'today'];
+const CAT_IDS = ['history', 'popculture', 'movies', 'television', 'fashion', 'sports', 'musicart', 'obituaries', 'today'];
 
 let timer = null;
 let used = new Set();

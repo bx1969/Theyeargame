@@ -12,18 +12,11 @@ Saved as `art/piece-<name>.webp`: flamingo, toaster, cactus, fish, teapot, robot
 
 > A sheet of 12 separate magazine cut-out objects in a neat grid, 4 across and 3 down, with wide empty space between them on a plain flat light gray background. Vintage halftone print, bold black ink, coarse dots, each with a thick white paper border and scissor-cut edges. One strong main color each, easy to recognize when tiny. No overlapping, no text, no logos.
 
-## Category pictures (square, transparent PNG, 1024 x 1024)
+## Category icons (square, transparent)
 
-| File name | Prompt |
-|---|---|
-| cat-history.png | A marble statue bust wearing astronaut goggles, a sailing ship riding in its hair, a cracked pocket watch behind it |
-| cat-sports.png | A giant hand made of stitched baseball leather holding a trophy that overflows with mismatched balls |
-| cat-popculture.png | A gumball machine full of tiny gadgets and toys, wearing roller skates and oversized star sunglasses |
-| cat-movies.png | A movie projector with chicken legs projecting a beam of popcorn and stars |
-| cat-television.png | A stack of old televisions balanced like a totem pole, each screen showing a different cartoonish eye or mouth |
-| cat-fashion.png | A dressmaker's mannequin with a flower bouquet for a head, one platform boot and a giant zipper for a tail |
-| cat-musicart.png | An electric guitar melting into a paint palette, with a gramophone horn blooming like a flower |
-| cat-today.png | A tear-off calendar page folded into a paper airplane, towing an alarm clock through a hole in the sky |
+Saved as `art/cat-<name>.webp`: history, popculture, movies, television, fashion, sports, musicart, obituaries, today.
+
+> A sheet of 9 separate magazine cut-out icons in a neat grid, 3 across and 3 down, with wide empty space between them on a plain flat light gray background. Vintage halftone print, bold black ink, coarse dots, each with a thick white paper border and scissor-cut edges. Simple bold shapes with one strong main color each, easy to recognize when tiny. In order: a bronze ancient Greek helmet; a hot pink pair of star-shaped sunglasses; a red striped popcorn bucket overflowing with popcorn; a teal retro television with rabbit-ear antennas; a purple high-heeled platform boot; an orange basketball wearing a gold crown; a yellow electric guitar crossed with a paintbrush; a gray marble angel statue holding a white lily; a blue tear-off wall calendar with a blank page and a curled corner. No overlapping, no text, no numbers, no logos, no real people.
 
 ## Collage behind the path: board-collage.jpg (5:4 landscape, 2000 x 1600)
 

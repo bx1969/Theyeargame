@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=17"></head>
+<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=18"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=17"></script><script src="questions.js?v=17"></script><script src="net.js?v=17"></script><script src="pictures.js?v=17"></script><script src="track.js?v=17"></script><script src="host.js?v=17"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=18"></script><script src="questions.js?v=18"></script><script src="net.js?v=18"></script><script src="pictures.js?v=18"></script><script src="track.js?v=18"></script><script src="host.js?v=18"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -45,12 +45,11 @@ function side() {
     box.append(b, clip(`${turn.name} picks a category`, 'word', 'title'), el('div', 'timer'));
   }
   if (s.phase === 'guess' || s.phase === 'reveal') {
-    const c = CATS[s.category], t = el('div', 'tag', s.question.label || c.name); t.style.background = c.color; t.style.color = '#111'; box.append(t);
+    const c = CATS[s.category], t = el('div', 'tag', s.question.label || c.name); t.style.background = c.color; t.style.color = '#111'; const ic = artFor('cat', s.category); if (ic) { const i = new Image(); i.src = ic; i.alt = ''; t.prepend(i); } box.append(t);
   }
   if (s.phase === 'guess') {
     if (s.question.img) box.append(photo(s.question.img, pictureFailed));
     box.append(clip(s.question.text, 'word', s.question.text.length > 75 || s.question.img ? 'q long' : 'q'));
-    const src = !s.question.img && artFor('cat', s.category); if (src) { const i = new Image(); i.src = src; i.alt = ''; i.className = 'catart'; box.append(i); }
     box.append(el('div', 'timer'), el('div', '', `${s.players.filter((p) => p.guessed).length} of ${s.players.length} guesses in`));
   }
   if (s.phase === 'reveal') {

@@ -33,7 +33,6 @@ What year did Alaska and Hawaii become US states?|1959|Denali
 What year was the famous photo of Che Guevara taken?|1960|Guerrillero Heroico|What year was this famous photo taken?
 What year did construction of the Berlin Wall begin?|1961|Berlin Wall
 What year was the Cuban Missile Crisis?|1962|Cuban Missile Crisis
-What year was President John F. Kennedy assassinated?|1963|John F. Kennedy
 What year did Martin Luther King Jr. give his I Have a Dream speech?|1963|I Have a Dream|What year was this photo taken?
 What year was the US Civil Rights Act signed?|1964|Civil Rights Act of 1964
 What year was the photo Earthrise taken from lunar orbit?|1968|Earthrise|What year was this famous photo taken?
@@ -55,7 +54,6 @@ What year did the Soviet Union dissolve?|1991|Mikhail Gorbachev
 What year did the Channel Tunnel open?|1994|Channel Tunnel
 What year did Hubble take the first Pillars of Creation photo?|1995|Pillars of Creation
 What year was Dolly the sheep born, the first mammal cloned from an adult cell?|1996|File:Dolly the sheep, National Museums of Scotland, Edinburgh - geograph.org.uk - 1301843.jpg|What year was this famous clone born?
-What year did Princess Diana die?|1997|Diana, Princess of Wales
 What year did Google become a company?|1998|Googleplex
 What year did Wikipedia launch?|2001|Jimmy Wales
 What year did euro notes and coins enter circulation?|2002|Euro
@@ -72,7 +70,6 @@ What year was the first image of a black hole released?|2019|Messier 87
 What year did fire badly damage Notre-Dame in Paris?|2019|Notre-Dame fire|What year did this happen?
 What year did the WHO declare COVID-19 a pandemic?|2020|COVID-19
 What year did the container ship Ever Given block the Suez Canal?|2021|2021 Suez Canal obstruction|What year did this ship get stuck?
-What year did Queen Elizabeth II die?|2022|Buckingham Palace
 What year was Charles III crowned King?|2023|Charles III
 `);
 
@@ -205,7 +202,6 @@ What year was Twiggy named The Face of the year?|1966|Twiggy
 What year did the first Vans store open?|1966|Vans|What year did this shoe brand open its first store?
 What year did Ralph Lauren start his Polo line with neckties?|1967|Ralph Lauren
 What year was the Nike Swoosh designed?|1971|Swoosh|What year was this logo designed?
-What year did Coco Chanel die?|1971|Coco Chanel
 What year did Diane von Furstenberg introduce the wrap dress?|1974|Diane von Fürstenberg
 What year did Farrah Fawcett's red swimsuit poster come out?|1976|Farrah Fawcett
 What year did Brooke Shields star in the Calvin Klein jeans ads?|1980|Brooke Shields
@@ -218,7 +214,6 @@ What year did Anna Wintour become editor of American Vogue?|1988|Anna Wintour
 What year did Madonna wear the cone bra on her Blond Ambition tour?|1990|Madonna
 What year did Princess Diana wear the so-called revenge dress?|1994|Diana, Princess of Wales
 What year was the first Victoria's Secret Fashion Show?|1995|Tyra Banks
-What year was designer Gianni Versace murdered?|1997|Gianni Versace
 What year did Sex and the City start showing off Manolo Blahniks?|1998|Sarah Jessica Parker
 What year did Jennifer Lopez wear the plunging green Versace dress to the Grammys?|2000|Jennifer Lopez
 What year did Björk wear a swan dress to the Oscars?|2001|Björk
@@ -227,15 +222,12 @@ What year did Project Runway debut?|2004|Heidi Klum
 What year did the yellow Livestrong wristband come out?|2004|File:Livestrong wristband.jpg|What year did this wristband come out?
 What year did The Devil Wears Prada come out in theaters?|2006|Meryl Streep
 What year did Lady Gaga wear a dress made of raw meat?|2010|Lady Gaga
-What year did Alexander McQueen die?|2010|Alexander McQueen
 What year did Kate Middleton marry in a lace Alexander McQueen gown?|2011|Catherine, Princess of Wales
 What year did President Obama's tan suit make headlines?|2014|Barack Obama tan suit controversy|What year did this suit make headlines?
 What year did Rihanna wear a huge yellow cape to the Met Gala?|2015|Rihanna
 What year did the first Apple Watch go on sale?|2015|Apple Watch|What year did the first one of these go on sale?
 What year did Rihanna launch Fenty Beauty?|2017|Rihanna
-What year did Karl Lagerfeld die?|2019|Karl Lagerfeld
 What year did Kim Kardashian wear Marilyn Monroe's dress to the Met Gala?|2022|Kim Kardashian
-What year did Vivienne Westwood die?|2022|Vivienne Westwood
 `);
 
 Q.television = parse(`
@@ -362,38 +354,29 @@ What year did Dalí paint The Persistence of Memory?|1931|Salvador Dalí
 What year did Picasso paint Guernica?|1937|Pablo Picasso
 What year was the carving of Mount Rushmore finished?|1941|Mount Rushmore|What year was carving finished on this?
 What year did Edward Hopper paint Nighthawks?|1942|Nighthawks (Hopper)|What year was this painted?
-What year did Frida Kahlo die?|1954|Frida Kahlo
 What year did the Fender Stratocaster go on sale?|1954|Fender Stratocaster|What year did this guitar go on sale?
 What year did Elvis Presley release Heartbreak Hotel?|1956|Elvis Presley
 What year did the Guggenheim Museum open in New York?|1959|Solomon R. Guggenheim Museum|What year did this museum open?
-What year did Buddy Holly die in a plane crash?|1959|Buddy Holly
 What year did Andy Warhol first show his Campbell's Soup Cans?|1962|Andy Warhol
 What year did the Beatles first play The Ed Sullivan Show?|1964|The Beatles
 What year did Bob Dylan go electric at the Newport Folk Festival?|1965|Bob Dylan
 What year was the Gateway Arch in St. Louis completed?|1965|Gateway Arch|What year was this completed?
 What year did the Beatles release Sgt. Pepper's?|1967|Paul McCartney
 What year was the Woodstock festival?|1969|Woodstock|What year was this festival?
-What year did Jimi Hendrix die?|1970|Jimi Hendrix
 What year did Elvis meet President Nixon at the White House?|1970|Elvis Presley
 What year did the Beatles publicly break up?|1970|John Lennon
 What year did Pink Floyd release The Dark Side of the Moon?|1973|Pink Floyd
 What year did the Sydney Opera House open?|1973|Sydney Opera House|What year did this building open?
 What year did Queen release Bohemian Rhapsody?|1975|Freddie Mercury
-What year did Elvis Presley die?|1977|Graceland
 What year did Fleetwood Mac release Rumours?|1977|Fleetwood Mac
-What year was John Lennon killed?|1980|Strawberry Fields (memorial)
 What year did Michael Jackson release the album Thriller?|1982|Michael Jackson
 What year did the first CDs and CD players go on sale in Japan?|1982|File:CD autolev crop.jpg|What year did these first go on sale, in Japan?
 What year did Prince release Purple Rain?|1984|Prince (musician)
 What year was the Live Aid concert?|1985|Bob Geldof
-What year did Andy Warhol die?|1987|Andy Warhol
 What year did Guns N' Roses release Appetite for Destruction?|1987|Slash (musician)
 What year did the Louvre Pyramid open in Paris?|1989|Louvre Pyramid|What year did this open?
-What year did Keith Haring die?|1990|Keith Haring
 What year did Nirvana release Nevermind?|1991|Dave Grohl
 What year did Whitney Houston release I Will Always Love You?|1992|Whitney Houston
-What year did Kurt Cobain die?|1994|Kurt Cobain
-What year was Tupac Shakur killed?|1996|Tupac Shakur
 What year did the Spice Girls release Wannabe?|1996|Spice Girls
 What year did the Guggenheim Museum Bilbao open?|1997|Guggenheim Museum Bilbao|What year did this museum open?
 What year did Britney Spears release ...Baby One More Time as a single?|1998|Britney Spears
@@ -404,14 +387,125 @@ What year did Green Day release American Idiot?|2004|Green Day
 What year did Chicago's Cloud Gate, the Bean, get its formal dedication?|2006|Cloud Gate|What year was this sculpture formally dedicated?
 What year did Amy Winehouse release Back to Black?|2006|Amy Winehouse
 What year did Taylor Swift release her first album?|2006|Taylor Swift
-What year did Michael Jackson die?|2009|Neverland Ranch
 What year did Adele release the album 21?|2011|Adele
 What year did Gangnam Style become a worldwide hit?|2012|Psy
-What year did David Bowie die?|2016|David Bowie
-What year did Prince die?|2016|Paisley Park
 What year did a Banksy shred itself right after being auctioned?|2018|Banksy
 What year did Lil Nas X release Old Town Road?|2018|Lil Nas X
 What year did Taylor Swift start the Eras Tour?|2023|Taylor Swift
+`);
+
+Q.obituaries = parse(`
+What year did Rudolph Valentino die?|1926|Rudolph Valentino
+What year did Harry Houdini die?|1926|Harry Houdini
+What year did Thomas Edison die?|1931|Thomas Edison
+What year did Franklin D. Roosevelt die?|1945|Franklin D. Roosevelt
+What year did Mahatma Gandhi die?|1948|Mahatma Gandhi
+What year did Babe Ruth die?|1948|Babe Ruth
+What year did Frida Kahlo die?|1954|Frida Kahlo
+What year did Albert Einstein die?|1955|Albert Einstein
+What year did James Dean die?|1955|James Dean
+What year did Humphrey Bogart die?|1957|Humphrey Bogart
+What year did Buddy Holly die?|1959|Buddy Holly
+What year did Ernest Hemingway die?|1961|Ernest Hemingway
+What year did Marilyn Monroe die?|1962|Marilyn Monroe
+What year did John F. Kennedy die?|1963|John F. Kennedy
+What year did Winston Churchill die?|1965|Winston Churchill
+What year did Malcolm X die?|1965|Malcolm X
+What year did Walt Disney die?|1966|Walt Disney
+What year did Martin Luther King Jr. die?|1968|Martin Luther King Jr.
+What year did Judy Garland die?|1969|Judy Garland
+What year did Jimi Hendrix die?|1970|Jimi Hendrix
+What year did Janis Joplin die?|1970|Janis Joplin
+What year did Jim Morrison die?|1971|Jim Morrison
+What year did Louis Armstrong die?|1971|Louis Armstrong
+What year did Coco Chanel die?|1971|Coco Chanel
+What year did Bruce Lee die?|1973|Bruce Lee
+What year did Pablo Picasso die?|1973|Pablo Picasso
+What year did Elvis Presley die?|1977|Elvis Presley
+What year did Charlie Chaplin die?|1977|Charlie Chaplin
+What year did John Wayne die?|1979|John Wayne
+What year did Alfred Hitchcock die?|1980|Alfred Hitchcock
+What year did John Lennon die?|1980|John Lennon
+What year did Bob Marley die?|1981|Bob Marley
+What year did Grace Kelly die?|1982|Grace Kelly
+What year did Marvin Gaye die?|1984|Marvin Gaye
+What year did Andy Warhol die?|1987|Andy Warhol
+What year did Lucille Ball die?|1989|Lucille Ball
+What year did Bette Davis die?|1989|Bette Davis
+What year did Jim Henson die?|1990|Jim Henson
+What year did Keith Haring die?|1990|Keith Haring
+What year did Miles Davis die?|1991|Miles Davis
+What year did Freddie Mercury die?|1991|Freddie Mercury
+What year did Audrey Hepburn die?|1993|Audrey Hepburn
+What year did Richard Nixon die?|1994|Richard Nixon
+What year did Kurt Cobain die?|1994|Kurt Cobain
+What year did Jacqueline Kennedy Onassis die?|1994|Jacqueline Kennedy Onassis
+What year did Jerry Garcia die?|1995|Jerry Garcia
+What year did Selena die?|1995|Selena
+What year did Tupac Shakur die?|1996|Tupac Shakur
+What year did The Notorious B.I.G. die?|1997|The Notorious B.I.G.
+What year did Princess Diana die?|1997|Diana, Princess of Wales
+What year did Mother Teresa die?|1997|Mother Teresa
+What year did Gianni Versace die?|1997|Gianni Versace
+What year did Frank Sinatra die?|1998|Frank Sinatra
+What year did Joe DiMaggio die?|1999|Joe DiMaggio
+What year did Dale Earnhardt die?|2001|Dale Earnhardt
+What year did George Harrison die?|2001|George Harrison
+What year did Fred Rogers, TV's Mister Rogers, die?|2003|Fred Rogers
+What year did Johnny Cash die?|2003|Johnny Cash
+What year did Ronald Reagan die?|2004|Ronald Reagan
+What year did Julia Child die?|2004|Julia Child
+What year did Johnny Carson die?|2005|Johnny Carson
+What year did Rosa Parks die?|2005|Rosa Parks
+What year did Steve Irwin, the Crocodile Hunter, die?|2006|Steve Irwin
+What year did James Brown die?|2006|James Brown
+What year did Heath Ledger die?|2008|Heath Ledger
+What year did Michael Jackson die?|2009|Michael Jackson
+What year did Farrah Fawcett die?|2009|Farrah Fawcett
+What year did Alexander McQueen die?|2010|Alexander McQueen
+What year did Elizabeth Taylor die?|2011|Elizabeth Taylor
+What year did Amy Winehouse die?|2011|Amy Winehouse
+What year did Steve Jobs die?|2011|Steve Jobs
+What year did Whitney Houston die?|2012|Whitney Houston
+What year did Neil Armstrong die?|2012|Neil Armstrong
+What year did Nelson Mandela die?|2013|Nelson Mandela
+What year did Maya Angelou die?|2014|Maya Angelou
+What year did Robin Williams die?|2014|Robin Williams
+What year did Leonard Nimoy die?|2015|Leonard Nimoy
+What year did Yogi Berra die?|2015|Yogi Berra
+What year did David Bowie die?|2016|David Bowie
+What year did Prince die?|2016|Prince (musician)
+What year did Muhammad Ali die?|2016|Muhammad Ali
+What year did Carrie Fisher die?|2016|Carrie Fisher
+What year did Tom Petty die?|2017|Tom Petty
+What year did Stephen Hawking die?|2018|Stephen Hawking
+What year did Aretha Franklin die?|2018|Aretha Franklin
+What year did Stan Lee die?|2018|Stan Lee
+What year did Karl Lagerfeld die?|2019|Karl Lagerfeld
+What year did Kobe Bryant die?|2020|Kobe Bryant
+What year did Chadwick Boseman die?|2020|Chadwick Boseman
+What year did Ruth Bader Ginsburg die?|2020|Ruth Bader Ginsburg
+What year did Eddie Van Halen die?|2020|Eddie Van Halen
+What year did Alex Trebek die?|2020|Alex Trebek
+What year did Betty White die?|2021|Betty White
+What year did Sidney Poitier die?|2022|Sidney Poitier
+What year did Olivia Newton-John die?|2022|Olivia Newton-John
+What year did Queen Elizabeth II die?|2022|Elizabeth II
+What year did Pelé die?|2022|Pelé
+What year did Vivienne Westwood die?|2022|Vivienne Westwood
+What year did Tina Turner die?|2023|Tina Turner
+What year did Tony Bennett die?|2023|Tony Bennett
+What year did Jimmy Buffett die?|2023|Jimmy Buffett
+What year did Matthew Perry die?|2023|Matthew Perry
+What year did James Earl Jones die?|2024|James Earl Jones
+What year did Quincy Jones die?|2024|Quincy Jones
+What year did Jimmy Carter die?|2024|Jimmy Carter
+What year did George Foreman die?|2025|George Foreman
+What year did Ozzy Osbourne die?|2025|Ozzy Osbourne
+What year did Hulk Hogan die?|2025|Hulk Hogan
+What year did Robert Redford die?|2025|Robert Redford
+What year did Jane Goodall die?|2025|Jane Goodall
+What year did Diane Keaton die?|2025|Diane Keaton
 `);
 
 // Offline backup for "Happened Today": MM-DD|event|year
