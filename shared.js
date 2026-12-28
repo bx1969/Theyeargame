@@ -9,6 +9,14 @@ const CATS = {
   musicart: { name: 'Music & Art', color: '#a98bff' },
   today: { name: 'Happened Today', color: '#00a6d6' },
 };
+// How sure are you? within = years off allowed, win / lose = spaces moved.
+const CALLS = {
+  safe: { name: 'Safe', hint: 'Within 10 years', within: 10, win: 2, lose: 0 },
+  confident: { name: 'Confident', hint: 'Within 5 years', within: 5, win: 3, lose: -1 },
+  bold: { name: 'Bold', hint: 'Within 2 years', within: 2, win: 5, lose: -2 },
+  exact: { name: 'Dead on', hint: 'The exact year', within: 0, win: 8, lose: -3 },
+};
+const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `\u2212${-n}` : '0');
 const PIECE_NAMES = { phone: 'Rotary Phone', flamingo: 'Lawn Flamingo', cassette: 'Mixtape', toaster: 'Toaster', lavalamp: 'Lava Lamp', skate: 'Roller Skate', tv: 'Old TV', cactus: 'Cactus', fish: 'Suspicious Fish', teapot: 'Teapot', discoball: 'Disco Ball', robot: 'Tin Robot' };
 const S = (b) => `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
 const DRAW = {

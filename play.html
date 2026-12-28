@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css?v=9"></head>
+<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css?v=10"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=9"></script><script src="net.js?v=9"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=10"></script><script src="net.js?v=10"></script>
 <script>
 const card = document.getElementById('card');
 document.getElementById('logo').append(clip('Yesteryear', 'letter'));
@@ -39,7 +39,9 @@ function guessForm() {
   const st = el('div', 'step');
   [-10, -1, 1, 10].forEach((d) => { const b = el('button', '', d > 0 ? `+${d}` : `\u2212${-d}`); b.type = 'button'; b.onclick = () => { y.value = Math.min(s.now, (Number(y.value) || Math.round((s.now + s.finish) / 2)) + d); }; st.append(b); });
   const b = el('button', 'btn', 'Lock it in'); b.type = 'submit';
-  f.append(y, st, err, b); f.onsubmit = (e) => { e.preventDefault(); go('guess', { year: y.value }); }; return f;
+  let call = 'safe'; const sure = el('div', 'sure'); sure.setAttribute('role', 'group'); sure.setAttribute('aria-label', 'How sure are you?');
+  Object.entries(CALLS).forEach(([k, c]) => { const o = el('button'); o.type = 'button'; o.append(el('b', '', c.name), el('span', '', c.hint), el('span', 'odds', `${signed(c.win)} or ${signed(c.lose)}`)); o.setAttribute('aria-pressed', k === call); o.onclick = () => { call = k; Sound.on(); Sound.snip(); [...sure.children].forEach((x) => x.setAttribute('aria-pressed', x === o)); }; sure.append(o); });
+  f.append(y, st, el('strong', '', 'How sure are you?'), sure, err, b); f.onsubmit = (e) => { e.preventDefault(); go('guess', { year: y.value, call }); }; return f;
 }
 function render(force) {
   const p = s.players.find((x) => x.id === me.id), key = [s.phase, s.round, !!p, p && p.guessed, s.phase === 'guess' && !p?.guessed && s.question.text].join();
@@ -59,8 +61,9 @@ function render(force) {
   }
   if (s.phase === 'reveal') {
     const r = s.results.find((x) => x.id === p.id);
-    const msg = r.diff == null ? 'No guess this time, so you stay put.' : r.diff === 0 ? 'Spot on! Forward 5 spaces.' : r.move > 0 ? `Off by ${r.diff}. Forward ${r.move}.` : r.move === 0 ? `Off by ${r.diff}. You stay put.` : `Off by ${r.diff}. Back 2 spaces.`;
-    card.append(clip(String(s.answer), 'letter', 'year'), el('strong', '', msg));
+    const off = r.diff == null ? 'No guess this time.' : r.diff === 0 ? 'Spot on!' : `You were off by ${r.diff}.`;
+    const moved = r.move > 0 ? `Forward ${r.move} in all.` : r.move < 0 ? `Back ${-r.move} in all.` : 'You end up where you started.';
+    card.append(clip(String(s.answer), 'letter', 'year'), el('strong', '', off)); r.notes.forEach((t) => card.append(el('div', '', t))); card.append(el('strong', '', moved));
     if (navigator.vibrate) navigator.vibrate(r.diff === 0 ? [80, 50, 80, 50, 200] : r.move < 0 ? 400 : 60);
   }
   if (s.phase === 'over') card.append(clip(s.winners.includes(p.id) ? 'You win!' : 'Good game!', 'letter', 'title'), btn('Play again', () => go('start'), 'alt'));

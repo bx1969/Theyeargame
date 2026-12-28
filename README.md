@@ -11,20 +11,28 @@ A party game: see an event, guess the year, and race back in time to the oldest 
 
 ## Rules
 
-| Guess | Move |
-|---|---|
-| Spot on | Forward 5 |
-| 1-2 years off | Forward 2 |
-| 3-5 years off | Forward 1 |
-| 6-10 years off, or no guess | Stay put |
-| More than 10 years off | Back 2 |
+Everyone guesses the year, then picks how sure they are:
+
+| Choice | Right | Wrong |
+|---|---|---|
+| Safe: within 10 years | Forward 2 | Stay put |
+| Confident: within 5 years | Forward 3 | Back 1 |
+| Bold: within 2 years | Forward 5 | Back 2 |
+| Dead on: exact year | Forward 8 | Back 3 |
+
+- The closest guess moves 1 extra space. Ties all get it.
+- Time Warp spaces send you forward 3. Rewind spaces send you back 3.
+- Land on another player and they slide back 1.
+- Pieces move one player at a time, starting with whoever picked the category.
+- First to space 50 wins. If two players finish in the same round, the closer guess wins.
 
 ## Change it
 
 - Questions: `questions.js`
 - Check every question and picture: open `check.html` (spoilers)
-- Scoring, timers and board length: top of `host.js`
-- Decade pictures on the path: top of `track.js`
+- Timers, board length and special spaces: top of `host.js`
+- "How sure are you?" moves: top of `shared.js`
+- Collage pictures and headlines: top of `track.js`
 - Art: add pictures to `art/` using the names in `ART-PROMPTS.md`
 
 Phones connect directly to the board's browser. PeerJS's free public service introduces them, and some networks block that kind of connection. "Happened Today" uses Wikipedia's On This Day feed, with a small built-in backup list.

@@ -38,31 +38,13 @@ Add to each one: "Single object, centered, full object visible, isolated on a tr
 | cat-musicart.png | An electric guitar melting into a paint palette, with a gramophone horn blooming like a flower |
 | cat-today.png | A tear-off calendar page folded into a paper airplane, towing an alarm clock through a hole in the sky |
 
-## Decade scenes for the winding path (square, 1024 x 1024)
+## Collage behind the path: board-collage.png (5:4 landscape, 2000 x 1600)
 
-The board already fills each decade with free Wikimedia pictures. To replace a decade with your own art, save it as `decade-1980.png` and so on (1900 to 2020). The edges fade automatically, so keep the important parts near the middle.
+The board builds its own collage from free Wikimedia pictures. Save your version under this name and it replaces the whole thing. This prompt is complete, so don't add the style block.
 
-> A dense paper collage of everyday life in the [1980s]: [boxy home computers, neon leg warmers, a boombox, roller skates, a plastic puzzle cube, big hair in silhouette]. Generic, unbranded objects and anonymous people only: no real people, no logos, no famous characters, no readable text. Fills the whole square edge to edge, strongest detail in the center, softer toward the edges.
+> A dense, chaotic wall-to-wall collage of cut-outs snipped from old magazines and newspapers, seen flat from directly above. Pop culture and everyday life from the 1920s to today, all mixed together in random order with no timeline: rotary phone, jukebox, lava lamp, moon rocket, disco ball, roller skate, cassette tape, boombox, boxy home computer, tailfin car, biplane, trumpet, movie projector, television with rabbit ears, hula hoop, platform shoe, puzzle cube, flip phone, floppy disk, vinyl record, sunglasses, giant eyes, laughing mouths, pointing hands. Between them, torn newspaper scraps with columns of blurred, unreadable text and blank headline strips. Jagged scissor edges, thin white paper borders, bits of tape, small drop shadows, coarse halftone dots, slightly misprinted ink. Some pieces in bright tomato red, mustard, hot pink, mint and cobalt, others in black and white or yellowed newsprint. Pieces overlap at odd angles and wildly different sizes, filling every inch evenly to the edges with no single focal point. No path, no board game spaces, no real people, no logos, no famous characters, no readable words or numbers.
 
-Swap in the decade and objects, then paste the style block:
-
-| File name | Objects |
-|---|---|
-| decade-2020.png | Face masks, sourdough loaf, video call windows, electric scooter, space telescope |
-| decade-2010.png | Smartphones, selfie stick, fidget toy, food truck, succulents, hoverboard |
-| decade-2000.png | Flip phone, white earbuds, low-rise jeans, rubber clogs, dial-up modem, frosted tips in silhouette |
-| decade-1990.png | Pager, inline skates, flannel shirt, virtual pet toy, floppy disks, bold squiggle patterns |
-| decade-1980.png | Boxy home computer, boombox, leg warmers, puzzle cube, neon grid, arcade joystick |
-| decade-1970.png | Disco ball, bell-bottoms, 8-track tape, shag rug, orange kitchen, platform shoes |
-| decade-1960.png | Moon rocket, lava lamp, go-go boots, flower-power daisies, camper van, transistor radio |
-| decade-1950.png | Jukebox, diner milkshake, tailfin car, poodle skirt, drive-in screen, hula hoop |
-| decade-1940.png | Swing dancers in silhouette, big radio, victory garden, propeller plane, ration book, fedora |
-| decade-1930.png | Skyscraper under construction, dust clouds, microphone, zeppelin, streamlined train |
-| decade-1920.png | Beaded dress, trumpet, art deco fans, biplane, early automobile, long pearls |
-| decade-1910.png | Ocean liner, silent film camera, telegraph, wide feathered hat, protest sashes |
-| decade-1900.png | Early flying machine, gramophone, steam train, bowler hat, penny-farthing |
-
-If you add your own full board background, it sits behind the whole page, not behind the path.
+The game draws the path, spaces and labels on top, so the art should not include them. The edges are trimmed a little on some screens.
 
 ## Board background: board-background.png (16:9, 1920 x 1080)
 

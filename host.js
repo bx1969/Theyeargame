@@ -6,17 +6,16 @@ function randomInt(n) { const a = new Uint32Array(1); crypto.getRandomValues(a);
 function secret(n) { return Array.from({ length: n }, () => LETTERS[randomInt(LETTERS.length)]).join(''); }
 
 // ---- Rules you can change -------------------------------------------------
-const TIMES = { category: 30, guess: 45, reveal: 14 }; // seconds
-const SPACES = { quick: 20, classic: 35 };             // "full" = one space per year
+const TIMES = { category: 30, guess: 50, reveal: 18 }; // seconds
+const SPACES = 50;
+const WARP = [6, 14, 22, 31, 39, 46];    // land here: forward 3
+const REWIND = [10, 18, 27, 35, 43, 48]; // land here: back 3
+const JUMP = 3;
+const CLOSEST_BONUS = 1; // extra spaces for the closest guess (two or more guesses needed)
+const BUMP = 1;          // spaces a player slides back when someone lands on them
 const PICTURE_CLUES = 0.5; // how often to pick a "what year is this from?" picture, when one is left
 const OLDER_BY = 10; // questions reach this many years before the oldest player's birth
-function score(diff) {
-  if (diff === 0) return 5;
-  if (diff <= 2) return 2;
-  if (diff <= 5) return 1;
-  if (diff <= 10) return 0;
-  return -2;
-}
+// Move amounts for each "How sure are you?" choice are in CALLS, at the top of shared.js.
 // ---------------------------------------------------------------------------
 
 const PIECES = ['phone', 'flamingo', 'cassette', 'toaster', 'lavalamp', 'skate', 'tv', 'cactus', 'fish', 'teapot', 'discoball', 'robot'];
@@ -28,23 +27,16 @@ let wiki = { key: '', items: [] };
 let g = fresh();
 
 function fresh() {
-  return { phase: 'lobby', length: 'quick', players: [], round: 0, turn: 0, category: null, q: null, results: null, winners: null, deadline: 0 };
+  return { phase: 'lobby', players: [], round: 0, turn: 0, category: null, q: null, results: null, winners: null, deadline: 0 };
 }
-// Until someone joins, the board is drawn 60 years long with ? on each space.
 const oldest = () => (g.players.length ? Math.min(...g.players.map((p) => p.born)) : NOW - 60);
-function spaces() {
-  const span = Math.max(10, NOW - oldest());
-  return g.length === 'full' ? span : Math.min(span, SPACES[g.length]);
-}
 
 // Birth years, guesses in progress and the answer are never sent out early.
 function view() {
-  const n = spaces();
-  const span = NOW - oldest();
   return {
-    phase: g.phase, length: g.length, round: g.round, now: NOW, pieces: PIECES,
+    phase: g.phase, round: g.round, now: NOW, pieces: PIECES,
     finish: g.players.length ? oldest() : null,
-    years: Array.from({ length: n + 1 }, (_, i) => NOW - Math.round((i * span) / n)),
+    spaces: SPACES, warp: WARP, rewind: REWIND,
     players: g.players.map((p) => ({ id: p.id, name: p.name, piece: p.piece, pos: p.pos, guessed: p.guess != null })),
     turn: g.players[g.turn] ? g.players[g.turn].id : null,
     category: g.category,
@@ -144,13 +136,22 @@ function pictureFailed(url) {
   g.q.img = null; g.q.text = g.q.full; push();
 }
 function reveal() {
-  const n = spaces();
-  g.results = g.players.map((p) => {
-    const diff = p.guess == null ? null : Math.abs(p.guess - g.q.year);
-    const move = diff == null ? 0 : score(diff);
-    p.pos = Math.max(0, Math.min(n, p.pos + move));
-    return { id: p.id, guess: p.guess, diff, move };
+  const n = SPACES, off = (p) => (p.guess == null ? null : Math.abs(p.guess - g.q.year));
+  const guessed = g.players.filter((p) => p.guess != null), closest = guessed.length > 1 ? Math.min(...guessed.map(off)) : -1;
+  g.results = g.players.map((p) => ({ id: p.id, guess: p.guess, diff: off(p), call: p.call, hit: p.guess != null && off(p) <= CALLS[p.call].within, notes: [], route: [p.pos] }));
+  // Pieces move one player at a time, starting with whoever picked the category
+  const order = g.players.map((_, i) => g.players[(g.turn + i) % g.players.length]), res = (p) => g.results.find((r) => r.id === p.id);
+  const go = (p, by) => { const from = p.pos; p.pos = Math.max(0, Math.min(n, p.pos + by)); if (p.pos !== from) res(p).route.push(p.pos); return p.pos !== from; };
+  order.forEach((p) => {
+    const r = res(p); if (r.guess == null) return;
+    const c = CALLS[r.call], base = r.hit ? c.win : c.lose, bonus = r.diff === closest ? CLOSEST_BONUS : 0;
+    r.notes.push(`${c.name} ${signed(base)}`); if (bonus) r.notes.push(`Closest ${signed(bonus)}`);
+    if (!go(p, base + bonus)) return;
+    if (WARP.includes(p.pos)) { r.notes.push(`Time Warp ${signed(JUMP)}`); go(p, JUMP); }
+    else if (REWIND.includes(p.pos)) { r.notes.push(`Rewind ${signed(-JUMP)}`); go(p, -JUMP); }
+    if (p.pos > 0 && p.pos < n) g.players.forEach((o) => { if (o !== p && o.pos === p.pos && go(o, -BUMP)) res(o).notes.push(`Bumped by ${p.name} ${signed(-BUMP)}`); });
   });
+  g.results.forEach((r) => { r.move = r.route[r.route.length - 1] - r.route[0]; });
   g.phase = 'reveal';
   const home = g.players.filter((p) => p.pos >= n);
   if (home.length) {
@@ -181,7 +182,6 @@ const actions = {
     return { id: p.id, token: p.token };
   },
   start() { startGame(); },
-  length(b) { if (g.phase === 'lobby' && ['quick', 'classic', 'full'].includes(b.length)) { g.length = b.length; push(); } },
   category(b) {
     const p = me(b);
     if (g.phase !== 'category' || g.players[g.turn] !== p) throw 'It is not your turn to pick.';
@@ -192,7 +192,7 @@ const actions = {
     const p = me(b); const y = Number(b.year);
     if (g.phase !== 'guess') throw 'Time is up for this one.';
     if (!Number.isInteger(y) || y < 1000 || y > NOW) throw `Enter a year up to ${NOW}.`;
-    p.guess = y;
+    p.guess = y; p.call = Object.hasOwn(CALLS, b.call) ? b.call : 'safe';
     if (g.players.every((x) => x.guess != null)) reveal(); else push();
   },
   next() { if (g.phase === 'reveal') next(); },

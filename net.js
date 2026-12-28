@@ -8,7 +8,7 @@ const PEER_OPTS = (() => {
 
 // Finds which pictures exist in art/, so files can be added without editing code.
 async function findArt() {
-  const names = [...Object.keys(PIECE_NAMES).map((p) => `piece-${p}.png`), ...Object.keys(CATS).map((c) => `cat-${c}.png`), 'board-background.png', 'board-logo.png', ...(typeof DECADES === 'undefined' ? [] : Object.keys(DECADES).map((d) => `decade-${d}.png`))];
+  const names = [...Object.keys(PIECE_NAMES).map((p) => `piece-${p}.png`), ...Object.keys(CATS).map((c) => `cat-${c}.png`), 'board-background.png', 'board-logo.png', 'board-collage.png'];
   const ok = await Promise.all(names.map((n) => fetch(`art/${n}`, { method: 'HEAD' }).then((r) => r.ok, () => false)));
   ART = names.filter((_, i) => ok[i]);
 }

@@ -64,7 +64,10 @@ button{cursor:pointer;border:0}
 .news b{font:900 1em/1 Georgia,"Times New Roman",serif}
 .news i{flex:1;background:repeating-linear-gradient(#0000 0 3px,#4448 3px 4px,#0000 4px 6px);-webkit-mask-image:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%);mask-image:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%)}
 .path{z-index:10;filter:drop-shadow(0 5px 3px #000a)}.path svg{display:block}
-.stone{position:absolute;z-index:11}
+.stone{position:absolute;z-index:11;display:grid;place-items:center;font-family:"Arial Black",Arial,sans-serif;font-weight:900;color:#111}
+.stone.warp{background:#0b7a3b;color:#fff;z-index:12}.stone.back{background:#d3125a;color:#fff;z-index:12}
+.how{padding-left:1.1em;display:grid;gap:.35em}
+.who small{display:block;font-weight:400;font-size:.78em}
 .sign{position:absolute;z-index:12;font-size:1.7vw;white-space:nowrap}.sign .clip{flex-wrap:nowrap}
 .sign.end{font-size:1.3vw;z-index:13}
 .tok{position:absolute;left:0;top:0;z-index:20;will-change:transform}
@@ -106,6 +109,11 @@ button{cursor:pointer;border:0}
 .answer .year{font-size:4.6vw;flex-wrap:nowrap;margin-top:.15em}
 .credit{font-size:.72em}
 .play .photo img{max-height:34vh}
+
+.sure{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sure button{background:#dfe3e6;padding:10px;display:flex;flex-direction:column;gap:2px;text-align:left;font-size:15px}
+.sure b{font-size:18px}.sure .odds{font-weight:800}
+.sure button[aria-pressed=true]{background:var(--yel);outline:4px solid var(--ink)}
 
 /* Hosting on a phone or small tablet */
 @media (max-width:800px){

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=9"></head>
+<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=10"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=9"></script><script src="questions.js?v=9"></script><script src="net.js?v=9"></script><script src="pictures.js?v=9"></script><script src="track.js?v=9"></script><script src="host.js?v=9"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=10"></script><script src="questions.js?v=10"></script><script src="net.js?v=10"></script><script src="pictures.js?v=10"></script><script src="track.js?v=10"></script><script src="host.js?v=10"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -13,9 +13,9 @@ let s, lastKey = '', trackKey = '', lastPlayers = 0, lastGuessed = 0;
 $('snd').onclick = () => { Sound.on(); setTimeout(() => Sound.rewind(), 80); $('snd').remove(); };
 
 function drawTrack() {
-  const box = $('track'), key = [s.years.join(), s.finish != null, Object.keys(PIC).length > 0, ART.length, box.clientWidth, box.clientHeight].join('/');
-  if (key !== trackKey) { trackKey = key; buildTrack(box, s.years, s.finish != null); }
-  drawTokens(box, s.players);
+  const box = $('track'), key = [s.room, s.finish, Object.keys(PIC).length > 0, ART.length, box.clientWidth, box.clientHeight].join('/');
+  if (key !== trackKey) { trackKey = key; buildTrack(box, s); }
+  drawTokens(box, s.players, s.phase === 'reveal' ? s.results : null);
 }
 function who(p, right) { const d = el('div', 'who'); d.append(pieceEl(p.piece), el('span', '', p.name)); if (right != null) d.append(el('span', 'mv', right)); return d; }
 function btn(text, fn, cls = '') { const b = el('button', 'btn ' + cls, text); b.onclick = () => { Sound.on(); fn(); }; return b; }
@@ -32,9 +32,9 @@ function side() {
     txt.append(el('div', '', 'Room code'), el('div', 'code', s.room || ''), el('div', '', 'No camera? Open play.html on this site and type the code.'));
     code.append(d, txt); box.append(code);
     const l = el('div', s.players.length > 5 ? 'list many' : 'list'); s.players.forEach((p) => l.append(who(p))); box.append(l);
-    const r = el('div', 'row');
-    [['quick', 'Quick'], ['classic', 'Classic'], ['full', 'Every year']].forEach(([k, t]) => { const b = btn(t, () => act('length', { length: k })); b.setAttribute('aria-pressed', s.length === k); r.append(b); });
-    box.append(r);
+    const how = el('ul', 'how');
+    ['Guess the year, then say how sure you are. More risk, bigger moves.', 'Closest guess gets +1.', 'Time Warp: forward 3. Rewind: back 3.', 'Land on someone and they slide back 1.'].forEach((t) => how.append(el('li', '', t)));
+    box.append(how);
     const cr = el('a', 'credit', 'Picture credits'); cr.href = 'credits.html'; cr.target = '_blank';
     if (s.players.length) box.append(btn('Start the game', () => act('start'), 'alt'));
     box.append(cr);
@@ -57,8 +57,8 @@ function side() {
     top.append(words); if (s.question.img) top.append(photo(s.question.img, pictureFailed)); box.append(top);
     const l = el('div', s.players.length > 5 ? 'list many' : 'list');
     [...s.results].sort((a, b) => (a.diff ?? 999) - (b.diff ?? 999)).forEach((r) => {
-      const p = s.players.find((x) => x.id === r.id), d = who(p, r.move > 0 ? `+${r.move}` : String(r.move).replace('-', '\u2212'));
-      d.children[1].textContent = `${p.name}: ${r.guess ?? 'no guess'}`; l.append(d);
+      const p = s.players.find((x) => x.id === r.id), d = who(p, signed(r.move));
+      d.children[1].textContent = `${p.name}: ${r.guess ?? 'no guess'}`; d.children[1].append(el('small', '', r.notes.join(', '))); l.append(d);
     });
     if (s.question.credit) box.append(el('div', 'credit', s.question.credit));
     box.append(l, btn('Next', () => act('next'), 'alt'));
@@ -75,7 +75,7 @@ function sounds(newPhase) {
     if (s.phase === 'category') Sound.rip();
     if (s.phase === 'guess') Sound.rewind();
     if (s.phase === 'over') Sound.win();
-    if (s.phase === 'reveal') { Sound.stamp(); const m = s.results.map((r) => r.move), best = Math.max(...m); if (best === 5) Sound.bullseye(0.3); if (best > 0) Sound.hop(best, 0.7); if (Math.min(...m) < 0) Sound.boing(1.5); }
+    if (s.phase === 'reveal') { Sound.stamp(); const m = s.results.map((r) => r.move), best = Math.max(...m); const has = (w) => s.results.some((r) => r.notes.some((x) => x.startsWith(w))); if (s.results.some((r) => r.diff === 0)) Sound.bullseye(0.3); if (best > 0) Sound.hop(Math.min(best, 8), 0.7); if (has('Time Warp') || has('Rewind')) setTimeout(() => Sound.rewind(), 2200); if (Math.min(...m) < 0 || has('Bumped')) Sound.boing(1.8); }
   } else if (s.phase === 'guess' && g > lastGuessed) Sound.snip();
   lastPlayers = s.players.length; lastGuessed = g;
 }
