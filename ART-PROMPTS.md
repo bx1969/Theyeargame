@@ -12,11 +12,9 @@ Saved as `art/piece-<name>.webp`: flamingo, toaster, cactus, fish, teapot, robot
 
 > A sheet of 12 separate magazine cut-out objects in a neat grid, 4 across and 3 down, with wide empty space between them on a plain flat light gray background. Vintage halftone print, bold black ink, coarse dots, each with a thick white paper border and scissor-cut edges. One strong main color each, easy to recognize when tiny. No overlapping, no text, no logos.
 
-## Category icons (square, transparent)
+## Category buttons
 
-Saved as `art/cat-<name>.webp`: history, popculture, movies, television, fashion, sports, musicart, obituaries, today.
-
-> A sheet of 9 separate magazine cut-out icons in a neat grid, 3 across and 3 down, with wide empty space between them on a plain flat light gray background. Vintage halftone print, bold black ink, coarse dots, each with a thick white paper border and scissor-cut edges. Simple bold shapes with one strong main color each, easy to recognize when tiny. In order: a bronze ancient Greek helmet; a hot pink pair of star-shaped sunglasses; a red striped popcorn bucket overflowing with popcorn; a teal retro television with rabbit-ear antennas; a purple high-heeled platform boot; an orange basketball wearing a gold crown; a yellow electric guitar crossed with a paintbrush; a gray marble angel statue holding a white lily; a blue tear-off wall calendar with a blank page and a curled corner. No overlapping, no text, no numbers, no logos, no real people.
+Saved as `art/cat-<name>.webp`: history, popculture, movies, television, fashion, sports, musicart, obituaries (549 x 218 each) and today (1128 x 218). The category name is part of the picture. Without a picture, the game shows a plain colored button.
 
 ## Collage behind the path: board-collage.jpg (5:4 landscape, 2000 x 1600)
 
