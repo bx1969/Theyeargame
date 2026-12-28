@@ -99,6 +99,8 @@ const Sound = (() => {
     on, ready, load, file, music,
     snip() { noise(0.05, 5200, 0.5); noise(0.07, 3400, 0.5, 0.09); },
     stamp() { tone(150, 40, 0.18, 'sine', 0.6); noise(0.06, 900, 0.5); },
+    roll() { for (let i = 0; i < 62; i++) noise(0.05, 260 + (i % 2) * 60, 0.12 + i * 0.006, i * 0.045, 1.2); },
+    crash() { noise(1.1, 7000, 0.3, 0, 0.6, 4000); },
     tick() { noise(0.02, 2600, 0.35, 0, 6); },
     rip() { for (let i = 0; i < 9; i++) noise(0.05, 1500 + i * 350, 0.3, i * 0.028); },
     rewind() { for (let i = 0; i < 16; i++) tone(300 + i * 95 + (i % 2) * 220, 700 + i * 110, 0.07, 'sawtooth', 0.05, i * 0.06); noise(1, 900, 0.15, 0, 2, 5000); tone(90, 40, 0.12, 'square', 0.25, 1.02); },
@@ -112,7 +114,7 @@ const Sound = (() => {
 // Every sound in the game. Names match the files in sounds/. See SOUND-LIST.md.
 const FX = {
   join: () => Sound.stamp(), snip: () => Sound.snip(), category: () => Sound.rip(), question: () => Sound.rewind(), tick: () => Sound.tick(),
-  reveal: () => Sound.stamp(), correct: () => Sound.bullseye(), hop: () => Sound.hop(1), land: () => Sound.stamp(), warp: () => Sound.hop(6),
+  drumroll: () => Sound.roll(), digit: () => Sound.stamp(), reveal: () => { Sound.stamp(); Sound.crash(); }, correct: () => Sound.bullseye(), hop: () => Sound.hop(1), land: () => Sound.stamp(), warp: () => Sound.hop(6),
   rewind: () => Sound.rewind(), bump: () => Sound.boing(), win: () => Sound.win(),
 };
 const MUSIC = ['lobby', 'thinking'];
@@ -132,9 +134,21 @@ function confetti(count = 150) {
 }
 
 // How long each piece movement takes, so the host can wait for all of them
-const PACE = { start: 2800, scroll: 700, cheer: 1300, zoom: 520, hop: 230, glide: 900, rest: 320 };
+const PACE = { start: 2600, scroll: 700, cheer: 1300, zoom: 520, hop: 230, glide: 900, rest: 320 };
 const paceOf = (players) => (players > 8 ? 0.5 : players > 4 ? 0.7 : 1);
 const moveMs = (m) => PACE.zoom + (m.kind === 'move' ? Math.abs(m.to - m.from) * PACE.hop : PACE.glide) + PACE.rest;
+
+// ---- Slow answer reveal: one digit at a time, then the results ----------------
+const DIGITS = [0, 700, 1500, 2800];   // when each digit flies in, in milliseconds
+const ANSWER_MS = 3300;                // when the guesses and scores appear
+let drama = { key: null, t0: 0 };
+// Remembers when this round's reveal began, so redrawing the screen never restarts it
+function startDrama(key) { if (drama.key === key) return false; drama = { key, t0: performance.now() }; return true; }
+const dramaLeft = (ms) => Math.round(ms - (performance.now() - drama.t0)) + 'ms';
+function slowYear(year) { const y = clip(String(year), 'letter', 'year slow'); [...y.querySelectorAll('.cut')].forEach((c, i) => { c.style.animationDelay = dramaLeft(DIGITS[i] ?? ANSWER_MS); }); return y; }
+function later(e) { e.classList.add('later'); e.style.animationDelay = dramaLeft(ANSWER_MS); return e; }
+// Runs fn at that point in the reveal, unless the game has moved on
+function cue(ms, fn, still) { const k = drama.key; setTimeout(() => { if (drama.key === k && still()) fn(); }, ms); }
 
 // On small screens the answer sits above the board: show the answer first, then scroll down to the moves.
 const glide = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');

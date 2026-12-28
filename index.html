@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=23"></head>
+<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=24"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 <section class="side sheet mine" id="mine" hidden><button class="btn" id="back" type="button" hidden>Back to the room code</button></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=23"></script><script src="questions.js?v=23"></script><script src="net.js?v=23"></script><script src="pictures.js?v=23"></script><script src="track.js?v=23"></script><script src="host.js?v=23"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=24"></script><script src="questions.js?v=24"></script><script src="net.js?v=24"></script><script src="pictures.js?v=24"></script><script src="track.js?v=24"></script><script src="host.js?v=24"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -55,15 +55,15 @@ function side() {
     box.append(el('div', 'timer'), el('div', '', `${s.players.filter((p) => p.guessed).length} of ${s.players.length} guesses in`));
   }
   if (s.phase === 'reveal') {
-    const top = el('div', 'answer'), words = el('div'); words.append(el('div', '', s.question.text), clip(String(s.answer), 'letter', 'year'));
+    const top = el('div', 'answer'), words = el('div'); words.append(el('div', '', s.question.text), slowYear(s.answer));
     top.append(words); if (s.question.img) top.append(photo(s.question.img, pictureFailed)); box.append(top);
     const l = el('div', s.players.length > 5 ? 'list many' : 'list');
     [...s.results].sort((a, b) => (a.diff ?? 999) - (b.diff ?? 999)).forEach((r) => {
       const p = s.players.find((x) => x.id === r.id), d = who(p, signed(r.move));
       d.children[1].textContent = `${p.name}: ${r.guess ?? 'no guess'}`; d.children[1].append(el('small', '', r.notes.join(', '))); l.append(d);
     });
-    if (s.question.credit) box.append(el('div', 'credit', s.question.credit));
-    box.append(l, btn('Next', () => act('next'), 'alt'));
+    if (s.question.credit) box.append(later(el('div', 'credit', s.question.credit)));
+    box.append(later(l), later(btn('Next', () => act('next'), 'alt')));
   }
   if (s.phase === 'over') {
     const w = s.players.filter((p) => s.winners.includes(p.id)), b = el('div', 'big row'); w.forEach((p) => b.append(pieceEl(p.piece)));
@@ -97,7 +97,11 @@ function sounds(newPhase) {
     if (s.phase === 'category') fx('category');
     if (s.phase === 'guess') fx('question');
     if (s.phase === 'over') { fx('win'); confetti(260); }
-    if (s.phase === 'reveal') { fx('reveal'); if (s.results.some((r) => r.diff === 0)) setTimeout(() => { fx('correct'); confetti(); }, 450); }
+    if (s.phase === 'reveal') {
+      const still = () => s.phase === 'reveal'; fx('drumroll');
+      DIGITS.forEach((t, i) => cue(t + 260, () => fx(i === 3 ? 'reveal' : 'digit'), still));
+      if (s.results.some((r) => r.diff === 0)) cue(ANSWER_MS, () => { fx('correct'); confetti(); }, still);
+    }
   } else if (s.phase === 'guess' && g > lastGuessed) fx('snip');
   Sound.music(s.phase === 'lobby' ? 'lobby' : s.phase === 'guess' ? 'thinking' : null);
   lastPlayers = s.players.length; lastGuessed = g;
@@ -107,6 +111,7 @@ function show(x) {
   const l = artFor('board', 'logo'), lk = String(l) + artReady;
   if ($('logo').dataset.k !== lk) { $('logo').dataset.k = lk; $('logo').textContent = ''; if (l) { const i = new Image(); i.src = l; i.alt = 'Retrospect'; $('logo').append(i); } else if (artReady) $('logo').append(clip('Retrospect', 'letter')); }
   const bg = artFor('board', 'background'); if (bg) document.body.style.background = `url("${bg}") center/cover`;
+  if (s.phase === 'reveal') startDrama(`${s.room}/${s.round}`);
   drawTrack(); side(); hostPanel(); sounds(fresh);
   if (fresh) { if (s.phase === 'reveal') toTop(); else snapTop(); const b = $('side'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   clock();

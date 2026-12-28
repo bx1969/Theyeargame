@@ -140,6 +140,7 @@ const boardFx = (n) => { if (typeof QUIET_BOARD === 'undefined') fx(n); };
 async function actOut(s) {
   const me = ++scene, k = paceOf(s.players.length), name = (id) => s.players.find((p) => p.id === id).name, spotOn = s.results.filter((r) => r.diff === 0);
   const say = (text) => { const c = trackNow.cap; c.textContent = ''; if (text) c.append(clip(text, 'word')); };
+  if (!await tween(ANSWER_MS, me, () => {})) return; // no hints until the last digit has landed
   if (spotOn.length) say(`${spotOn.map((r) => name(r.id)).join(' & ')} nailed it!`);
   if (!await tween(PACE.start - PACE.scroll + (spotOn.length ? PACE.cheer : 0), me, () => {})) return;
   if (s.moves.length) toBoard();

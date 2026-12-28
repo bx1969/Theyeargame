@@ -210,3 +210,11 @@ button{cursor:pointer;border:0}
 .play .cats .btn.art img{display:block;width:100%;height:auto;margin:0}
 .play .cats .btn.art:active{transform:scale(.96)}
 .tag.art{padding:0;gap:.7em}.tag.art img{width:auto;height:3.7em;margin:0;box-shadow:0 2px 4px #0005}
+
+/* Slow answer reveal */
+.slow .cut{animation:flyin .42s cubic-bezier(.2,1.5,.45,1) both}
+.later{animation:appear .45s both}
+@keyframes flyin{from{opacity:0;transform:translate(4em,-1.2em) rotate(220deg) scale(3.2)}40%{opacity:1}}
+@keyframes appear{from{opacity:0;visibility:hidden;translate:0 14px}}
+@media(prefers-reduced-motion:reduce){.slow .cut,.later{animation-name:fadein}}
+@keyframes fadein{from{opacity:0;visibility:hidden}}

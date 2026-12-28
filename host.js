@@ -163,7 +163,7 @@ function reveal() {
   wait(TIMES.reveal + revealMs() / 1000, next);
   push();
 }
-const revealMs = () => PACE.start + PACE.cheer + (g.moves || []).reduce((t, m) => t + moveMs(m), 0) * paceOf(g.players.length);
+const revealMs = () => ANSWER_MS + PACE.start + PACE.cheer + (g.moves || []).reduce((t, m) => t + moveMs(m), 0) * paceOf(g.players.length);
 function next() {
   if (g.winners) { g.phase = 'over'; wait(0); push(); return; }
   g.turn = (g.turn + 1) % g.players.length;

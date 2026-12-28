@@ -13,7 +13,9 @@ Trim the silence at the start of each file, or it will play late. Use sounds you
 | category.mp3 | Time to pick a category | 0.8 s | Magazine page torn out fast, crisp paper rip |
 | question.mp3 | A new question appears | 1.2 s | Cassette tape rewinding fast, then a chunky button click |
 | tick.mp3 | Each of the last 10 seconds | 0.1 s | Single dry tick of an old kitchen timer |
-| reveal.mp3 | The answer appears | 0.8 s | Old cash register drawer popping open with a short bell |
+| drumroll.mp3 | While the answer appears digit by digit | 2.8 s | Tight snare drumroll building steadily louder, no ending hit |
+| digit.mp3 | Each of the first three digits lands | 0.3 s | Heavy paper card slapped down on a table, one hit |
+| reveal.mp3 | The last digit lands | 0.8 s | Old cash register drawer popping open with a short bell |
 | correct.mp3 | Someone gets the exact year | 2 s | Vintage game show winner bells with a short brass hit and a small crowd cheer |
 | hop.mp3 | A piece hops one space | 0.2 s | Short cartoon pop, light and bouncy, single hit |
 | land.mp3 | A piece finishes moving | 0.3 s | Wooden game piece set down firmly on a cardboard game board |
