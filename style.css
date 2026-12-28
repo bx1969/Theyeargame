@@ -196,3 +196,5 @@ button{cursor:pointer;border:0}
 .wide .sure button{padding:6px 9px;font-size:13px;gap:0}.wide .sure b{font-size:16px}
 .wide .pieces{grid-template-columns:repeat(6,1fr);gap:7px}.wide .pieces button{padding:5px}.wide.play input:not(.guess){font-size:18px;padding:8px}
 .wide .err{min-height:0}.wide .cat img{width:36px;height:36px}
+
+.play .list{gap:10px}.play .who .mv{font-size:20px}

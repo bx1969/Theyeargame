@@ -132,9 +132,14 @@ function confetti(count = 150) {
 }
 
 // How long each piece movement takes, so the host can wait for all of them
-const PACE = { start: 1500, cheer: 1300, zoom: 520, hop: 230, glide: 900, rest: 320 };
+const PACE = { start: 2800, scroll: 700, cheer: 1300, zoom: 520, hop: 230, glide: 900, rest: 320 };
 const paceOf = (players) => (players > 8 ? 0.5 : players > 4 ? 0.7 : 1);
 const moveMs = (m) => PACE.zoom + (m.kind === 'move' ? Math.abs(m.to - m.from) * PACE.hop : PACE.glide) + PACE.rest;
+
+// On small screens the answer sits above the board: show the answer first, then scroll down to the moves.
+const glide = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
+const toTop = () => scrollTo({ top: 0, behavior: glide() });
+function toBoard() { const t = document.getElementById('track'); if (t && !t.hidden && document.documentElement.scrollHeight > innerHeight + 4) scrollTo({ top: t.getBoundingClientRect().top + scrollY - Math.max(8, (innerHeight - t.offsetHeight) / 2), behavior: glide() }); }
 
 function photo(url, onFail) {
   const f = document.createElement('div'), i = new Image(); f.className = 'photo'; i.alt = 'Picture clue'; i.referrerPolicy = 'no-referrer-when-downgrade';

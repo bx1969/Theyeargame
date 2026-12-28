@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=19"></head>
+<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=20"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section><button class="btn alt" id="boardbtn" type="button" aria-controls="track" hidden></button><div id="track" hidden></div></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=19"></script><script src="net.js?v=19"></script><script>const PIC = {}, QUIET_BOARD = true;</script><script src="track.js?v=19"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=20"></script><script src="net.js?v=20"></script><script>const PIC = {}, QUIET_BOARD = true;</script><script src="track.js?v=20"></script>
 <script>
 const card = document.getElementById('card');
 findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); if (s) board(); });
-let s, lastKey = '', piece = null, order = null;
+let s, lastStep = '', lastKey = '', piece = null, order = null;
 // ?solo=1 keeps players separate per tab, so one computer can test several players.
 const store = new URLSearchParams(location.search).has('solo') ? sessionStorage : localStorage;
 const room = (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
@@ -61,6 +61,7 @@ addEventListener('resize', () => { if (s) board(); });
 function render(force) {
   const p = s.players.find((x) => x.id === me.id), key = [s.phase, s.round, !!p, p && p.guessed, s.phase === 'guess' && !p?.guessed && s.question.text].join();
   if (!force && key === lastKey) { if (s.phase === 'lobby') { pieces(); count(); } return; }
+  const step = s.phase + s.round; if (step !== lastStep && !LOCAL) { lastStep = step; toTop(); }
   lastKey = key; card.textContent = ''; err.textContent = '';
   if (!p) { if (s.phase === 'lobby') joinForm(); else card.append(clip('Game in progress', 'word', 'title'), el('p', '', 'Keep this page open. You can join when the next group starts.')); return; }
   const turn = s.players.find((x) => x.id === s.turn);
@@ -79,7 +80,10 @@ function render(force) {
     const r = s.results.find((x) => x.id === p.id);
     const off = r.diff == null ? 'No guess this time.' : r.diff === 0 ? 'Spot on!' : `You were off by ${r.diff}.`;
     const moved = r.move > 0 ? `Forward ${r.move} in all.` : r.move < 0 ? `Back ${-r.move} in all.` : 'You end up where you started.';
-    card.append(clip(String(s.answer), 'letter', 'year'), el('strong', '', off)); r.notes.forEach((t) => card.append(el('div', '', t))); card.append(el('strong', '', moved));
+    card.append(el('div', '', s.question.text), clip(String(s.answer), 'letter', 'year'), el('strong', '', `${off} ${moved}`));
+    const l = el('div', 'list');
+    [...s.results].sort((a, b) => (a.diff ?? 999) - (b.diff ?? 999)).forEach((q) => { const o = s.players.find((x) => x.id === q.id), d = el('div', 'who'), t = el('span', '', `${o.name}: ${q.guess ?? 'no guess'}`); t.append(el('small', '', q.notes.join(', '))); d.append(pieceEl(o.piece), t, el('span', 'mv', signed(q.move))); l.append(d); });
+    card.append(l);
     if (r.diff === 0 && !LOCAL) { fx('correct'); confetti(110); }
     if (navigator.vibrate && !LOCAL) navigator.vibrate(r.diff === 0 ? [80, 50, 80, 50, 200] : r.move < 0 ? 400 : 60);
   }

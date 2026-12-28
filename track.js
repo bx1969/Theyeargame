@@ -141,7 +141,9 @@ async function actOut(s) {
   const me = ++scene, k = paceOf(s.players.length), name = (id) => s.players.find((p) => p.id === id).name, spotOn = s.results.filter((r) => r.diff === 0);
   const say = (text) => { const c = trackNow.cap; c.textContent = ''; if (text) c.append(clip(text, 'word')); };
   if (spotOn.length) say(`${spotOn.map((r) => name(r.id)).join(' & ')} nailed it!`);
-  if (!await tween(PACE.start + (spotOn.length ? PACE.cheer : 0), me, () => {})) return;
+  if (!await tween(PACE.start - PACE.scroll + (spotOn.length ? PACE.cheer : 0), me, () => {})) return;
+  if (s.moves.length) toBoard();
+  if (!await tween(PACE.scroll, me, () => {})) return;
   for (const m of s.moves) {
     const by = m.to - m.from, zoom = trackNow.W < 500 ? 2.3 : 2.1, a = { ...cam }, [cx, cy] = place(m.from), start = a.s < 1.01 ? [cx, cy] : [a.x, a.y];
     say(m.kind === 'move' ? `${name(m.id)} ${signed(by)}` : m.kind === 'warp' ? `Time Warp! ${signed(by)}` : m.kind === 'rewind' ? `Rewind! ${signed(by)}` : `${name(m.id)} gets bumped!`);
