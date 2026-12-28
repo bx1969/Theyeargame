@@ -2,19 +2,19 @@
 // Add or swap pictures here: a Wikipedia page name, or File:Name.jpg from Wikimedia Commons.
 // Your own art wins: save art/decade-1980.png and so on.
 const DECADES = {
-  2020: ['Tesla Cybertruck', 'Perseverance (rover)', 'James Webb Space Telescope', 'SARS-CoV-2'],
-  2010: ['Burj Khalifa', 'Fidget spinner', 'File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg', 'Curiosity (rover)', 'Ice Bucket Challenge'],
-  2000: ['IPhone (1st generation)', 'File:Crocs-synthetic-clogs.jpg', 'IPod Classic', 'Barack Obama', 'Wii'],
-  1990: ['Tamagotchi', 'File:PSX-Console-wController.jpg', 'Hubble Space Telescope', 'Nelson Mandela', 'Nintendo 64'],
-  1980: ["Rubik's Cube", 'DMC DeLorean', 'Game Boy', 'File:Game Worn Air Jordan 1s.jpg', 'Berlin Wall', 'Macintosh 128K'],
-  1970: ['File:Original Sony Walkman TPS-L2.JPG', 'Disco ball', 'Atari 2600', 'The Blue Marble', 'Polaroid SX-70', 'Richard Nixon'],
-  1960: ['Apollo 11', 'Lava lamp', 'The Beatles', 'Ford Mustang (first generation)', 'I Have a Dream', 'Twister (game)'],
-  1950: ['Elvis Presley', 'Hula hoop', 'Jukebox', 'Sputnik 1', 'Rosa Parks', 'Marilyn Monroe'],
-  1940: ['We Can Do It!', 'Raising the Flag on Iwo Jima', 'Jackie Robinson', 'Nighthawks (Hopper)', 'Humphrey Bogart'],
-  1930: ['Lunch atop a Skyscraper', 'American Gothic', 'Migrant Mother', 'LZ 129 Hindenburg', 'Amelia Earhart'],
-  1920: ['Charles Lindbergh', 'Louis Armstrong', 'Ford Model T', 'Flapper', "Women's suffrage in the United States"],
-  1910: ['RMS Titanic', 'World War I', 'Charlie Chaplin', 'Suffragette'],
-  1900: ['Wright Flyer', 'Theodore Roosevelt', 'Ellis Island', 'Phonograph'],
+  2020: ['Tesla Cybertruck', 'Perseverance (rover)', 'James Webb Space Telescope', 'SARS-CoV-2', 'Surgical mask', 'Sourdough', 'Ingenuity (helicopter)', 'Motorized scooter', 'Artemis I', 'Pickleball'],
+  2010: ['Burj Khalifa', 'Fidget spinner', 'File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg', 'Curiosity (rover)', 'Ice Bucket Challenge', 'Selfie stick', 'IPad (1st generation)', 'Food truck', 'Self-balancing scooter', 'Quadcopter'],
+  2000: ['IPhone (1st generation)', 'File:Crocs-synthetic-clogs.jpg', 'IPod Classic', 'Barack Obama', 'Wii', 'USB flash drive', 'Segway', 'File:Livestrong wristband.jpg', 'International Space Station', 'Motorola Razr'],
+  1990: ['Tamagotchi', 'File:PSX-Console-wController.jpg', 'Hubble Space Telescope', 'Nelson Mandela', 'Nintendo 64', 'Floppy disk', 'Pager', 'Inline skates', 'File:CD autolev crop.jpg', 'Super Nintendo Entertainment System'],
+  1980: ["Rubik's Cube", 'DMC DeLorean', 'Game Boy', 'File:Game Worn Air Jordan 1s.jpg', 'Berlin Wall', 'Macintosh 128K', 'Boombox', 'Nintendo Entertainment System', 'Commodore 64', 'VHS', 'Space Shuttle Challenger'],
+  1970: ['File:Original Sony Walkman TPS-L2.JPG', 'Disco ball', 'Atari 2600', 'The Blue Marble', 'Polaroid SX-70', 'Richard Nixon', 'Speak & Spell (toy)', 'Simon (game)', '8-track cartridge', 'Platform shoe', 'Concorde'],
+  1960: ['Apollo 11', 'Lava lamp', 'The Beatles', 'Ford Mustang (first generation)', 'I Have a Dream', 'Twister (game)', 'Volkswagen Type 2', 'Transistor radio', 'Earthrise', 'Jimi Hendrix', 'Gateway Arch'],
+  1950: ['Elvis Presley', 'Hula hoop', 'Jukebox', 'Sputnik 1', 'Rosa Parks', 'Marilyn Monroe', 'Fender Stratocaster', 'Drive-in theater', 'Cadillac Eldorado', 'TV dinner', 'Lucille Ball'],
+  1940: ['We Can Do It!', 'Raising the Flag on Iwo Jima', 'Jackie Robinson', 'Nighthawks (Hopper)', 'Humphrey Bogart', 'Slinky', 'Supermarine Spitfire', 'Victory garden', 'Frank Sinatra', 'Mount Rushmore'],
+  1930: ['Lunch atop a Skyscraper', 'American Gothic', 'Migrant Mother', 'LZ 129 Hindenburg', 'Amelia Earhart', 'Empire State Building', 'Jesse Owens', 'Dust Bowl', 'Golden Gate Bridge', 'Chrysler Building'],
+  1920: ['Charles Lindbergh', 'Louis Armstrong', 'Ford Model T', 'Flapper', "Women's suffrage in the United States", 'Babe Ruth', 'Josephine Baker', 'Spirit of St. Louis', 'Mask of Tutankhamun', 'George Gershwin'],
+  1910: ['RMS Titanic', 'World War I', 'Charlie Chaplin', 'Suffragette', 'Panama Canal', 'Harry Houdini', 'Sopwith Camel', 'Silent film'],
+  1900: ['Wright Flyer', 'Theodore Roosevelt', 'Ellis Island', 'Phonograph', 'Teddy bear', 'Marie Curie', '1906 San Francisco earthquake', 'Statue of Liberty', 'Steam locomotive'],
 };
 // Each decade gets its own color and photo treatment, fading to old film as you go back.
 const ERA = {
@@ -25,10 +25,10 @@ const ERA = {
 };
 // Made-up headlines for the newspaper scraps.
 const NEWS = {
-  2020: ['Stay home!', 'Eyes on deep space'], 2010: ['Everyone takes a selfie', 'There is an app for that'], 2000: ['Hello, new millennium', 'Songs in your pocket'],
-  1990: ['You have mail!', 'Grunge is in'], 1980: ['Totally awesome', 'Big hair, bigger dreams'], 1970: ['Disco fever!', 'Gas lines grow'],
-  1960: ['We made it to the moon', 'Peace & love'], 1950: ['Rock and roll is here', 'A TV in every home'], 1940: ['Victory!', 'Swing all night'],
-  1930: ['Hard times', 'Tallest tower opens'], 1920: ['Jazz age roars', 'Across the ocean'], 1910: ['Extra! Extra!', 'Silent stars shine'], 1900: ['Man takes flight', 'A new century'],
+  2020: ['Stay home!', 'Eyes on deep space', 'Mute yourself', 'Bread is back'], 2010: ['Everyone takes a selfie', 'There is an app for that', 'Swipe right', 'Stream it all night'], 2000: ['Hello, new millennium', 'Songs in your pocket', 'Flip phones rule', 'Burn a mix CD'],
+  1990: ['You have mail!', 'Grunge is in', 'Be kind, rewind', 'Beep me later'], 1980: ['Totally awesome', 'Big hair, bigger dreams', 'Insert coin', 'Turn it up!'], 1970: ['Disco fever!', 'Gas lines grow', 'Far out!', 'Keep on truckin'],
+  1960: ['We made it to the moon', 'Peace & love', 'Flower power', 'Groovy!'], 1950: ['Rock and roll is here', 'A TV in every home', 'Tonight: sock hop', 'Cars get fins'], 1940: ['Victory!', 'Swing all night', 'Save your scraps', 'Plant a garden'],
+  1930: ['Hard times', 'Tallest tower opens', 'Tune in tonight', 'Brother, a dime?'], 1920: ['Jazz age roars', 'Across the ocean', 'The bee\'s knees', 'Hemlines rise'], 1910: ['Extra! Extra!', 'Silent stars shine', 'Ladies demand vote', 'New motor cars'], 1900: ['Man takes flight', 'A new century', 'The horseless age', 'Wireless wonder'],
 };
 const decadeOf = (y) => Math.max(1900, Math.floor(y / 10) * 10);
 
@@ -58,7 +58,7 @@ function buildTrack(box, years, open) {
   // Where along the trail each decade starts and stops
   const span = years[0] - years[n] || 1, where = (y) => Math.max(0, Math.min(1, (years[0] - y) / span)) * T.total, zones = [];
   for (let d = decadeOf(years[0]); d >= decadeOf(years[n]); d -= 10) zones.push({ d, a: d === decadeOf(years[0]) ? 0 : where(d + 9.5), b: d === decadeOf(years[n]) ? T.total : where(d - 0.5) });
-  const queue = [], r = rng('scraps' + n), pickers = {};
+  const queue = [], r = rng('scraps' + n), pickers = {}, seen = new Set();
   // Hand-cut outline: straight snips with the odd nick, or a ragged torn edge
   const cut = (torn) => {
     const p = [], k = torn ? 11 : 3, j = torn ? 5 : 7, v = () => (r() * j).toFixed(1), at = (i) => ((i + (i % k ? r() * 0.5 - 0.25 : 0)) / k * 100).toFixed(1);
@@ -76,13 +76,17 @@ function buildTrack(box, years, open) {
     const c = scrap(x, y, cw * 1.6, ch * 1.6, 0, r() * 16 - 8, 'flat', r() > 0.5); c.style.background = color;
     const pk = pickers[d] || (pickers[d] = { i: 0, news: 0, urls: own ? [own] : (DECADES[d] || DECADES[2020]).map((p) => PIC[p] && PIC[p].url.replace('/960px-', '/500px-')).filter(Boolean) });
     const jx = x + (r() - 0.5) * cw * 0.3, jy = y + (r() - 0.5) * ch * 0.3, turn = r() * 22 - 11;
-    if ((gx * 2 + gy) % 5 === 2 || pk.i >= pk.urls.length * 2) {
+    // Every picture and headline is used once. When a decade runs out, plain patterned paper fills in.
+    while (!own && pk.i < pk.urls.length && seen.has(pk.urls[pk.i])) pk.i++;
+    const spent = pk.i >= pk.urls.length;
+    if (((gx * 2 + gy) % 5 === 2 || spent) && pk.news < NEWS[d].length) {
       const p = scrap(jx, jy, cw * 1.15, ch * 0.95, 2, turn, 'news', true); p.style.fontSize = cw * 0.125 + 'px'; p.style.background = d >= 1980 ? '#f4f4f1' : d >= 1950 ? '#eee6d2' : '#dfd0ae';
-      p.append(el('b', '', NEWS[d][pk.news++ % NEWS[d].length]), el('i')); continue;
+      p.append(el('b', '', NEWS[d][pk.news++]), el('i')); continue;
     }
-    if (!pk.urls.length) continue;
+    if (spent) { const p = scrap(jx, jy, cw * 1.1, ch * 1.1, 1, turn, ['spots', 'stripes', 'checks'][(gx + gy) % 3], r() > 0.5); p.style.backgroundColor = color; continue; }
+    seen.add(pk.urls[pk.i]);
     const big = 1.12 + r() * 0.3, p = scrap(jx, jy, cw * big, ch * big, 1 + Math.floor(r() * 5), turn, 'pic', r() > 0.6), im = el('div', 'im'); im.style.clipPath = p.style.clipPath; im.style.filter = own ? 'none' : look; p.append(im);
-    queue.push([im, pk.urls[pk.i++ % pk.urls.length]]);
+    queue.push([im, pk.urls[pk.i++]]);
   }
   // A few downloads at a time, retrying if Wikimedia asks us to slow down
   const load = (p, url, tries = 0) => new Promise((ok) => { const i = new Image(); i.onload = () => { if (job === trackJob) { p.style.backgroundImage = `url("${url}")`; p.classList.add('in'); } ok(); }; i.onerror = () => (tries < 3 && job === trackJob ? setTimeout(() => load(p, url, tries + 1).then(ok), 2500) : ok()); i.src = url; });

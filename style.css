@@ -57,6 +57,9 @@ button{cursor:pointer;border:0}
 .im{position:absolute;inset:5%;background:#dfe3e6 center 30%/cover;opacity:0;transition:opacity .5s}
 .im.in{opacity:1}
 .im::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#0005 24%,transparent 26%);background-size:4px 4px;mix-blend-mode:multiply}
+.spots{background-image:radial-gradient(#fff 30%,transparent 32%);background-size:18px 18px}
+.stripes{background-image:repeating-linear-gradient(45deg,#fff8 0 8px,transparent 8px 18px)}
+.checks{background-image:conic-gradient(#1113 25%,transparent 0 50%,#1113 0 75%,transparent 0);background-size:26px 26px}
 .news{padding:9% 10%;display:flex;flex-direction:column;gap:.35em;color:#1a1a1a}
 .news b{font:900 1em/1 Georgia,"Times New Roman",serif}
 .news i{flex:1;background:repeating-linear-gradient(#0000 0 3px,#4448 3px 4px,#0000 4px 6px);-webkit-mask-image:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%);mask-image:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%)}
