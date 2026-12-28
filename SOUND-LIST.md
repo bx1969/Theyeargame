@@ -4,6 +4,25 @@ Save each sound in `sounds/` as an MP3 with the file name shown. The game uses i
 
 Trim the silence at the start of each file, or it will play late. Use sounds you made, or ones licensed for reuse.
 
+## What's in now
+
+| Files | Made from |
+|---|---|
+| question, rewind | koiroylers, Awesome Rewind (351984) |
+| digit, land | universfield, Ground Impact (352053) |
+| reveal | universfield, Logo Reveal Intro (352299) |
+| hop | bestuploadsever67aryan, Jump Sound (531048) |
+| warp | turning_pages, Teleportation Warp (656153) |
+| drumroll | olenchic (110890) |
+| snip | soundreality, Scissors Small Sound (549793) |
+| tick | u_a4gfvwagf1, Tick Sound Effect 1 (336779) |
+| correct | dragon-studio, Correct (472358) |
+| win | puyopuyomegafan1234, Winner Game Sound (404167) |
+
+All were trimmed and volume matched. Still using the built-in versions: join, category, bump. Still silent: lobby, thinking.
+
+`drumroll.mp3` ends in a cymbal crash at 3.06 seconds, timed to the last digit. If you change `DIGITS` in `shared.js`, that needs to move too.
+
 ## Sound effects
 
 | File | When it plays | Length | Prompt |

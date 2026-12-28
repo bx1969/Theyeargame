@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=24"></head>
+<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=25"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 <section class="side sheet mine" id="mine" hidden><button class="btn" id="back" type="button" hidden>Back to the room code</button></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=24"></script><script src="questions.js?v=24"></script><script src="net.js?v=24"></script><script src="pictures.js?v=24"></script><script src="track.js?v=24"></script><script src="host.js?v=24"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=25"></script><script src="questions.js?v=25"></script><script src="net.js?v=25"></script><script src="pictures.js?v=25"></script><script src="track.js?v=25"></script><script src="host.js?v=25"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -37,7 +37,7 @@ function side() {
     const how = el('ul', 'how');
     ['Guess the year, then say how sure you are. More risk, bigger moves.', 'Closest guess gets +1.', 'Time Warp: forward 3. Rewind: back 3.', 'Land on someone and they slide back 1.'].forEach((t) => how.append(el('li', '', t)));
     box.append(how);
-    const cr = el('a', 'credit', 'Picture credits'); cr.href = 'credits.html'; cr.target = '_blank';
+    const cr = el('a', 'credit', 'Credits'); cr.href = 'credits.html'; cr.target = '_blank';
     if (!hostPlays()) box.append(btn("I'm playing too", () => { joining = true; show(s); }));
     if (s.players.length) box.append(btn('Start the game', () => act('start'), 'alt'));
     box.append(cr);

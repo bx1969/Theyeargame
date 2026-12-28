@@ -4,7 +4,7 @@
 body{font:15px Arial,sans-serif;margin:16px;background:#fff;color:#111}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 figure{margin:0;border:2px solid #111;padding:6px}img{width:100%;height:110px;object-fit:contain;background:#dfe3e6}figcaption{font-size:12px}b{font-size:15px}.clue{background:#f5b700}
 </style></head><body><h1>Question check (spoilers!)</h1><p>Yellow cards use the picture as the clue. Add ?cat=movies to the address to see one category.</p><p id="sum">Loading…</p><div id="grid"></div>
-<script src="questions.js?v=24"></script><script src="pictures.js?v=24"></script><script>
+<script src="questions.js?v=25"></script><script src="pictures.js?v=25"></script><script>
 loadPictures().then(() => {
   const cat = new URLSearchParams(location.search).get('cat'), clue = new URLSearchParams(location.search).has('clue'), miss = [], queue = [], grid = document.getElementById('grid'); let n = 0;
   Object.entries(Q).forEach(([k, list]) => { if (k === 'dated' || (cat && k !== cat)) return; list.forEach((q) => {
