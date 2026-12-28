@@ -9,6 +9,8 @@ A party game: see an event, guess the year, and race back in time to the oldest 
 2. Players scan the QR code, or open `play.html` and type the room code.
 3. Everyone enters a name, birth year and piece. Then press **Start the game**.
 
+Players can tap **Show the board** to see the board on their own phone. It moves along with the big screen, without sound.
+
 ## Rules
 
 Everyone guesses the year, then picks how sure they are:

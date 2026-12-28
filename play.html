@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=16"></head>
-<body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=16"></script><script src="net.js?v=16"></script>
+<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=17"></head>
+<body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section><button class="btn alt" id="boardbtn" type="button" aria-controls="track" hidden></button><div id="track" hidden></div></main>
+<script src="peerjs.min.js"></script><script src="shared.js?v=17"></script><script src="net.js?v=17"></script><script>const PIC = {}, QUIET_BOARD = true;</script><script src="track.js?v=17"></script>
 <script>
 const card = document.getElementById('card');
-findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); });
+findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); if (s) board(); });
 let s, lastKey = '', piece = null, order = null;
 // ?solo=1 keeps players separate per tab, so one computer can test several players.
 const store = new URLSearchParams(location.search).has('solo') ? sessionStorage : localStorage;
@@ -43,6 +43,18 @@ function guessForm() {
   Object.entries(CALLS).forEach(([k, c]) => { const o = el('button'); o.type = 'button'; o.append(el('b', '', c.name), el('span', '', c.hint), el('span', 'odds', `${signed(c.win)} or ${signed(c.lose)}`)); o.setAttribute('aria-pressed', k === call); o.onclick = () => { call = k; Sound.on(); Sound.load(['snip', 'correct']); fx('snip'); [...sure.children].forEach((x) => x.setAttribute('aria-pressed', x === o)); }; sure.append(o); });
   f.append(y, st, el('strong', '', 'How sure are you?'), sure, err, b); f.onsubmit = (e) => { e.preventDefault(); go('guess', { year: y.value, call }); }; return f;
 }
+// Players can choose to see the board on their own phone
+let boardOn = false, trackKey = ''; try { boardOn = localStorage.getItem('retro-board') === '1'; } catch {}
+const track = document.getElementById('track'), boardBtn = document.getElementById('boardbtn');
+function board() {
+  boardBtn.hidden = !s; track.hidden = !s || !boardOn; boardBtn.textContent = boardOn ? 'Hide the board' : 'Show the board'; boardBtn.setAttribute('aria-expanded', boardOn);
+  if (track.hidden) { scene++; playing = null; return; }
+  const key = [s.room, s.finish, artReady, ART.length, track.clientWidth, track.clientHeight].join('/');
+  if (key !== trackKey) { trackKey = key; buildTrack(track, s); }
+  drawTokens(track, s);
+}
+boardBtn.onclick = () => { boardOn = !boardOn; try { localStorage.setItem('retro-board', boardOn ? '1' : '0'); } catch {} Sound.on(); fx('snip'); board(); if (boardOn) track.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+addEventListener('resize', () => { if (s) board(); });
 function render(force) {
   const p = s.players.find((x) => x.id === me.id), key = [s.phase, s.round, !!p, p && p.guessed, s.phase === 'guess' && !p?.guessed && s.question.text].join();
   if (!force && key === lastKey) { if (s.phase === 'lobby') { pieces(); count(); } return; }
@@ -79,7 +91,7 @@ function codeForm() {
 }
 if (room) {
   net.textContent = `Connecting to game ${room}…`;
-  send = joinRoom(room, { onState: (x) => { s = x; render(); }, onStatus: (m) => { net.textContent = m; } });
-  findArt().then(() => { if (s && ART.length) pieces(); });
+  send = joinRoom(room, { onState: (x) => { s = x; render(); board(); }, onStatus: (m) => { net.textContent = m; } });
+  
 } else { card.append(clip('Join a game', 'letter', 'title')); codeForm(); card.append(el('strong', '', 'Or run the game on this screen')); card.append(btn('Host a new game', () => { location.href = 'index.html?host=1'; }, 'alt')); }
 </script></body></html>

@@ -167,3 +167,8 @@ button{cursor:pointer;border:0}
 .board .catart{height:90px}
 .caption{font-size:24px}
 }
+
+/* The board on a player's phone */
+.play #track{height:min(118vw,520px);border-width:3px;flex:none}
+.play [hidden]{display:none}
+.play .sign{font-size:14px}.play .sign.end{font-size:12px}.play .caption{font-size:24px}

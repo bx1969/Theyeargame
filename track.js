@@ -135,6 +135,8 @@ function drawTokens(view, s) {
   settle(players); aim();
   if (first) { playing = id; if (!calm()) actOut(s); }
 }
+// Phones show the board silently, so sounds only come from the big screen
+const boardFx = (n) => { if (typeof QUIET_BOARD === 'undefined') fx(n); };
 async function actOut(s) {
   const me = ++scene, k = paceOf(s.players.length), name = (id) => s.players.find((p) => p.id === id).name, spotOn = s.results.filter((r) => r.diff === 0);
   const say = (text) => { const c = trackNow.cap; c.textContent = ''; if (text) c.append(clip(text, 'word')); };
@@ -149,14 +151,14 @@ async function actOut(s) {
     const follow = (pos) => { const [x, y] = place(pos); cam.x += (x - cam.x) * 0.16; cam.y += (y - cam.y) * 0.16; aim(); };
     if (m.kind === 'move') {
       for (let i = 0; i < Math.abs(by); i++) {
-        const from = m.from + Math.sign(by) * i; fx('hop');
+        const from = m.from + Math.sign(by) * i; boardFx('hop');
         // Jump in an arc, stretching on the way up and squashing on landing
         if (!await tween(PACE.hop * k, me, (t) => { const pos = from + Math.sign(by) * t, [x, y] = spot(pos, 0), up = Math.sin(Math.PI * t), sq = t < 0.15 ? 1 - t * 1.4 : t > 0.85 ? 0.8 + (1 - t) * 1.3 : 1 + up * 0.14, el_ = tok(); if (el_) put(el_, x, y - up * trackNow.size * 0.4, 2 - sq, sq, Math.sign(by) * up * 9); follow(pos); })) return;
         standing[m.id] = from + Math.sign(by);
       }
-      fx('land');
+      boardFx('land');
     } else {
-      fx(m.kind); const spins = m.kind === 'warp' ? 720 : m.kind === 'rewind' ? -720 : -40;
+      boardFx(m.kind); const spins = m.kind === 'warp' ? 720 : m.kind === 'rewind' ? -720 : -40;
       if (!await tween(PACE.glide * k, me, (t) => { const e = ease(t), pos = m.from + by * e, [x, y] = spot(pos, 0), up = Math.sin(Math.PI * t), big = m.kind === 'bump' ? 1 : 1 + up * 0.35, el_ = tok(); if (el_) put(el_, x + (m.kind === 'bump' ? Math.sin(t * 38) * (1 - t) * trackNow.size * 0.14 : 0), y - up * trackNow.size * (m.kind === 'bump' ? 0.35 : 0.7), big, big, m.kind === 'bump' ? spins * up : spins * e); follow(pos); })) return;
       standing[m.id] = m.to;
     }
