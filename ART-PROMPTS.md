@@ -6,24 +6,11 @@ Generate each picture, save it in `art/` with the file name shown, and refresh t
 
 > Style: vintage commercial clip art remixed as an experimental punk-zine paper collage. Bold black ink outlines, coarse halftone dots, misregistered color printing, visible scissor-cut edges with a thin white paper border. Flat saturated color: tomato red, mustard yellow, hot pink, mint, cobalt blue, black. Strange, witty, surreal scale. No gradients, no 3D rendering, no photorealism, no text, no logos.
 
-## Playing pieces (square, transparent PNG, 1024 x 1024)
+## Playing pieces (square, transparent, 360 x 360 or larger)
 
-Add to each one: "Single object, centered, full object visible, isolated on a transparent background, readable at very small size."
+Saved as `art/piece-<name>.webp`: flamingo, toaster, cactus, fish, teapot, robot, gumball, gnome, scooter, pie, duck, bowling. Replace a file to change a piece. Names are at the top of `shared.js`.
 
-| File name | Prompt |
-|---|---|
-| piece-phone.png | A red rotary telephone whose curly cord is lifting it up on two tiny legs in dress shoes |
-| piece-flamingo.png | A pink plastic lawn flamingo wearing one oversized cowboy boot |
-| piece-cassette.png | A mustard cassette tape with its tape unspooling into a wild hairdo |
-| piece-toaster.png | A chrome 1950s toaster launching two slices of toast with small paper wings |
-| piece-lavalamp.png | A purple lava lamp with an orange goldfish swimming inside |
-| piece-skate.png | A white roller skate with pink wheels and a flame made of cut newspaper |
-| piece-tv.png | A wood-cabinet television with rabbit-ear antennas and one giant blinking eye on the screen |
-| piece-cactus.png | A potted cactus flexing its arms and wearing a sweatband |
-| piece-fish.png | A blue fish with a suspicious raised eyebrow, wearing a necktie |
-| piece-teapot.png | A pink teapot pouring out a tiny lightning bolt |
-| piece-discoball.png | A mirrored disco ball sitting in an egg cup, with a few tiles in pink and mustard |
-| piece-robot.png | A wind-up tin robot holding a bouquet of daisies |
+> A sheet of 12 separate magazine cut-out objects in a neat grid, 4 across and 3 down, with wide empty space between them on a plain flat light gray background. Vintage halftone print, bold black ink, coarse dots, each with a thick white paper border and scissor-cut edges. One strong main color each, easy to recognize when tiny. No overlapping, no text, no logos.
 
 ## Category pictures (square, transparent PNG, 1024 x 1024)
 

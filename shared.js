@@ -17,33 +17,16 @@ const CALLS = {
   exact: { name: 'Dead on', hint: 'The exact year', within: 0, win: 8, lose: -3 },
 };
 const signed = (n) => (n > 0 ? `+${n}` : n < 0 ? `\u2212${-n}` : '0');
-const PIECE_NAMES = { phone: 'Rotary Phone', flamingo: 'Lawn Flamingo', cassette: 'Mixtape', toaster: 'Toaster', lavalamp: 'Lava Lamp', skate: 'Roller Skate', tv: 'Old TV', cactus: 'Cactus', fish: 'Suspicious Fish', teapot: 'Teapot', discoball: 'Disco Ball', robot: 'Tin Robot' };
-const S = (b) => `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
-const DRAW = {
-  phone: S('<path fill="#e4312b" d="M22 48h56l12 38H10z"/><path fill="#e4312b" d="M8 38c0-24 84-24 84 0v10H70V38H30v10H8z"/><circle fill="#fff" cx="50" cy="66" r="15"/><circle fill="#111" cx="50" cy="66" r="4"/>'),
-  flamingo: S('<path d="M48 64v30M58 64v30" stroke="#111"/><ellipse fill="#ff6fa5" cx="54" cy="54" rx="28" ry="16"/><path d="M34 48C12 38 46 26 32 12" stroke="#111" stroke-width="13"/><path d="M34 48C12 38 46 26 32 12" stroke="#ff6fa5" stroke-width="7"/><circle fill="#ff6fa5" cx="28" cy="13" r="8"/><path fill="#111" d="M20 13l-10 10 13-3z"/>'),
-  cassette: S('<rect fill="#f5b700" x="6" y="22" width="88" height="58" rx="6"/><rect fill="#fff" x="16" y="30" width="68" height="28"/><circle fill="#111" cx="34" cy="46" r="7"/><circle fill="#111" cx="66" cy="46" r="7"/><path fill="#7b4bff" d="M26 80l6-14h36l6 14z"/>'),
-  toaster: S('<path fill="#c98a45" d="M26 40V20c0-8 20-8 20 0v20M54 40V20c0-8 20-8 20 0v20"/><path fill="#a9d6e5" d="M10 84V48c0-10 8-12 14-12h52c6 0 14 2 14 12v36z"/><path d="M80 52v16M28 60h36"/>'),
-  lavalamp: S('<path fill="#111" d="M36 14h28l-4-10H40z"/><path fill="#7b4bff" d="M36 14h28l10 52H26z"/><circle fill="#ff8c1a" cx="46" cy="50" r="9"/><circle fill="#ff8c1a" cx="55" cy="30" r="6"/><path fill="#f5b700" d="M26 66h48l-12 14 12 14H26l12-14z"/>'),
-  skate: S('<path fill="#fff" d="M28 8h30v30c4 10 30 6 32 26H28z"/><path d="M58 20H46M58 30H46"/><path fill="#19a974" d="M22 64h72v8H22z"/><circle fill="#ff5d8f" cx="36" cy="82" r="10"/><circle fill="#ff5d8f" cx="80" cy="82" r="10"/>'),
-  tv: S('<path d="M50 26L32 6M50 26L70 6"/><rect fill="#b5652b" x="8" y="26" width="84" height="58" rx="6"/><rect fill="#9ff0e0" x="16" y="34" width="52" height="42" rx="10"/><circle fill="#fff" cx="80" cy="44" r="5"/><circle fill="#fff" cx="80" cy="60" r="5"/><path d="M22 84v10M78 84v10"/>'),
-  cactus: S('<path fill="#19a974" d="M40 72V18c0-14 20-14 20 0v22h8V30c0-9 14-9 14 0v24H60v18z"/><path fill="#19a974" d="M40 58H18V38c0-9 13-9 13 0v8h9z"/><path fill="#e4312b" d="M28 72h44l-6 24H34z"/><path d="M50 22v8M50 40v8"/>'),
-  fish: S('<path fill="#00a6d6" d="M66 50l28-22v44z"/><ellipse fill="#00a6d6" cx="42" cy="50" rx="36" ry="24"/><circle fill="#fff" cx="26" cy="44" r="9"/><circle fill="#111" cx="28" cy="46" r="3"/><path d="M14 33l18 3M10 60l14-2M48 40c8 6 8 14 0 20"/>'),
-  teapot: S('<path d="M76 46c24-6 20 32-4 26"/><path fill="#ff5d8f" d="M24 60L4 40l8-4 18 12z"/><path fill="#ff5d8f" d="M22 58c0-34 56-34 56 0 0 20-10 28-28 28S22 78 22 58z"/><path d="M36 34h28"/><circle fill="#f5b700" cx="50" cy="24" r="7"/><circle fill="#fff" cx="50" cy="60" r="8"/>'),
-  discoball: S('<path d="M50 4v12"/><circle fill="#cfd4ff" cx="50" cy="54" r="38"/><path d="M14 42h72M12 56h76M18 72h64M50 16v76M50 16C22 30 22 78 50 92M50 16c28 14 28 62 0 76"/><path fill="#ff5d8f" d="M36 42h14v14H34z"/><path fill="#f5b700" d="M50 56h16l-3 16H50z"/>'),
-  robot: S('<path d="M50 16V6"/><rect fill="#c9ced6" x="28" y="16" width="44" height="30" rx="3"/><circle fill="#f5b700" cx="40" cy="28" r="5"/><circle fill="#f5b700" cx="60" cy="28" r="5"/><path d="M40 39h20M20 56L8 74M80 56l12 18"/><rect fill="#e4312b" x="20" y="48" width="60" height="32"/><circle fill="#fff" cx="38" cy="64" r="6"/><path d="M54 60h16M54 68h16M36 80v14M64 80v14"/>'),
-};
+const PIECE_NAMES = { flamingo: 'Lawn Flamingo', toaster: 'Toaster', cactus: 'Cactus', fish: 'Suspicious Fish', teapot: 'Teapot', robot: 'Tin Robot', gumball: 'Gumball Machine', gnome: 'Garden Gnome', scooter: 'Scooter', pie: 'Cherry Pie', duck: 'Cool Duck', bowling: 'Bowling Ball' };
 let ART = [];
 // Uses public/art/<name>.png when it exists, otherwise the built-in drawing.
 function artFor(prefix, id) {
   const f = ART.find((a) => a.replace(/\.\w+$/, '') === `${prefix}-${id}`);
   return f ? `art/${encodeURIComponent(f)}` : null;
 }
+// Pictures are art/piece-<name>.webp
 function pieceEl(id) {
-  const d = document.createElement('span'); d.className = 'piece';
-  const src = artFor('piece', id);
-  if (src) { const i = new Image(); i.src = src; i.alt = ''; d.append(i); } else d.innerHTML = DRAW[id] || '';
-  return d;
+  const d = document.createElement('span'), i = new Image(); d.className = 'piece'; i.src = `art/piece-${id}.webp`; i.alt = ''; d.append(i); return d;
 }
 
 // Magazine cut-out lettering. Seeded so it doesn't jump around on every update.

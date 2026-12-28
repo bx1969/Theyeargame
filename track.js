@@ -99,7 +99,7 @@ function buildTrack(view, s) {
   }
   const sign = (text, q, cls, up) => { const [x, y] = T.at(q), o = el('div', 'sign ' + cls); o.append(clip(text, 'letter')); box.append(o); const w = o.offsetWidth, h = o.offsetHeight; o.style.left = Math.max(2, Math.min(W - w - 2, x - w / 2)) + 'px'; o.style.top = Math.max(2, Math.min(H - h - 2, y + (up ? -wide / 2 - h - 3 : wide / 2 + 3))) + 'px'; };
   sign('Now', 0, 'end', false); sign(s.finish ? 'Finish ' + s.finish : 'Finish', T.total, 'end', false);
-  trackNow = { W, H, world: box, cap, T, step, size: Math.min(T.pitch * 0.46, Math.max(step * 1.05, 34)), toks: {} };
+  trackNow = { W, H, world: box, cap, T, step, size: Math.min(T.pitch * 0.46, Math.max(step * 1.35, 36)), toks: {} };
 }
 function spot(pos, k) { const { T, step, size } = trackNow, [x, y] = T.at(pos * step); return [x - size / 2 + ((k + 1) % 3 - 1) * size * 0.36, y - size * 0.78 - Math.floor(k / 3) * size * 0.3]; }
 

@@ -18,7 +18,7 @@ const OLDER_BY = 10; // questions reach this many years before the oldest player
 // Move amounts for each "How sure are you?" choice are in CALLS, at the top of shared.js.
 // ---------------------------------------------------------------------------
 
-const PIECES = ['phone', 'flamingo', 'cassette', 'toaster', 'lavalamp', 'skate', 'tv', 'cactus', 'fish', 'teapot', 'discoball', 'robot'];
+const PIECES = Object.keys(PIECE_NAMES);
 const CAT_IDS = ['history', 'popculture', 'movies', 'television', 'fashion', 'sports', 'musicart', 'today'];
 
 let timer = null;
@@ -210,7 +210,7 @@ function me(b) {
 function save() { try { sessionStorage.setItem('yy-board', JSON.stringify({ room, g, used: [...used] })); } catch {} }
 function restore() {
   try {
-    const o = JSON.parse(sessionStorage.getItem('yy-board')); if (!o) return;
+    const o = JSON.parse(sessionStorage.getItem('yy-board')); if (!o || !o.g.players.every((p) => PIECES.includes(p.piece))) return;
     room = o.room; g = o.g; used = new Set(o.used);
     if (g.phase === 'category') wait(TIMES.category, () => choose(CAT_IDS[randomInt(CAT_IDS.length)]));
     if (g.phase === 'guess') wait(TIMES.guess, reveal);

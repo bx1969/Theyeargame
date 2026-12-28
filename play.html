@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=15"></head>
+<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=16"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=15"></script><script src="net.js?v=15"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=16"></script><script src="net.js?v=16"></script>
 <script>
 const card = document.getElementById('card');
 findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); });
