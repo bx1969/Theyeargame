@@ -138,7 +138,10 @@ const moveMs = (m) => PACE.zoom + (m.kind === 'move' ? Math.abs(m.to - m.from) *
 
 // On small screens the answer sits above the board: show the answer first, then scroll down to the moves.
 const glide = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
-const toTop = () => scrollTo({ top: 0, behavior: glide() });
+// Phones can cancel a smooth scroll when the page changes under it, so check that it arrived
+const toTop = () => { scrollTo({ top: 0, behavior: glide() }); setTimeout(() => { if (scrollY > 4) scrollTo(0, 0); }, 700); };
+// Straight to the top, repeated while the new screen settles into place
+const snapTop = () => { const go = () => scrollTo({ top: 0, behavior: 'instant' }); go(); requestAnimationFrame(go); [80, 250, 450].forEach((t) => setTimeout(go, t)); };
 function toBoard() { const t = document.getElementById('track'); if (t && !t.hidden && document.documentElement.scrollHeight > innerHeight + 4) scrollTo({ top: t.getBoundingClientRect().top + scrollY - Math.max(8, (innerHeight - t.offsetHeight) / 2), behavior: glide() }); }
 
 function photo(url, onFail) {

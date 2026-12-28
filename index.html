@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=20"></head>
+<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=21"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 <section class="side sheet mine" id="mine" hidden><button class="btn" id="back" type="button" hidden>Back to the room code</button></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=20"></script><script src="questions.js?v=20"></script><script src="net.js?v=20"></script><script src="pictures.js?v=20"></script><script src="track.js?v=20"></script><script src="host.js?v=20"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=21"></script><script src="questions.js?v=21"></script><script src="net.js?v=21"></script><script src="pictures.js?v=21"></script><script src="track.js?v=21"></script><script src="host.js?v=21"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -108,7 +108,7 @@ function show(x) {
   if ($('logo').dataset.k !== lk) { $('logo').dataset.k = lk; $('logo').textContent = ''; if (l) { const i = new Image(); i.src = l; i.alt = 'Retrospect'; $('logo').append(i); } else if (artReady) $('logo').append(clip('Retrospect', 'letter')); }
   const bg = artFor('board', 'background'); if (bg) document.body.style.background = `url("${bg}") center/cover`;
   drawTrack(); side(); hostPanel(); sounds(fresh);
-  if (fresh) { toTop(); const b = $('side'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  if (fresh) { if (s.phase === 'reveal') toTop(); else snapTop(); const b = $('side'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   clock();
 }
 let shown;

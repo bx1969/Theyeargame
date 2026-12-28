@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=20"></head>
+<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=21"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section><button class="btn alt" id="boardbtn" type="button" aria-controls="track" hidden></button><div id="track" hidden></div></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=20"></script><script src="net.js?v=20"></script><script>const PIC = {}, QUIET_BOARD = true;</script><script src="track.js?v=20"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=21"></script><script src="net.js?v=21"></script><script>const PIC = {}, QUIET_BOARD = true;</script><script src="track.js?v=21"></script>
 <script>
 const card = document.getElementById('card');
 findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); if (s) board(); });
@@ -61,13 +61,13 @@ addEventListener('resize', () => { if (s) board(); });
 function render(force) {
   const p = s.players.find((x) => x.id === me.id), key = [s.phase, s.round, !!p, p && p.guessed, s.phase === 'guess' && !p?.guessed && s.question.text].join();
   if (!force && key === lastKey) { if (s.phase === 'lobby') { pieces(); count(); } return; }
-  const step = s.phase + s.round; if (step !== lastStep && !LOCAL) { lastStep = step; toTop(); }
+  const step = s.phase + s.round; if (step !== lastStep && !LOCAL) { lastStep = step; if (s.phase === 'reveal') toTop(); else snapTop(); }
   lastKey = key; card.textContent = ''; err.textContent = '';
   if (!p) { if (s.phase === 'lobby') joinForm(); else card.append(clip('Game in progress', 'word', 'title'), el('p', '', 'Keep this page open. You can join when the next group starts.')); return; }
   const turn = s.players.find((x) => x.id === s.turn);
   if (s.phase === 'lobby') { const w = el('div', 'who'); w.append(pieceEl(p.piece), el('span', '', `${p.name}, you're in!`)); const c = el('p'); c.id = 'count'; card.append(w, c, err, btn('Everyone is here, start', () => go('start'), 'alt')); count(); }
   if (s.phase === 'category') {
-    if (turn.id === p.id) { card.append(clip('Your turn. Pick one!', 'word', 'title'), el('div', 'timer')); Object.entries(CATS).forEach(([k, c]) => { const b = btn(c.name, () => go('category', { category: k }), 'cat'); b.dataset.cat = k; b.style.background = c.color; const ic = artFor('cat', k); if (ic) { const i = new Image(); i.src = ic; i.alt = ''; b.prepend(i); } card.append(b); }); card.append(err); }
+    if (turn.id === p.id) { card.append(clip('Your turn. Pick one!', 'word', 'title'), el('div', 'timer')); const cats = el('div', 'cats'); card.append(cats); Object.entries(CATS).forEach(([k, c]) => { const b = btn(c.name, () => go('category', { category: k }), 'cat'); b.dataset.cat = k; b.style.background = c.color; const ic = artFor('cat', k); if (ic) { const i = new Image(); i.src = ic; i.alt = ''; b.prepend(i); } cats.append(b); }); card.append(err); }
     else card.append(clip(`${turn.name} is picking a category`, 'word', 'title'));
   }
   if (s.phase === 'guess') {

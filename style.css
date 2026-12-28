@@ -198,3 +198,9 @@ button{cursor:pointer;border:0}
 .wide .err{min-height:0}.wide .cat img{width:36px;height:36px}
 
 .play .list{gap:10px}.play .who .mv{font-size:20px}
+
+/* All nine categories on one screen */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.play .cats .btn{font-size:17px;line-height:1.15;padding:.6em .7em;min-height:62px;gap:8px}
+.cats .btn:last-child:nth-child(odd){grid-column:1/-1}
+.play .cats img{width:40px;height:40px;margin:-4px 0}
