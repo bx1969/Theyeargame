@@ -70,7 +70,7 @@ function buildTrack(box, s) {
   const news = shuffle(Object.keys(NEWS).flatMap((d) => NEWS[d].map((t) => ({ d, t })))), eras = Object.keys(ERA);
   if (own) { bg.style.background = `url("${own}") center/cover`; }
   const size = Math.sqrt(W * H / 40), cols = Math.round(W / size), rows = Math.round(H / size), cw = W / cols, ch = H / rows;
-  for (let gy = 0; gy < rows && !own; gy++) for (let gx = 0; gx < cols; gx++) {
+  for (let gy = 0; gy < rows && !own && artReady; gy++) for (let gx = 0; gx < cols; gx++) {
     const x = (gx + 0.5) * cw, y = (gy + 0.5) * ch, jx = x + (r() - 0.5) * cw * 0.3, jy = y + (r() - 0.5) * ch * 0.3, turn = r() * 22 - 11;
     scrap(x, y, cw * 1.6, ch * 1.6, 0, r() * 16 - 8, 'flat', r() > 0.5).style.background = ERA[eras[Math.floor(r() * eras.length)]][0];
     if ((gx * 2 + gy) % 5 === 2 || !pics.length) {

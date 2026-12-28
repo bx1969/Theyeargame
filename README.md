@@ -32,7 +32,8 @@ Everyone guesses the year, then picks how sure they are:
 - Check every question and picture: open `check.html` (spoilers)
 - Timers, board length and special spaces: top of `host.js`
 - "How sure are you?" moves: top of `shared.js`
-- Collage pictures and headlines: top of `track.js`
+- Collage behind the path: replace `art/board-collage.jpg`, or delete it to go back to the automatic Wikimedia collage
+- Automatic collage pictures and headlines: top of `track.js`
 - Art: add pictures to `art/` using the names in `ART-PROMPTS.md`
 
 Phones connect directly to the board's browser. PeerJS's free public service introduces them, and some networks block that kind of connection. "Happened Today" uses Wikipedia's On This Day feed, with a small built-in backup list.

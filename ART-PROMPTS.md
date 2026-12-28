@@ -38,7 +38,7 @@ Add to each one: "Single object, centered, full object visible, isolated on a tr
 | cat-musicart.png | An electric guitar melting into a paint palette, with a gramophone horn blooming like a flower |
 | cat-today.png | A tear-off calendar page folded into a paper airplane, towing an alarm clock through a hole in the sky |
 
-## Collage behind the path: board-collage.png (5:4 landscape, 2000 x 1600)
+## Collage behind the path: board-collage.jpg (5:4 landscape, 2000 x 1600)
 
 The board builds its own collage from free Wikimedia pictures. Save your version under this name and it replaces the whole thing. This prompt is complete, so don't add the style block.
 

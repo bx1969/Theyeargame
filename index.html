@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=10"></head>
+<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=11"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=10"></script><script src="questions.js?v=10"></script><script src="net.js?v=10"></script><script src="pictures.js?v=10"></script><script src="track.js?v=10"></script><script src="host.js?v=10"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=11"></script><script src="questions.js?v=11"></script><script src="net.js?v=11"></script><script src="pictures.js?v=11"></script><script src="track.js?v=11"></script><script src="host.js?v=11"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -13,7 +13,7 @@ let s, lastKey = '', trackKey = '', lastPlayers = 0, lastGuessed = 0;
 $('snd').onclick = () => { Sound.on(); setTimeout(() => Sound.rewind(), 80); $('snd').remove(); };
 
 function drawTrack() {
-  const box = $('track'), key = [s.room, s.finish, Object.keys(PIC).length > 0, ART.length, box.clientWidth, box.clientHeight].join('/');
+  const box = $('track'), key = [s.room, s.finish, Object.keys(PIC).length > 0, artReady, ART.length, box.clientWidth, box.clientHeight].join('/');
   if (key !== trackKey) { trackKey = key; buildTrack(box, s); }
   drawTokens(box, s.players, s.phase === 'reveal' ? s.results : null);
 }
