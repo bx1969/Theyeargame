@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=11"></head>
+<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=14"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=11"></script><script src="questions.js?v=11"></script><script src="net.js?v=11"></script><script src="pictures.js?v=11"></script><script src="track.js?v=11"></script><script src="host.js?v=11"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=14"></script><script src="questions.js?v=14"></script><script src="net.js?v=14"></script><script src="pictures.js?v=14"></script><script src="track.js?v=14"></script><script src="host.js?v=14"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
@@ -82,7 +82,7 @@ function sounds(newPhase) {
 function show(x) {
   s = x; const key = s.phase + s.round, fresh = key !== lastKey; lastKey = key;
   const l = artFor('board', 'logo'); $('logo').textContent = '';
-  if (l) { const i = new Image(); i.src = l; i.alt = 'Yesteryear'; $('logo').append(i); } else $('logo').append(clip('Yesteryear', 'letter'));
+  if (l) { const i = new Image(); i.src = l; i.alt = 'Retrospect'; $('logo').append(i); } else if (artReady) $('logo').append(clip('Retrospect', 'letter'));
   const bg = artFor('board', 'background'); if (bg) document.body.style.background = `url("${bg}") center/cover`;
   drawTrack(); side(); sounds(fresh);
   if (fresh) { const b = $('side'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
@@ -102,5 +102,6 @@ addEventListener('keydown', (e) => {
   b[(b.indexOf(document.activeElement) + d + b.length) % b.length].focus();
 });
 startHost(show, (m) => { netMsg = m; if (s) side(); });
+document.fonts.ready.then(() => setTimeout(() => { trackKey = ''; if (s) drawTrack(); }, 300));
 findArt().then(() => { trackKey = ''; show(s); });
 </script></body></html>

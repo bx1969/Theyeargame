@@ -48,20 +48,37 @@ function pieceEl(id) {
 
 // Magazine cut-out lettering. Seeded so it doesn't jump around on every update.
 function rng(str) { let h = 7; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0; return () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; }; }
-const FONTS = ['Impact,"Arial Narrow",sans-serif', '"Arial Black",Arial,sans-serif', 'Georgia,serif', '"Courier New",monospace', '"Times New Roman",serif', '"Trebuchet MS",sans-serif', 'Rockwell,"Roboto Slab",Georgia,serif'];
-const PAPERS = [['#fff', '#111'], ['#111', '#fff'], ['#f5b700', '#111'], ['#e4312b', '#fff'], ['#dfe3e6', '#111'], ['#fff', '#d3125a'], ['#123c9c', '#fff'], ['#9ff0e0', '#111']];
+// Typefaces with a size nudge so they look alike in height. The second list is easier to read, for whole words.
+const FONTS = [['Abril Fatface', 1.05], ['Alfa Slab One', 0.92], ['Bowlby One', 0.86], ['Bungee Inline', 0.9], ['Chango', 0.82], ['Limelight', 0.98], ['Lobster', 1.12], ['Pacifico', 0.92], ['Righteous', 1.02], ['Rye', 0.9], ['Shrikhand', 0.98], ['Special Elite', 1.08], ['Playfair Display', 1.05], ['Fredoka', 1.1], ['Monoton', 0.86]];
+const WORD_FONTS = ['Abril Fatface', 'Alfa Slab One', 'Bowlby One', 'Righteous', 'Special Elite', 'Playfair Display', 'Fredoka', 'Lobster'];
+const TITLE_SKIP = ['Monoton', 'Bungee Inline']; // too thin for small paper scraps
+// Paper and ink
+const PAPERS = [['#1c7a37', '#fff27a'], ['#17683a', '#ffd9ea'], ['#d41f78', '#ffffff'], ['#f59ac4', '#8c1040'], ['#6a35b0', '#ffd9f0'], ['#5b2c9c', '#9dfbd9'], ['#cdbdf0', '#a02a10'], ['#ffc93c', '#6a1fa8'], ['#ffd97a', '#0b6470'], ['#2f7fd6', '#ffffff'], ['#1c5fb0', '#8dfbe6'], ['#a9dcff', '#b01668'], ['#cf4122', '#ffffff'], ['#d63a55', '#fff0d0'], ['#7fd9a8', '#5a1f96'], ['#8fe0b4', '#a3104f'], ['#f1efe9', '#141414'], ['#141414', '#f6f2e6'], ['#ff8a3c', '#4a1470'], ['#f7c6dc', '#0c6b52']];
+const PATTERNS = ['none', 'none', 'none', 'repeating-linear-gradient(var(--a),var(--t) 0 .07em,transparent .07em .2em)', 'radial-gradient(var(--t) 28%,transparent 31%) 0 0/.24em .24em', 'repeating-linear-gradient(0deg,var(--t) 0 .1em,transparent .1em .26em),repeating-linear-gradient(90deg,var(--t) 0 .1em,transparent .1em .26em)'];
+// Odd paper shapes: four to seven snips, never cutting into the letter
+function snip(r) {
+  const n = (x) => (x * 1).toFixed(1), e = () => r() * 9, p = [], corner = (x, y, dx, dy) => { if (r() > 0.68) { const c = 14 + r() * 14; p.push([x + dx * c, y], [x, y + dy * c]); } else p.push([x + dx * e(), y + dy * e()]); };
+  corner(0, 0, 1, 1); if (r() > 0.7) p.push([35 + r() * 30, r() * 4]);
+  const tr = p.length; corner(100, 0, -1, 1); if (p.length - tr === 2) { /* keep clockwise */ } if (r() > 0.75) p.push([100 - r() * 3, 40 + r() * 20]);
+  const br = p.length; corner(100, 100, -1, -1); if (p.length - br === 2) [p[br], p[br + 1]] = [p[br + 1], p[br]];
+  if (r() > 0.7) p.push([35 + r() * 30, 100 - r() * 4]); corner(0, 100, 1, -1);
+  const f = p[0], g = p[1]; if (g && g[0] === 0 && f[1] === 0) [p[0], p[1]] = [g, f];
+  return `polygon(${p.map(([x, y]) => `${n(x)}% ${n(y)}%`).join(',')})`;
+}
 function clip(text, unit = 'word', cls = '') {
   const box = document.createElement('div'); box.className = `clip ${unit} ${cls}`;
   box.setAttribute('role', 'text'); box.setAttribute('aria-label', text);
-  const r = rng(text + unit); let last = -1;
+  const r = rng(text + unit), pick = (l) => l[Math.floor(r() * l.length)], recent = [], usedFonts = [];
+  const small = cls === '' && unit === 'letter', pool = unit === 'word' ? FONTS.filter((f) => WORD_FONTS.includes(f[0])) : FONTS.filter((f) => !small || !TITLE_SKIP.includes(f[0]));
+  const fresh = (l, seen, keep) => { let v, i = 0; do { v = pick(l); } while (seen.includes(v) && i++ < 20); seen.push(v); if (seen.length > keep) seen.shift(); return v; };
   text.split(/\s+/).forEach((w) => {
     const word = document.createElement('span'); word.className = 'cw'; word.setAttribute('aria-hidden', 'true');
     (unit === 'letter' ? [...w] : [w]).forEach((t) => {
-      const s = document.createElement('span'); s.className = 'cut'; s.textContent = unit === 'letter' ? (r() > 0.35 ? t.toUpperCase() : t.toLowerCase()) : (r() > 0.8 ? t.toUpperCase() : t);
-      let p; do { p = Math.floor(r() * PAPERS.length); } while (p === last); last = p;
-      const j = () => (r() * 0.13).toFixed(2) + 'em', k = () => `calc(100% - ${j()})`;
-      s.style.cssText = `background:${PAPERS[p][0]};color:${PAPERS[p][1]};font-family:${FONTS[Math.floor(r() * FONTS.length)]};transform:rotate(${(r() * 8 - 4).toFixed(1)}deg);font-size:${(0.88 + r() * 0.28).toFixed(2)}em;clip-path:polygon(${j()} ${j()},${k()} ${j()},${k()} ${k()},${j()} ${k()})`;
-      word.append(s);
+      const s = document.createElement('span'), i = document.createElement('span'); s.className = 'cut'; i.className = 'ink';
+      const [font, size] = fresh(pool, usedFonts, 4), [bg, ink] = fresh(PAPERS, recent, 5), caps = ['Monoton', 'Bungee Inline'].includes(font);
+      i.textContent = unit === 'letter' ? (caps || r() > 0.42 ? t.toUpperCase() : t.toLowerCase()) : t;
+      s.style.cssText = `--bg:${bg};--t:${ink}2e;--a:${Math.floor(r() * 180)}deg;--p:${snip(r)};--pat:${unit === 'word' && r() > 0.4 ? 'none' : pick(PATTERNS)};color:${ink};font-family:"${font}",Georgia,serif;transform:rotate(${(r() * (unit === 'word' ? 5 : 12) - (unit === 'word' ? 2.5 : 6)).toFixed(1)}deg) translateY(${unit === 'word' ? 0 : (r() * 0.14 - 0.07).toFixed(2)}em);font-size:${(size * (0.94 + r() * (unit === 'word' ? 0.1 : 0.24))).toFixed(2)}em`;
+      s.append(i); word.append(s);
     });
     box.append(word);
   });

@@ -1,4 +1,4 @@
-# Yesteryear art prompts
+# Retrospect art prompts
 
 Generate each picture, save it in `art/` with the file name shown, and refresh the board. The game uses it automatically in place of the built-in drawing.
 
@@ -50,11 +50,11 @@ The game draws the path, spaces and labels on top, so the art should not include
 
 > A wide tabletop collage seen from above: torn paper layers in tomato red and deep red with coarse halftone dots. Small clip art scraps crowd only the outer edges: clocks, hands with scissors, moons, telephones, dice, eyeballs, wristwatches running backward. The scraps look newest on the left and older toward the right. The large center area is plain, low contrast and uncluttered so game spaces stay readable on top.
 
-## Logo: board-logo.png (transparent PNG, about 1600 x 400)
+## Logo: board-logo.webp or board-logo.png (transparent PNG, about 1600 x 400)
 
 Leave the "no text" part out of the style block for this one.
 
-> The single word "YESTERYEAR" spelled in ten separate letters cut from different magazines, each in a different typeface, paper color and size, slightly tilted and overlapping, with uneven scissor edges and small paper shadows. Transparent background. Spelling must be exactly Y-E-S-T-E-R-Y-E-A-R.
+> The single word "RETROSPECT" spelled in ten separate letters cut from different magazines, each in a different typeface, paper color and size, slightly tilted and overlapping, with uneven scissor edges and small paper shadows. Transparent background. Spelling must be exactly R-E-T-R-O-S-P-E-C-T.
 
 Image tools often misspell words. If yours does, skip this file: the game already draws a cut-out logo.
 

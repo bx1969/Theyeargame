@@ -1,4 +1,4 @@
-# Yesteryear
+# Retrospect
 
 A party game: see an event, guess the year, and race back in time to the oldest player's birth year.
 
@@ -41,3 +41,5 @@ Phones connect directly to the board's browser. PeerJS's free public service int
 Pictures load from Wikimedia Commons, and only freely licensed ones are used. Credits appear with each answer and on `credits.html`.
 
 Includes PeerJS and qrcode-generator (both MIT license).
+
+Lettering uses 15 open-license fonts. Their licenses are in `fonts/LICENSES.txt`.

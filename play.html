@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear: join in</title><link rel="stylesheet" href="style.css?v=11"></head>
+<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=14"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=11"></script><script src="net.js?v=11"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=14"></script><script src="net.js?v=14"></script>
 <script>
 const card = document.getElementById('card');
-document.getElementById('logo').append(clip('Yesteryear', 'letter'));
+findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); });
 let s, lastKey = '', piece = null, order = null;
 // ?solo=1 keeps players separate per tab, so one computer can test several players.
 const store = new URLSearchParams(location.search).has('solo') ? sessionStorage : localStorage;

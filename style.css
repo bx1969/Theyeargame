@@ -1,14 +1,33 @@
+@font-face{font-family:"Abril Fatface";src:url(fonts/abril-fatface.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alfa Slab One";src:url(fonts/alfa-slab-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bungee Inline";src:url(fonts/bungee-inline.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Chango";src:url(fonts/chango.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Limelight";src:url(fonts/limelight.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lobster";src:url(fonts/lobster.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pacifico";src:url(fonts/pacifico.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Righteous";src:url(fonts/righteous.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rye";src:url(fonts/rye.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Shrikhand";src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Special Elite";src:url(fonts/special-elite.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Monoton";src:url(fonts/monoton.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0}
 :root{--ink:#111;--paper:#fff;--yel:#f5b700;--red:#e4312b;--blue:#123c9c;--mint:#9ff0e0}
 body{font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background-color:#ff5a36;background-image:radial-gradient(#e23f1f 22%,transparent 24%),radial-gradient(#e23f1f 22%,transparent 24%);background-size:18px 18px;background-position:0 0,9px 9px}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0}
 :focus-visible{outline:5px solid var(--blue);outline-offset:3px}
-.clip{display:flex;flex-wrap:wrap;gap:.18em .22em;line-height:1.12;align-items:center}
-.clip.letter{gap:.12em .5em}
-.cw{display:inline-flex;filter:drop-shadow(0 .06em .03em #0007)}
-.cut{display:inline-block;padding:.1em .24em;font-weight:700}
-.letter .cut{padding:.05em .16em;margin:0 .01em}
+.clip{display:flex;flex-wrap:wrap;gap:.16em .2em;line-height:1.1;align-items:center}
+.clip.letter{gap:.12em .42em}
+.cw{display:inline-flex;align-items:center;filter:drop-shadow(0 .05em .03em #0008)}
+.cut{position:relative;isolation:isolate;display:inline-grid;place-items:center;padding:.12em .3em;font-weight:400}
+.cut::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--p);background:linear-gradient(105deg,#fff3 0 12%,#0000 30%),var(--bg)}
+.cut::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--p);background:var(--pat)}
+.ink{-webkit-mask-image:repeating-linear-gradient(172deg,#000 0 .31em,#0009 .31em .325em,#000 .325em .54em);mask-image:repeating-linear-gradient(172deg,#000 0 .31em,#0009 .31em .325em,#000 .325em .54em)}
+.letter .cut{padding:.08em .2em;margin:0 -.015em;min-width:.95em}
+.word .ink{-webkit-mask-image:none;mask-image:none}
 .piece{display:block;aspect-ratio:1;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 3px #0008)}
 .piece svg,.piece img{width:100%;height:100%;display:block;object-fit:contain}
 .sheet{background:var(--paper);clip-path:polygon(0 1.2%,12% 0,31% 1%,55% 0,78% 1.1%,100% 0,99.2% 24%,100% 52%,99% 77%,100% 99%,82% 100%,60% 99%,38% 100%,17% 98.9%,0 100%,.8% 70%,0 41%,.7% 18%)}
@@ -19,8 +38,9 @@ button{cursor:pointer;border:0}
 .board{height:100vh;overflow:hidden;display:grid;grid-template-columns:61fr 39fr;gap:1.6vw;padding:1.6vw;font-size:1.45vw}
 .left{display:flex;flex-direction:column;min-height:0;gap:1vw}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1vw}
-.logo{font-size:3.5vw}
-.logo img{height:6.5vw;display:block}
+.logo{font-size:3.2vw}
+.logo img{height:7.6vw;display:block}
+.play .logo{min-height:80px}.play .logo img{width:100%;height:auto}
 #track{position:relative;flex:1;min-height:0}
 .side{padding:2vw 2vw;display:flex;flex-direction:column;gap:1.3vw;min-height:0;overflow:hidden}
 .side.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
@@ -69,13 +89,14 @@ button{cursor:pointer;border:0}
 .how{padding-left:1.1em;display:grid;gap:.35em}
 .who small{display:block;font-weight:400;font-size:.78em}
 .sign{position:absolute;z-index:12;font-size:1.7vw;white-space:nowrap}.sign .clip{flex-wrap:nowrap}
-.sign.end{font-size:1.3vw;z-index:13}
+.sign.end{font-size:1.1vw;z-index:13}
 .tok{position:absolute;left:0;top:0;z-index:20;will-change:transform}
 
 /* Phones */
 .play{min-height:100vh;padding:18px;display:flex;justify-content:center;font-size:18px}
 #app{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
-.play .logo{font-size:36px}
+.play .logo{font-size:min(8vw,33px)}
+.logo .clip{flex-wrap:nowrap}
 .play .sheet{padding:24px 20px;display:flex;flex-direction:column;gap:16px}
 .play .title{font-size:25px}
 .play .q,.play .q.long{font-size:24px}
@@ -123,7 +144,9 @@ button{cursor:pointer;border:0}
 .side{order:1;padding:24px 20px;gap:14px;overflow:visible}
 #track{order:2;flex:none;height:125vw;border-width:3px}
 .sign{font-size:14px}.sign.end{font-size:12px}
-.board .logo{font-size:30px}
+.board .logo{font-size:5.6vw}
+.board .logo img{width:60vw;height:auto}
+.top .btn{font-size:14px;padding:.6em .8em;flex:none}
 .board .title,.board .q{font-size:25px}
 .board .q.long{font-size:21px}
 .board .year{font-size:42px}

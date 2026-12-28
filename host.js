@@ -226,7 +226,7 @@ function openRoom(tries = 0) {
   const p = hostPeer = new Peer(PEER_PREFIX + room, PEER_OPTS);
   p.on('open', () => { roomStatus(''); push(); });
   p.on('connection', (c) => {
-    c.on('open', () => { links.push(c); c.send({ state: view() }); });
+    c.on('open', () => { roomStatus(''); links.push(c); c.send({ state: view() }); });
     c.on('data', (m) => {
       if (!m || !PHONE_MAY.includes(m.name)) return;
       try { c.send({ re: m.id, ok: actions[m.name](m.body || {}) || true }); }
@@ -237,12 +237,13 @@ function openRoom(tries = 0) {
   });
   p.on('disconnected', () => { if (!p.destroyed) setTimeout(() => { if (!p.destroyed && p.disconnected) p.reconnect(); }, 2000); });
   p.on('error', (e) => {
+    console.log('Connection:', e.type, e.message);
     if (e.type === 'unavailable-id') {
       p.destroy();
       // After a refresh the old code can stay reserved for a moment. With no players, just take a new code.
       if (!g.players.length) room = null;
       roomStatus('Reopening the room…'); setTimeout(() => openRoom(tries + 1), 2500);
-    } else if (e.type !== 'peer-unavailable') {
+    } else if (['network', 'server-error', 'socket-error', 'socket-closed', 'ssl-unavailable'].includes(e.type)) {
       roomStatus("Can't reach the connection service. Check the internet, then refresh this page.");
     }
   });
