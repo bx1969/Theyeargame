@@ -4,11 +4,11 @@
 body{font:15px Arial,sans-serif;margin:16px;background:#fff;color:#111}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 figure{margin:0;border:2px solid #111;padding:6px}img{width:100%;height:110px;object-fit:contain;background:#dfe3e6}figcaption{font-size:12px}b{font-size:15px}.clue{background:#f5b700}
 </style></head><body><h1>Question check (spoilers!)</h1><p>Yellow cards use the picture as the clue. Add ?cat=movies to the address to see one category.</p><p id="sum">Loading…</p><div id="grid"></div>
-<script src="questions.js?v=22"></script><script src="pictures.js?v=22"></script><script>
+<script src="questions.js?v=23"></script><script src="pictures.js?v=23"></script><script>
 loadPictures().then(() => {
   const cat = new URLSearchParams(location.search).get('cat'), clue = new URLSearchParams(location.search).has('clue'), miss = [], queue = [], grid = document.getElementById('grid'); let n = 0;
   Object.entries(Q).forEach(([k, list]) => { if (k === 'dated' || (cat && k !== cat)) return; list.forEach((q) => {
-    if (clue && !q.clue) return; n++; const p = PIC[q.page]; if (!p) miss.push((q.clue ? '[clue] ' : '') + q.page);
+    if (clue && !q.clue) return; n++; const p = PIC[q.page]; if (!p && q.page) miss.push((q.clue ? '[clue] ' : '') + q.page);
     const f = document.createElement('figure'); if (q.clue) f.className = 'clue';
     if (p) { const i = new Image(); queue.push([i, p.url, q.page]); i.alt = ''; f.append(i); }
     const c = document.createElement('figcaption'), b = document.createElement('b'); b.textContent = q.year + ' '; c.append(b, q.full); f.append(c); grid.append(f); }); });
@@ -17,6 +17,6 @@ loadPictures().then(() => {
   const one = (job, tries = 0) => new Promise((ok) => { const [i, url, name] = job; i.onload = ok; i.onerror = () => { if (tries < 4) setTimeout(() => one(job, tries + 1).then(ok), 2500); else { bad.push(name); ok(); } }; i.removeAttribute('src'); i.src = url; });
   const run = async () => { while (queue.length) { await one(queue.shift()); left--; if (!left) { const p = document.createElement('p'); p.id = 'bad'; p.textContent = 'All loaded. Broken pictures: ' + (bad.join('; ') || 'none'); document.getElementById('sum').after(p); } } };
   for (let k = 0; k < 3; k++) run();
-  document.getElementById('sum').textContent = `${n} questions, ${n - miss.length} with pictures. No picture: ${miss.join('; ') || 'none'}`;
+  document.getElementById('sum').textContent = `${n} questions, ${left} with pictures. Picture not found: ${miss.join('; ') || 'none'}`;
 });
 </script></body></html>

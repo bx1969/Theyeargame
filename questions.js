@@ -2,6 +2,7 @@
 //   Question|year
 //   Question|year|Wikipedia page whose main picture goes with it
 //   Question|year|Wikipedia page|Short question to ask when the picture IS the clue
+// For animated movies and shows, leave the picture off instead of showing a voice actor or creator.
 // To use one exact picture, put its Wikimedia Commons name instead: File:Example.jpg
 // If a picture can't load, the first version of the question is asked instead.
 const Q = {};
@@ -134,7 +135,7 @@ What year did the first Tesla Cybertrucks reach customers?|2023|Tesla Cybertruck
 Q.movies = parse(`
 What year were the first Academy Awards held?|1929|Hollywood Roosevelt Hotel
 What year did the original King Kong hit theaters?|1933|Fay Wray
-What year did Disney premiere Snow White and the Seven Dwarfs?|1937|Walt Disney
+What year did Disney premiere Snow White and the Seven Dwarfs?|1937
 What year did The Wizard of Oz come out?|1939|Ruby slippers|What year did the movie that made these famous come out?
 What year did Citizen Kane come out?|1941|Orson Welles
 What year did Casablanca premiere?|1942|Humphrey Bogart
@@ -167,7 +168,7 @@ What year did The Silence of the Lambs come out?|1991|Anthony Hopkins
 What year did Jurassic Park come out?|1993|Tyrannosaurus
 What year did Pulp Fiction come out?|1994|Quentin Tarantino
 What year did Forrest Gump come out?|1994|Tom Hanks
-What year did the first Toy Story come out?|1995|John Lasseter
+What year did the first Toy Story come out?|1995
 What year did James Cameron's Titanic come out?|1997|James Cameron
 What year did The Matrix come out?|1999|Keanu Reeves
 What year did Gladiator come out?|2000|Colosseum
@@ -179,7 +180,7 @@ What year did The Dark Knight come out?|2008|Christopher Nolan
 What year did the first Avatar movie come out?|2009|Sam Worthington
 What year did The Social Network come out?|2010|Jesse Eisenberg
 What year did the first Avengers movie come out?|2012|Robert Downey Jr.
-What year did Frozen come out?|2013|Idina Menzel
+What year did Frozen come out?|2013
 What year did La La Land come out?|2016|Griffith Observatory
 What year did Black Panther come out?|2018|Chadwick Boseman
 What year did Parasite win Best Picture at the Oscars?|2020|Bong Joon Ho
@@ -257,15 +258,15 @@ What year did Cheers debut?|1982|Cheers Beacon Hill|What year did the sitcom ins
 What year did the final episode of M*A*S*H air?|1983|Alan Alda
 What year did The Golden Girls debut?|1985|Betty White
 What year did The Oprah Winfrey Show go national?|1986|Oprah Winfrey
-What year did The Simpsons begin as its own half-hour series?|1989|Matt Groening
+What year did The Simpsons begin as its own half-hour series?|1989
 What year did Twin Peaks debut?|1990|David Lynch
 What year did The Fresh Prince of Bel-Air debut?|1990|Will Smith
 What year did The X-Files debut?|1993|Gillian Anderson
 What year did Friends debut?|1994|Jennifer Aniston
-What year did South Park debut?|1997|Trey Parker
+What year did South Park debut?|1997
 What year did the Seinfeld finale air?|1998|Tom's Restaurant|What year did the sitcom that showed this diner air its finale?
 What year did The Sopranos debut?|1999|James Gandolfini
-What year did SpongeBob SquarePants debut?|1999|Stephen Hillenburg
+What year did SpongeBob SquarePants debut?|1999
 What year did Survivor debut in the US?|2000|Jeff Probst
 What year did American Idol debut?|2002|Simon Cowell
 What year did the Friends finale air?|2004|Matthew Perry
