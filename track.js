@@ -50,10 +50,11 @@ function trail(W, H, n) {
 
 let trackNow = null, trackJob = 0;
 const oldPos = {};
-function buildTrack(box, s) {
-  const W = box.clientWidth, H = box.clientHeight, n = s.spaces; if (!W || !H) return;
+function buildTrack(view, s) {
+  const box = el('div', 'world'), cap = el('div', 'caption');
+  const W = view.clientWidth, H = view.clientHeight, n = s.spaces; if (!W || !H) return;
   const T = trail(W, H, n), step = T.total / n, job = ++trackJob;
-  box.textContent = '';
+  view.textContent = ''; view.append(box, cap);
   const bg = el('div', 'collage'); box.append(bg);
   const queue = [], r = rng('scraps' + s.room), own = artFor('board', 'collage');
   // Hand-cut outline: straight snips with the odd nick, or a ragged torn edge
@@ -98,24 +99,70 @@ function buildTrack(box, s) {
   }
   const sign = (text, q, cls, up) => { const [x, y] = T.at(q), o = el('div', 'sign ' + cls); o.append(clip(text, 'letter')); box.append(o); const w = o.offsetWidth, h = o.offsetHeight; o.style.left = Math.max(2, Math.min(W - w - 2, x - w / 2)) + 'px'; o.style.top = Math.max(2, Math.min(H - h - 2, y + (up ? -wide / 2 - h - 3 : wide / 2 + 3))) + 'px'; };
   sign('Now', 0, 'end', false); sign(s.finish ? 'Finish ' + s.finish : 'Finish', T.total, 'end', false);
-  trackNow = { T, step, size: Math.min(T.pitch * 0.46, Math.max(step * 1.05, 34)), toks: {} };
+  trackNow = { W, H, world: box, cap, T, step, size: Math.min(T.pitch * 0.46, Math.max(step * 1.05, 34)), toks: {} };
 }
 function spot(pos, k) { const { T, step, size } = trackNow, [x, y] = T.at(pos * step); return [x - size / 2 + ((k + 1) % 3 - 1) * size * 0.36, y - size * 0.78 - Math.floor(k / 3) * size * 0.3]; }
-function drawTokens(box, players, results) {
-  if (!trackNow) return;
-  const crowd = {}, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  Object.keys(oldPos).forEach((id) => { if (!players.some((p) => p.id === id)) delete oldPos[id]; });
-  players.forEach((p, nth) => {
-    let t = trackNow.toks[p.id];
-    if (!t) { t = trackNow.toks[p.id] = pieceEl(p.piece); t.classList.add('tok'); t.title = p.name; t.style.width = trackNow.size + 'px'; box.append(t); }
-    const k = crowd[p.pos] = (crowd[p.pos] ?? -1) + 1, [x, y] = spot(p.pos, k), from = oldPos[p.id] ?? p.pos, put = (a, b) => `translate(${a.toFixed(1)}px,${b.toFixed(1)}px)`;
-    t.style.zIndex = 20 + k; const old = t.style.transform; t.style.transform = put(x, y);
-    if ((from !== p.pos) && !calm && t.animate) {
-      // Hop along the path one space at a time, by way of any warp, rewind or bump
-      const res = results && results.find((q) => q.id === p.id), stops = res && res.route[0] === from ? res.route.slice(1) : [p.pos], f = [{ transform: old || put(...spot(from, 0)) }]; let hops = 0, now = from;
-      stops.forEach((to, si) => { const dir = Math.sign(to - now); while (now !== to) { const [mx, my] = spot(now + dir / 2, 0); now += dir; hops++; f.push({ transform: put(mx, my - trackNow.size * 0.5) }, { transform: put(...(now === to && si === stops.length - 1 ? [x, y] : spot(now, 0))) }); } if (si < stops.length - 1) f.push({ transform: put(...spot(now, 0)) }, { transform: put(...spot(now, 0)) }); });
-      t.animate(f, { duration: Math.min(260 * hops + 300 * (stops.length - 1), 6000), delay: 700 + Math.min(nth * 250, 1500), fill: 'backwards', easing: 'linear' });
-    }
-    oldPos[p.id] = p.pos;
+
+// ---- Moving the pieces ------------------------------------------------------
+const standing = {};                       // where each piece is standing on screen right now
+const cam = { x: 0, y: 0, s: 1 };       // center of the view (0 to 1 of the board) and zoom
+let scene = 0, playing = null;          // scene changes whenever the current animation should stop
+const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const put = (t, x, y, sx = 1, sy = 1, turn = 0) => { t.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${turn.toFixed(1)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`; };
+function aim() {
+  const { W, H, world } = trackNow, z = cam.s, tx = Math.min(0, Math.max(W - W * z, W / 2 - cam.x * W * z)), ty = Math.min(0, Math.max(H - H * z, H / 2 - cam.y * H * z));
+  world.style.transform = z < 1.002 ? '' : `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${z.toFixed(4)})`;
+}
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+// Runs fn(0 to 1) every frame. Resolves false if a newer scene took over.
+const tween = (ms, me, fn) => new Promise((ok) => { const t0 = performance.now(); (function f(now) { if (me !== scene) return ok(false); const t = Math.min(1, Math.max(0, (now - t0) / ms)); fn(t); if (t < 1) requestAnimationFrame(f); else ok(true); })(t0); });
+const place = (pos) => { const [x, y] = trackNow.T.at(pos * trackNow.step); return [x / trackNow.W, y / trackNow.H]; };
+// Stand everyone where they belong, side by side when they share a space
+function settle(players, smooth) {
+  const crowd = {};
+  players.forEach((p) => {
+    const t = trackNow.toks[p.id], pos = standing[p.id], k = crowd[pos] = (crowd[pos] ?? -1) + 1; if (!t) return;
+    t.style.transition = smooth ? 'transform .22s' : ''; t.style.zIndex = 20 + k; put(t, ...spot(pos, k));
   });
+}
+function drawTokens(view, s) {
+  if (!trackNow) return;
+  const id = s.phase === 'reveal' && s.moves ? `${s.room}/${s.round}` : null, first = id && playing !== id, players = s.players;
+  Object.keys(standing).forEach((k) => { if (!players.some((p) => p.id === k)) delete standing[k]; });
+  if (first || !id) { scene++; players.forEach((p) => { const m = first && !calm() && s.moves.find((q) => q.id === p.id); standing[p.id] = m ? m.from : p.pos; }); if (!id) { playing = null; Object.assign(cam, { s: 1 }); trackNow.cap.textContent = ''; } }
+  players.forEach((p) => { if (trackNow.toks[p.id]) return; const t = trackNow.toks[p.id] = pieceEl(p.piece); t.classList.add('tok'); t.title = p.name; t.style.width = trackNow.size + 'px'; trackNow.world.append(t); if (id && !first) settle(players); });
+  if (id && !first) return;
+  settle(players); aim();
+  if (first) { playing = id; if (!calm()) actOut(s); }
+}
+async function actOut(s) {
+  const me = ++scene, k = paceOf(s.players.length), name = (id) => s.players.find((p) => p.id === id).name, spotOn = s.results.filter((r) => r.diff === 0);
+  const say = (text) => { const c = trackNow.cap; c.textContent = ''; if (text) c.append(clip(text, 'word')); };
+  if (spotOn.length) say(`${spotOn.map((r) => name(r.id)).join(' & ')} nailed it!`);
+  if (!await tween(PACE.start + (spotOn.length ? PACE.cheer : 0), me, () => {})) return;
+  for (const m of s.moves) {
+    const by = m.to - m.from, zoom = trackNow.W < 500 ? 2.3 : 2.1, a = { ...cam }, [cx, cy] = place(m.from), start = a.s < 1.01 ? [cx, cy] : [a.x, a.y];
+    say(m.kind === 'move' ? `${name(m.id)} ${signed(by)}` : m.kind === 'warp' ? `Time Warp! ${signed(by)}` : m.kind === 'rewind' ? `Rewind! ${signed(by)}` : `${name(m.id)} gets bumped!`);
+    // Zoom in
+    if (!await tween(PACE.zoom * k, me, (t) => { const e = ease(t); cam.s = a.s + (zoom - a.s) * e; cam.x = start[0] + (cx - start[0]) * e; cam.y = start[1] + (cy - start[1]) * e; aim(); })) return;
+    const tok = () => { const t = trackNow.toks[m.id]; if (t) { t.style.transition = ''; t.style.zIndex = 60; } return t; };
+    const follow = (pos) => { const [x, y] = place(pos); cam.x += (x - cam.x) * 0.16; cam.y += (y - cam.y) * 0.16; aim(); };
+    if (m.kind === 'move') {
+      for (let i = 0; i < Math.abs(by); i++) {
+        const from = m.from + Math.sign(by) * i; fx('hop');
+        // Jump in an arc, stretching on the way up and squashing on landing
+        if (!await tween(PACE.hop * k, me, (t) => { const pos = from + Math.sign(by) * t, [x, y] = spot(pos, 0), up = Math.sin(Math.PI * t), sq = t < 0.15 ? 1 - t * 1.4 : t > 0.85 ? 0.8 + (1 - t) * 1.3 : 1 + up * 0.14, el_ = tok(); if (el_) put(el_, x, y - up * trackNow.size * 0.4, 2 - sq, sq, Math.sign(by) * up * 9); follow(pos); })) return;
+        standing[m.id] = from + Math.sign(by);
+      }
+      fx('land');
+    } else {
+      fx(m.kind); const spins = m.kind === 'warp' ? 720 : m.kind === 'rewind' ? -720 : -40;
+      if (!await tween(PACE.glide * k, me, (t) => { const e = ease(t), pos = m.from + by * e, [x, y] = spot(pos, 0), up = Math.sin(Math.PI * t), big = m.kind === 'bump' ? 1 : 1 + up * 0.35, el_ = tok(); if (el_) put(el_, x + (m.kind === 'bump' ? Math.sin(t * 38) * (1 - t) * trackNow.size * 0.14 : 0), y - up * trackNow.size * (m.kind === 'bump' ? 0.35 : 0.7), big, big, m.kind === 'bump' ? spins * up : spins * e); follow(pos); })) return;
+      standing[m.id] = m.to;
+    }
+    settle(s.players, true);
+    if (!await tween(PACE.rest * k, me, () => follow(m.to))) return;
+  }
+  say(''); const z = { ...cam };
+  await tween(600, me, (t) => { const e = ease(t); cam.s = z.s + (1 - z.s) * e; aim(); });
 }

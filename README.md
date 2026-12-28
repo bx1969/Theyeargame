@@ -32,6 +32,7 @@ Everyone guesses the year, then picks how sure they are:
 - Check every question and picture: open `check.html` (spoilers)
 - Timers, board length and special spaces: top of `host.js`
 - "How sure are you?" moves: top of `shared.js`
+- Sounds: add MP3s to `sounds/` using the names in `SOUND-LIST.md`
 - Collage behind the path: replace `art/board-collage.jpg`, or delete it to go back to the automatic Wikimedia collage
 - Automatic collage pictures and headlines: top of `track.js`
 - Art: add pictures to `art/` using the names in `ART-PROMPTS.md`

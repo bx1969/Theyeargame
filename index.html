@@ -1,24 +1,25 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=14"></head>
+<title>Retrospect</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=15"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=14"></script><script src="questions.js?v=14"></script><script src="net.js?v=14"></script><script src="pictures.js?v=14"></script><script src="track.js?v=14"></script><script src="host.js?v=14"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=15"></script><script src="questions.js?v=15"></script><script src="net.js?v=15"></script><script src="pictures.js?v=15"></script><script src="track.js?v=15"></script><script src="host.js?v=15"></script>
 <script>
 const $ = (i) => document.getElementById(i);
 let netMsg = '';
 let s, lastKey = '', trackKey = '', lastPlayers = 0, lastGuessed = 0;
-$('snd').onclick = () => { Sound.on(); setTimeout(() => Sound.rewind(), 80); $('snd').remove(); };
+const audio = () => { Sound.on(); Sound.load([...Object.keys(FX), ...MUSIC]); };
+$('snd').onclick = () => { audio(); setTimeout(() => fx('question'), 80); $('snd').remove(); };
 
 function drawTrack() {
   const box = $('track'), key = [s.room, s.finish, Object.keys(PIC).length > 0, artReady, ART.length, box.clientWidth, box.clientHeight].join('/');
   if (key !== trackKey) { trackKey = key; buildTrack(box, s); }
-  drawTokens(box, s.players, s.phase === 'reveal' ? s.results : null);
+  drawTokens(box, s);
 }
 function who(p, right) { const d = el('div', 'who'); d.append(pieceEl(p.piece), el('span', '', p.name)); if (right != null) d.append(el('span', 'mv', right)); return d; }
-function btn(text, fn, cls = '') { const b = el('button', 'btn ' + cls, text); b.onclick = () => { Sound.on(); fn(); }; return b; }
+function btn(text, fn, cls = '') { const b = el('button', 'btn ' + cls, text); b.onclick = () => { audio(); fn(); }; return b; }
 
 function side() {
   const box = $('side'); box.textContent = '';
@@ -70,19 +71,20 @@ function side() {
 }
 function sounds(newPhase) {
   const g = s.players.filter((p) => p.guessed).length;
-  if (s.players.length > lastPlayers) Sound.stamp();
+  if (s.players.length > lastPlayers) fx('join');
   if (newPhase) {
-    if (s.phase === 'category') Sound.rip();
-    if (s.phase === 'guess') Sound.rewind();
-    if (s.phase === 'over') Sound.win();
-    if (s.phase === 'reveal') { Sound.stamp(); const m = s.results.map((r) => r.move), best = Math.max(...m); const has = (w) => s.results.some((r) => r.notes.some((x) => x.startsWith(w))); if (s.results.some((r) => r.diff === 0)) Sound.bullseye(0.3); if (best > 0) Sound.hop(Math.min(best, 8), 0.7); if (has('Time Warp') || has('Rewind')) setTimeout(() => Sound.rewind(), 2200); if (Math.min(...m) < 0 || has('Bumped')) Sound.boing(1.8); }
-  } else if (s.phase === 'guess' && g > lastGuessed) Sound.snip();
+    if (s.phase === 'category') fx('category');
+    if (s.phase === 'guess') fx('question');
+    if (s.phase === 'over') { fx('win'); confetti(260); }
+    if (s.phase === 'reveal') { fx('reveal'); if (s.results.some((r) => r.diff === 0)) setTimeout(() => { fx('correct'); confetti(); }, 450); }
+  } else if (s.phase === 'guess' && g > lastGuessed) fx('snip');
+  Sound.music(s.phase === 'lobby' ? 'lobby' : s.phase === 'guess' ? 'thinking' : null);
   lastPlayers = s.players.length; lastGuessed = g;
 }
 function show(x) {
   s = x; const key = s.phase + s.round, fresh = key !== lastKey; lastKey = key;
-  const l = artFor('board', 'logo'); $('logo').textContent = '';
-  if (l) { const i = new Image(); i.src = l; i.alt = 'Retrospect'; $('logo').append(i); } else if (artReady) $('logo').append(clip('Retrospect', 'letter'));
+  const l = artFor('board', 'logo'), lk = String(l) + artReady;
+  if ($('logo').dataset.k !== lk) { $('logo').dataset.k = lk; $('logo').textContent = ''; if (l) { const i = new Image(); i.src = l; i.alt = 'Retrospect'; $('logo').append(i); } else if (artReady) $('logo').append(clip('Retrospect', 'letter')); }
   const bg = artFor('board', 'background'); if (bg) document.body.style.background = `url("${bg}") center/cover`;
   drawTrack(); side(); sounds(fresh);
   if (fresh) { const b = $('side'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
@@ -92,7 +94,7 @@ let shown;
 function clock() {
   const t = document.querySelector('.timer'); if (!t) return;
   const n = Math.max(0, Math.ceil((s.endsAt - Date.now()) / 1000)); t.textContent = n; t.classList.toggle('low', n <= 10);
-  if (n !== shown && n <= 10 && n > 0 && s.phase === 'guess') Sound.tick(); shown = n;
+  if (n !== shown && n <= 10 && n > 0 && s.phase === 'guess') fx('tick'); shown = n;
 }
 setInterval(clock, 200); addEventListener('resize', () => s && drawTrack());
 // TV remotes: arrow keys move between buttons, Enter presses them.

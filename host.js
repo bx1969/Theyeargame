@@ -6,7 +6,7 @@ function randomInt(n) { const a = new Uint32Array(1); crypto.getRandomValues(a);
 function secret(n) { return Array.from({ length: n }, () => LETTERS[randomInt(LETTERS.length)]).join(''); }
 
 // ---- Rules you can change -------------------------------------------------
-const TIMES = { category: 30, guess: 50, reveal: 18 }; // seconds
+const TIMES = { category: 30, guess: 50, reveal: 7 }; // seconds (reveal is the pause after the pieces stop moving)
 const SPACES = 50;
 const WARP = [6, 14, 22, 31, 39, 46];    // land here: forward 3
 const REWIND = [10, 18, 27, 35, 43, 48]; // land here: back 3
@@ -45,7 +45,7 @@ function view() {
       credit: g.phase === 'reveal' ? g.q.credit || null : null,
     },
     answer: g.phase === 'reveal' || g.phase === 'over' ? g.q && g.q.year : null,
-    results: g.results, winners: g.winners,
+    results: g.results, moves: g.phase === 'reveal' ? g.moves : null, winners: g.winners,
     remaining: g.deadline ? Math.max(0, g.deadline - Date.now()) : 0,
     joinUrl, room,
   };
@@ -141,15 +141,16 @@ function reveal() {
   g.results = g.players.map((p) => ({ id: p.id, guess: p.guess, diff: off(p), call: p.call, hit: p.guess != null && off(p) <= CALLS[p.call].within, notes: [], route: [p.pos] }));
   // Pieces move one player at a time, starting with whoever picked the category
   const order = g.players.map((_, i) => g.players[(g.turn + i) % g.players.length]), res = (p) => g.results.find((r) => r.id === p.id);
-  const go = (p, by) => { const from = p.pos; p.pos = Math.max(0, Math.min(n, p.pos + by)); if (p.pos !== from) res(p).route.push(p.pos); return p.pos !== from; };
+  g.moves = []; // the order things happen, for the board to act out
+  const go = (p, by, kind) => { const from = p.pos; p.pos = Math.max(0, Math.min(n, p.pos + by)); if (p.pos === from) return false; res(p).route.push(p.pos); g.moves.push({ id: p.id, kind, from, to: p.pos }); return true; };
   order.forEach((p) => {
     const r = res(p); if (r.guess == null) return;
     const c = CALLS[r.call], base = r.hit ? c.win : c.lose, bonus = r.diff === closest ? CLOSEST_BONUS : 0;
     r.notes.push(`${c.name} ${signed(base)}`); if (bonus) r.notes.push(`Closest ${signed(bonus)}`);
-    if (!go(p, base + bonus)) return;
-    if (WARP.includes(p.pos)) { r.notes.push(`Time Warp ${signed(JUMP)}`); go(p, JUMP); }
-    else if (REWIND.includes(p.pos)) { r.notes.push(`Rewind ${signed(-JUMP)}`); go(p, -JUMP); }
-    if (p.pos > 0 && p.pos < n) g.players.forEach((o) => { if (o !== p && o.pos === p.pos && go(o, -BUMP)) res(o).notes.push(`Bumped by ${p.name} ${signed(-BUMP)}`); });
+    if (!go(p, base + bonus, 'move')) return;
+    if (WARP.includes(p.pos)) { r.notes.push(`Time Warp ${signed(JUMP)}`); go(p, JUMP, 'warp'); }
+    else if (REWIND.includes(p.pos)) { r.notes.push(`Rewind ${signed(-JUMP)}`); go(p, -JUMP, 'rewind'); }
+    if (p.pos > 0 && p.pos < n) g.players.forEach((o) => { if (o !== p && o.pos === p.pos && go(o, -BUMP, 'bump')) res(o).notes.push(`Bumped by ${p.name} ${signed(-BUMP)}`); });
   });
   g.results.forEach((r) => { r.move = r.route[r.route.length - 1] - r.route[0]; });
   g.phase = 'reveal';
@@ -159,9 +160,10 @@ function reveal() {
     const best = Math.min(...home.map(diffOf));
     g.winners = home.filter((p) => diffOf(p) === best).map((p) => p.id);
   }
-  wait(TIMES.reveal, next);
+  wait(TIMES.reveal + revealMs() / 1000, next);
   push();
 }
+const revealMs = () => PACE.start + PACE.cheer + (g.moves || []).reduce((t, m) => t + moveMs(m), 0) * paceOf(g.players.length);
 function next() {
   if (g.winners) { g.phase = 'over'; wait(0); push(); return; }
   g.turn = (g.turn + 1) % g.players.length;

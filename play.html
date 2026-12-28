@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=14"></head>
+<title>Retrospect: join in</title><link rel="stylesheet" href="style.css?v=15"></head>
 <body class="play"><main id="app"><div class="logo" id="logo"></div><div class="net" id="net" role="status"></div><section class="sheet" id="card"></section></main>
-<script src="peerjs.min.js"></script><script src="shared.js?v=14"></script><script src="net.js?v=14"></script>
+<script src="peerjs.min.js"></script><script src="shared.js?v=15"></script><script src="net.js?v=15"></script>
 <script>
 const card = document.getElementById('card');
 findArt().then(() => { const src = artFor('board', 'logo'), box = document.getElementById('logo'); if (src) { const i = new Image(); i.src = src; i.alt = 'Retrospect'; box.append(i); } else box.append(clip('Retrospect', 'letter')); });
@@ -13,7 +13,7 @@ const room = (new URLSearchParams(location.search).get('room') || '').toUpperCas
 let send = null, me = {}; try { me = JSON.parse(store.getItem('yy-' + room)) || {}; } catch {}
 function save(m) { me = m; try { store.setItem('yy-' + room, JSON.stringify(m)); } catch {} }
 const err = el('div', 'err'); err.setAttribute('role', 'alert');
-async function go(name, body) { err.textContent = ''; Sound.on(); Sound.snip(); try { return await send(name, { ...body, token: me.token }); } catch (e) { err.textContent = e.message; } }
+async function go(name, body) { err.textContent = ''; Sound.on(); Sound.load(['snip', 'correct']); fx('snip'); try { return await send(name, { ...body, token: me.token }); } catch (e) { err.textContent = e.message; } }
 function btn(t, fn, cls = '') { const b = el('button', 'btn ' + cls, t); b.type = 'button'; b.onclick = fn; return b; }
 
 function joinForm() {
@@ -31,7 +31,7 @@ function pieces() {
   const grid = document.getElementById('grid'); if (!grid) return; grid.textContent = '';
   order = order || [...s.pieces].sort(() => Math.random() - 0.5);
   const taken = s.players.map((p) => p.piece); if (taken.includes(piece)) piece = null;
-  order.forEach((id) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', PIECE_NAMES[id]); b.setAttribute('aria-pressed', piece === id); b.disabled = taken.includes(id); b.append(pieceEl(id)); b.onclick = () => { piece = id; Sound.on(); Sound.snip(); pieces(); }; grid.append(b); });
+  order.forEach((id) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', PIECE_NAMES[id]); b.setAttribute('aria-pressed', piece === id); b.disabled = taken.includes(id); b.append(pieceEl(id)); b.onclick = () => { piece = id; Sound.on(); Sound.load(['snip', 'correct']); fx('snip'); pieces(); }; grid.append(b); });
 }
 function guessForm() {
   const f = el('form'); f.style.cssText = 'display:flex;flex-direction:column;gap:12px';
@@ -40,7 +40,7 @@ function guessForm() {
   [-10, -1, 1, 10].forEach((d) => { const b = el('button', '', d > 0 ? `+${d}` : `\u2212${-d}`); b.type = 'button'; b.onclick = () => { y.value = Math.min(s.now, (Number(y.value) || Math.round((s.now + s.finish) / 2)) + d); }; st.append(b); });
   const b = el('button', 'btn', 'Lock it in'); b.type = 'submit';
   let call = 'safe'; const sure = el('div', 'sure'); sure.setAttribute('role', 'group'); sure.setAttribute('aria-label', 'How sure are you?');
-  Object.entries(CALLS).forEach(([k, c]) => { const o = el('button'); o.type = 'button'; o.append(el('b', '', c.name), el('span', '', c.hint), el('span', 'odds', `${signed(c.win)} or ${signed(c.lose)}`)); o.setAttribute('aria-pressed', k === call); o.onclick = () => { call = k; Sound.on(); Sound.snip(); [...sure.children].forEach((x) => x.setAttribute('aria-pressed', x === o)); }; sure.append(o); });
+  Object.entries(CALLS).forEach(([k, c]) => { const o = el('button'); o.type = 'button'; o.append(el('b', '', c.name), el('span', '', c.hint), el('span', 'odds', `${signed(c.win)} or ${signed(c.lose)}`)); o.setAttribute('aria-pressed', k === call); o.onclick = () => { call = k; Sound.on(); Sound.load(['snip', 'correct']); fx('snip'); [...sure.children].forEach((x) => x.setAttribute('aria-pressed', x === o)); }; sure.append(o); });
   f.append(y, st, el('strong', '', 'How sure are you?'), sure, err, b); f.onsubmit = (e) => { e.preventDefault(); go('guess', { year: y.value, call }); }; return f;
 }
 function render(force) {
@@ -64,6 +64,7 @@ function render(force) {
     const off = r.diff == null ? 'No guess this time.' : r.diff === 0 ? 'Spot on!' : `You were off by ${r.diff}.`;
     const moved = r.move > 0 ? `Forward ${r.move} in all.` : r.move < 0 ? `Back ${-r.move} in all.` : 'You end up where you started.';
     card.append(clip(String(s.answer), 'letter', 'year'), el('strong', '', off)); r.notes.forEach((t) => card.append(el('div', '', t))); card.append(el('strong', '', moved));
+    if (r.diff === 0) { fx('correct'); confetti(110); }
     if (navigator.vibrate) navigator.vibrate(r.diff === 0 ? [80, 50, 80, 50, 200] : r.move < 0 ? 400 : 60);
   }
   if (s.phase === 'over') card.append(clip(s.winners.includes(p.id) ? 'You win!' : 'Good game!', 'letter', 'title'), btn('Play again', () => go('start'), 'alt'));

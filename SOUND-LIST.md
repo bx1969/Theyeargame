@@ -1,0 +1,32 @@
+# Retrospect sound list
+
+Save each sound in `sounds/` as an MP3 with the file name shown. The game uses it automatically. Anything missing uses the built-in version, so you can add them one at a time.
+
+Trim the silence at the start of each file, or it will play late. Use sounds you made, or ones licensed for reuse.
+
+## Sound effects
+
+| File | When it plays | Length | Prompt |
+|---|---|---|---|
+| join.mp3 | A player joins | 0.5 s | Heavy rubber stamp thumping onto paper, one hit, dry and close |
+| snip.mp3 | A tap, or a guess is locked in | 0.3 s | One crisp scissor snip through paper |
+| category.mp3 | Time to pick a category | 0.8 s | Magazine page torn out fast, crisp paper rip |
+| question.mp3 | A new question appears | 1.2 s | Cassette tape rewinding fast, then a chunky button click |
+| tick.mp3 | Each of the last 10 seconds | 0.1 s | Single dry tick of an old kitchen timer |
+| reveal.mp3 | The answer appears | 0.8 s | Old cash register drawer popping open with a short bell |
+| correct.mp3 | Someone gets the exact year | 2 s | Vintage game show winner bells with a short brass hit and a small crowd cheer |
+| hop.mp3 | A piece hops one space | 0.2 s | Short cartoon pop, light and bouncy, single hit |
+| land.mp3 | A piece finishes moving | 0.3 s | Wooden game piece set down firmly on a cardboard game board |
+| warp.mp3 | Time Warp, forward 3 | 1 s | Retro sci-fi whoosh rising in pitch, 1960s space show style |
+| rewind.mp3 | Rewind, back 3 | 1 s | Vinyl record spun backward, falling in pitch, ending in a scratch |
+| bump.mp3 | A piece gets bumped | 0.7 s | Cartoon spring boing with a rubbery squeak |
+| win.mp3 | Someone wins the game | 4 s | Triumphant vintage game show fanfare, brass and drums, crowd cheering |
+
+## Music loops (optional)
+
+These are silent until you add them.
+
+| File | When it plays | Length | Prompt |
+|---|---|---|---|
+| lobby.mp3 | While players join | 30-60 s | Playful retro lounge instrumental with vibraphone, upright bass and brushed drums, seamless loop, no vocals |
+| thinking.mp3 | While players guess | 30-50 s | Quiet, quirky game show thinking music with plucked strings, finger snaps and light organ, seamless loop, no vocals |

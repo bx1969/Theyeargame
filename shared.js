@@ -101,8 +101,18 @@ const Sound = (() => {
     f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(end, t + dur);
     v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.0008, t + dur); s.connect(f).connect(v).connect(c.destination); s.start(t);
   }
+  // Real recordings: sounds/<name>.mp3 is used when it exists, otherwise the built-in version below
+  const buf = {}; let asked = false, loop = null, wanted = null;
+  const load = (names) => { if (asked) return; asked = true; names.forEach(async (n) => { try { const r = await fetch(`sounds/${n}.mp3`); if (r.ok) { buf[n] = await c.decodeAudioData(await r.arrayBuffer()); if (wanted === n) music(n); } } catch {} }); };
+  function file(name, vol = 0.9) { if (!ready() || !buf[name]) return false; const b = c.createBufferSource(), v = c.createGain(); b.buffer = buf[name]; v.gain.value = vol; b.connect(v).connect(c.destination); b.start(); return true; }
+  function music(name) {
+    wanted = name; if (loop && loop.name === name) return;
+    if (loop) { const old = loop; old.v.gain.setTargetAtTime(0, c.currentTime, 0.25); old.b.stop(c.currentTime + 1.2); loop = null; }
+    if (!name || !ready() || !buf[name]) return;
+    const b = c.createBufferSource(), v = c.createGain(); b.buffer = buf[name]; b.loop = true; v.gain.value = 0.3; b.connect(v).connect(c.destination); b.start(); loop = { name, b, v };
+  }
   return {
-    on, ready,
+    on, ready, load, file, music,
     snip() { noise(0.05, 5200, 0.5); noise(0.07, 3400, 0.5, 0.09); },
     stamp() { tone(150, 40, 0.18, 'sine', 0.6); noise(0.06, 900, 0.5); },
     tick() { noise(0.02, 2600, 0.35, 0, 6); },
@@ -114,6 +124,33 @@ const Sound = (() => {
     win() { [392, 523, 659, 784, 659, 784, 1046].forEach((f, i) => { tone(f, f, 0.28, 'square', 0.1, i * 0.15); tone(f / 2, f / 2, 0.28, 'triangle', 0.2, i * 0.15); }); noise(1.2, 6000, 0.12, 0.9); },
   };
 })();
+
+// Every sound in the game. Names match the files in sounds/. See SOUND-LIST.md.
+const FX = {
+  join: () => Sound.stamp(), snip: () => Sound.snip(), category: () => Sound.rip(), question: () => Sound.rewind(), tick: () => Sound.tick(),
+  reveal: () => Sound.stamp(), correct: () => Sound.bullseye(), hop: () => Sound.hop(1), land: () => Sound.stamp(), warp: () => Sound.hop(6),
+  rewind: () => Sound.rewind(), bump: () => Sound.boing(), win: () => Sound.win(),
+};
+const MUSIC = ['lobby', 'thinking'];
+function fx(name) { if (!Sound.file(name)) FX[name](); }
+
+// Paper-scrap confetti
+function confetti(count = 150) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight, u = Math.max(9, Math.min(W, H) / 48), t0 = performance.now(); let last = t0;
+  cv.className = 'confetti'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
+  const bits = Array.from({ length: count }, (_, i) => { const left = i % 2, a = (left ? -1.05 : -2.09) + (Math.random() - 0.5) * 0.9, v = H * (0.75 + Math.random() * 0.75); return { x: left ? 0 : W, y: H * 0.85, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 1.15, r: Math.random() * 7, vr: (Math.random() - 0.5) * 9, f: Math.random() * 7, c: PAPERS[i % PAPERS.length][0], p: [0, 1, 2, 3, 4].map((k) => { const q = k * 1.257, d = u * (0.6 + Math.random() * 0.7); return [Math.cos(q) * d, Math.sin(q) * d]; }) }; });
+  (function frame(now) {
+    const dt = Math.min(0.04, (now - last) / 1000); last = now; g.clearRect(0, 0, W, H); const life = (now - t0) / 1000;
+    bits.forEach((b) => { b.vy += H * 1.25 * dt; b.vx *= 1 - 1.1 * dt; b.vy *= 1 - 0.9 * dt; b.x += (b.vx + Math.sin(life * 4 + b.f) * 40) * dt; b.y += b.vy * dt; b.r += b.vr * dt; g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.scale(1, Math.cos(life * 6 + b.f)); g.beginPath(); b.p.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = b.c; g.fill(); g.lineWidth = u * 0.18; g.strokeStyle = '#fff'; g.stroke(); g.restore(); });
+    if (life < 5 && bits.some((b) => b.y < H + 40)) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
+}
+
+// How long each piece movement takes, so the host can wait for all of them
+const PACE = { start: 1500, cheer: 1300, zoom: 520, hop: 230, glide: 900, rest: 320 };
+const paceOf = (players) => (players > 8 ? 0.5 : players > 4 ? 0.7 : 1);
+const moveMs = (m) => PACE.zoom + (m.kind === 'move' ? Math.abs(m.to - m.from) * PACE.hop : PACE.glide) + PACE.rest;
 
 function photo(url, onFail) {
   const f = document.createElement('div'), i = new Image(); f.className = 'photo'; i.alt = 'Picture clue'; i.referrerPolicy = 'no-referrer-when-downgrade';
