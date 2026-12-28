@@ -249,7 +249,7 @@ function openRoom(tries = 0) {
 }
 let roomStatus = () => {};
 function startHost(cb, statusCb) {
-  onState = cb; roomStatus = statusCb; restore(); openRoom(); loadToday(); loadPictures(); push();
+  onState = cb; roomStatus = statusCb; restore(); openRoom(); loadToday(); loadPictures().then(push); push();
   setInterval(() => links.forEach((c) => { if (c.open) c.send({ hi: 1 }); }), 4000);
 }
 async function act(name, body = {}) { return actions[name](body); }

@@ -2,7 +2,7 @@
 const PIC = {};
 const freePic = (t) => (t && t.source && t.source.includes('/wikipedia/commons/') ? t.source : null);
 async function loadPictures() {
-  const all = [...new Set(Object.values(Q).flat().map((q) => q.page).filter(Boolean))];
+  const all = [...new Set([...Object.values(Q).flat().map((q) => q.page), ...(typeof DECADES === 'undefined' ? [] : Object.values(DECADES).flat())].filter(Boolean))];
   await Promise.all([loadPages(all.filter((p) => !p.startsWith('File:'))), loadFiles(all.filter((p) => p.startsWith('File:')))]);
 }
 async function loadFiles(files) {

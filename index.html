@@ -1,45 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=6"></head>
+<title>Yesteryear</title><script>if (screen.width < 600 && !/[?&]host/.test(location.search)) location.replace("play.html" + location.search);</script><link rel="stylesheet" href="style.css?v=8"></head>
 <body><main class="board">
 <section class="left"><div class="top"><div class="logo" id="logo"></div><button class="btn alt" id="snd">Turn on sound</button></div><div id="track"></div></section>
 <section class="side sheet" id="side" aria-live="polite"></section>
 </main>
-<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=6"></script><script src="questions.js?v=6"></script><script src="net.js?v=6"></script><script src="pictures.js?v=6"></script><script src="host.js?v=6"></script>
+<script src="qrcode.js"></script><script src="peerjs.min.js"></script><script src="shared.js?v=8"></script><script src="questions.js?v=8"></script><script src="net.js?v=8"></script><script src="pictures.js?v=8"></script><script src="track.js?v=8"></script><script src="host.js?v=8"></script>
 <script>
 const $ = (i) => document.getElementById(i);
-const TINTS = ['#fff', '#f5b700', '#9ff0e0', '#ffb3cc', '#dfe3e6', '#c9bcff'];
 let netMsg = '';
-let s, lastKey = '', trackKey = '', toks = {}, lastPlayers = 0, lastGuessed = 0;
+let s, lastKey = '', trackKey = '', lastPlayers = 0, lastGuessed = 0;
 $('snd').onclick = () => { Sound.on(); setTimeout(() => Sound.rewind(), 80); $('snd').remove(); };
 
-function cell(i, n) {
-  const cols = n < 27 ? 6 : n < 45 ? 8 : 11, rows = Math.ceil((n + 1) / cols), r = Math.floor(i / cols);
-  const c = r % 2 ? cols - 1 - (i % cols) : i % cols;
-  return { x: c * 100 / cols, y: r * 100 / rows, w: 100 / cols, h: 100 / rows };
-}
 function drawTrack() {
-  const n = s.years.length - 1, open = s.finish != null, key = s.years.join() + open;
-  if (key !== trackKey) {
-    trackKey = key; $('track').textContent = ''; toks = {};
-    s.years.forEach((y, i) => {
-      const p = cell(i, n), d = el('div', 'space' + (i === n ? ' end' : '')), b = el('div');
-      d.style.cssText = `left:${p.x}%;top:${p.y}%;width:${p.w}%;height:${p.h}%`;
-      b.style.cssText = `background:${TINTS[(i * 5 + (i >> 2)) % TINTS.length]};transform:rotate(${((i * 37) % 7 - 3) * 0.6}deg)`;
-      if (i === 0) b.append(el('b', '', 'NOW')); if (i === n) b.append(el('b', '', 'FINISH'));
-      b.append(open || i === 0 ? String(y) : '?'); d.append(b); $('track').append(d);
-    });
-  }
-  const at = {};
-  s.players.forEach((p) => {
-    const t = toks[p.id] || (toks[p.id] = $('track').appendChild(Object.assign(pieceEl(p.piece), { title: p.name })));
-    t.classList.add('tok');
-    const k = at[p.pos] = (at[p.pos] || 0) + 1, c = cell(p.pos, n);
-    const W = $('track').clientWidth, H = $('track').clientHeight, size = Math.min(c.w * W, c.h * H) / 100 * 0.62;
-    t.style.width = size + 'px';
-    t.style.left = (c.x + c.w * 0.32) * W / 100 + ((k - 1) % 3) * size * 0.34 - size * 0.1 + 'px';
-    t.style.top = (c.y + c.h * 0.34) * H / 100 + Math.floor((k - 1) / 3) * size * 0.3 + 'px';
-  });
+  const box = $('track'), key = [s.years.join(), s.finish != null, Object.keys(PIC).length > 0, ART.length, box.clientWidth, box.clientHeight].join('/');
+  if (key !== trackKey) { trackKey = key; buildTrack(box, s.years, s.finish != null); }
+  drawTokens(box, s.players);
 }
 function who(p, right) { const d = el('div', 'who'); d.append(pieceEl(p.piece), el('span', '', p.name)); if (right != null) d.append(el('span', 'mv', right)); return d; }
 function btn(text, fn, cls = '') { const b = el('button', 'btn ' + cls, text); b.onclick = () => { Sound.on(); fn(); }; return b; }
@@ -59,7 +35,9 @@ function side() {
     const r = el('div', 'row');
     [['quick', 'Quick'], ['classic', 'Classic'], ['full', 'Every year']].forEach(([k, t]) => { const b = btn(t, () => act('length', { length: k })); b.setAttribute('aria-pressed', s.length === k); r.append(b); });
     box.append(r);
+    const cr = el('a', 'credit', 'Picture credits'); cr.href = 'credits.html'; cr.target = '_blank';
     if (s.players.length) box.append(btn('Start the game', () => act('start'), 'alt'));
+    box.append(cr);
   }
   if (s.phase === 'category') {
     const b = el('div', 'big'); b.append(pieceEl(turn.piece));
