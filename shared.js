@@ -87,13 +87,13 @@ const Sound = (() => {
   }
   // Real recordings: sounds/<name>.mp3 is used when it exists, otherwise the built-in version below
   const buf = {}; let asked = false, loop = null, wanted = null;
-  const load = (names) => { if (asked) return; asked = true; names.forEach(async (n) => { try { const r = await fetch(`sounds/${n}.mp3?v=3`); if (r.ok) { buf[n] = await c.decodeAudioData(await r.arrayBuffer()); if (wanted === n) music(n); } } catch {} }); };
+  const load = (names) => { if (asked) return; asked = true; names.forEach(async (n) => { try { const r = await fetch(`sounds/${n}.mp3?v=4`); if (r.ok) { buf[n] = await c.decodeAudioData(await r.arrayBuffer()); if (wanted === n) music(n); } } catch {} }); };
   function file(name, vol = 0.9) { if (!ready() || !buf[name]) return false; const b = c.createBufferSource(), v = c.createGain(); b.buffer = buf[name]; v.gain.value = vol; b.connect(v).connect(c.destination); b.start(); return true; }
   function music(name) {
     wanted = name; if (loop && loop.name === name) return;
     if (loop) { const old = loop; old.v.gain.setTargetAtTime(0, c.currentTime, 0.25); old.b.stop(c.currentTime + 1.2); loop = null; }
     if (!name || !ready() || !buf[name]) return;
-    const b = c.createBufferSource(), v = c.createGain(); b.buffer = buf[name]; b.loop = true; v.gain.value = 0.3; b.connect(v).connect(c.destination); b.start(); loop = { name, b, v };
+    const b = c.createBufferSource(), v = c.createGain(); b.buffer = buf[name]; b.loop = true; v.gain.value = 0.42; /* music volume */ b.connect(v).connect(c.destination); b.start(); loop = { name, b, v };
   }
   return {
     on, ready, load, file, music,
