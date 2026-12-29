@@ -87,7 +87,7 @@ const Sound = (() => {
   }
   // Real recordings: sounds/<name>.mp3 is used when it exists, otherwise the built-in version below
   const buf = {}; let asked = false, loop = null, wanted = null;
-  const load = (names) => { if (asked) return; asked = true; names.forEach(async (n) => { try { const r = await fetch(`sounds/${n}.mp3?v=1`); if (r.ok) { buf[n] = await c.decodeAudioData(await r.arrayBuffer()); if (wanted === n) music(n); } } catch {} }); };
+  const load = (names) => { if (asked) return; asked = true; names.forEach(async (n) => { try { const r = await fetch(`sounds/${n}.mp3?v=2`); if (r.ok) { buf[n] = await c.decodeAudioData(await r.arrayBuffer()); if (wanted === n) music(n); } } catch {} }); };
   function file(name, vol = 0.9) { if (!ready() || !buf[name]) return false; const b = c.createBufferSource(), v = c.createGain(); b.buffer = buf[name]; v.gain.value = vol; b.connect(v).connect(c.destination); b.start(); return true; }
   function music(name) {
     wanted = name; if (loop && loop.name === name) return;

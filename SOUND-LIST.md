@@ -8,6 +8,7 @@ Trim the silence at the start of each file, or it will play late. Use sounds you
 
 | Files | Made from |
 |---|---|
+| join | universfield, Level Up 05 (326133) |
 | question, rewind | koiroylers, Awesome Rewind (351984) |
 | digit, land | universfield, Ground Impact (352053) |
 | reveal | universfield, Logo Reveal Intro (352299) |
@@ -19,7 +20,7 @@ Trim the silence at the start of each file, or it will play late. Use sounds you
 | correct | dragon-studio, Correct (472358) |
 | win | puyopuyomegafan1234, Winner Game Sound (404167) |
 
-All were trimmed and volume matched. Still using the built-in versions: join, category, bump. Still silent: lobby, thinking.
+All were trimmed and volume matched. Still using the built-in versions: category, bump. Still silent: lobby, thinking.
 
 `drumroll.mp3` ends in a cymbal crash at 3.06 seconds, timed to the last digit. If you change `DIGITS` in `shared.js`, that needs to move too.
 
